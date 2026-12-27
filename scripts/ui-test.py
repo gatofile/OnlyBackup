@@ -93,7 +93,8 @@ CALENDARS = "content://com.android.calendar/calendars?caller_is_syncadapter=true
 OTHERS = {
     "contacts": ("content://com.android.contacts/data", "data1='Uitest Person'", CONTACTS),
     "calls": ("content://call_log/calls", "duration=77", "content://call_log/calls"),
-    "calendar": ("content://com.android.calendar/events", "title='Uitest party' AND deleted=0", "content://com.android.calendar/events"),
+    "calendar": ("content://com.android.calendar/events", "title='Uitest party' AND deleted=0",
+                 "content://com.android.calendar/events?caller_is_syncadapter=true&account_name=uitest&account_type=LOCAL"),
 }
 
 
@@ -143,6 +144,9 @@ def answer_android(until, wait=60):
     raise AssertionError(f"Waiting for /{until}/. On screen: {words()}")
 
 
+# Android 11 lets the shell into the call history only as root.
+adb("root", check=False)
+adb("wait-for-device")
 usual = holder()
 print("messaging app:", usual, flush=True)
 assert usual and usual != APP, "no usual messaging app"
