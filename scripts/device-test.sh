@@ -14,8 +14,11 @@ for permission in POST_NOTIFICATIONS READ_MEDIA_IMAGES; do
     adb shell pm grant app.onlybackup "android.permission.$permission" 2>/dev/null || true
 done
 adb shell cmd role add-role-holder android.app.role.SMS app.onlybackup
+# For the log when messages cannot be restored.
+adb shell cmd role get-role-holders android.app.role.SMS || true
+adb shell appops get app.onlybackup | grep -i -E 'sms|cell|wap|mms' || true
 adb shell am instrument -w -r app.onlybackup.test/app.onlybackup.SmokeInstrumentation | tee device-results/test.txt
-adb logcat -d -v time AndroidRuntime:E OnlyBackup:V '*:S' > device-results/log.txt || true
+adb logcat -d -v time AndroidRuntime:E OnlyBackup:V SmsApplication:V '*:S' > device-results/log.txt || true
 for name in home settings more; do
     adb pull "/sdcard/Android/data/app.onlybackup/files/$name.png" device-results/ || true
 done
