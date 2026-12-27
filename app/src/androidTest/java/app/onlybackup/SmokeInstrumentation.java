@@ -196,9 +196,9 @@ public final class SmokeInstrumentation extends Instrumentation {
         check("120000".equals(android.provider.Settings.System.getString(resolver, "screen_off_timeout")), "screen timeout");
         Uri sound = android.media.RingtoneManager.getActualDefaultRingtoneUri(app, android.media.RingtoneManager.TYPE_NOTIFICATION);
         check(sound != null && "smoketone".equals(PhoneSettings.title(app, sound)), "notification sound: " + sound);
-        try (android.os.ParcelFileDescriptor picture = android.app.WallpaperManager.getInstance(app)
+        try (android.os.ParcelFileDescriptor paper = android.app.WallpaperManager.getInstance(app)
                 .getWallpaperFile(android.app.WallpaperManager.FLAG_SYSTEM)) {
-            int colour = android.graphics.BitmapFactory.decodeFileDescriptor(picture.getFileDescriptor()).getPixel(5, 5);
+            int colour = android.graphics.BitmapFactory.decodeFileDescriptor(paper.getFileDescriptor()).getPixel(5, 5);
             check(android.graphics.Color.red(colour) > 200 && android.graphics.Color.blue(colour) < 60, "wallpaper: " + Integer.toHexString(colour));
         }
         check(count(CalendarContract.Reminders.CONTENT_URI, "minutes=15") >= 1, "reminder");
