@@ -9,11 +9,11 @@ import org.json.*;
  * switched back, and what was not restored must still be told.
  */
 final class LastRestore {
-    private static final String KEY = "lastRestore";
+    private static final String KEY = "lastRestore", WHY = "failure";
 
     static void save(Context context, Job job) {
         try {
-            Choices.saved(context).edit().putString(KEY, new JSONObject().put("id", job.id).put("failure", job.failure)
+            Choices.saved(context).edit().putString(KEY, new JSONObject().put("id", job.id).put(WHY, job.failure)
                 .put("kinds", names(job.kinds)).put("counts", counts(job.counts)).put("already", counts(job.already))
                 .put("problems", new JSONArray(new ArrayList<>(job.problems))).toString()).apply();
         } catch (JSONException error) { EventLog.w("OnlyBackup", "Cannot keep the result", error); }
@@ -29,7 +29,7 @@ final class LastRestore {
             JSONArray names = saved.getJSONArray("kinds");
             for (int i = 0; i < names.length(); i++) kinds.add(Kind.valueOf(names.getString(i)));
             Job job = new Job(true, kinds, saved.getString("id"));
-            job.failure = saved.has("failure") ? saved.getString("failure") : null;
+            job.failure = saved.has(WHY) ? saved.getString(WHY) : null;
             for (Kind kind : Kind.values()) {
                 if (saved.getJSONObject("counts").has(kind.name())) job.counts.put(kind, saved.getJSONObject("counts").getInt(kind.name()));
                 if (saved.getJSONObject("already").has(kind.name())) job.already.put(kind, saved.getJSONObject("already").getInt(kind.name()));

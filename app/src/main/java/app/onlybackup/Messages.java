@@ -70,8 +70,8 @@ final class Messages {
         }
     }
 
-    private static String text(Cursor cursor, String column) {
-        int at = cursor.getColumnIndex(column);
+    private static String column(Cursor cursor, String name) {
+        int at = cursor.getColumnIndex(name);
         return at < 0 ? null : cursor.getString(at);
     }
 
@@ -96,7 +96,7 @@ final class Messages {
                 // Names of columns only: they tell how a phone's maker marks what is in its recycle bin.
                 EventLog.add("Messages", "columns " + String.join(",", cursor.getColumnNames()));
                 while (cursor.moveToNext()) if (!deleted(cursor))
-                    present.add(text(cursor, "address") + "|" + number(cursor, "date") + "|" + number(cursor, "type") + "|" + text(cursor, "body"));
+                    present.add(column(cursor, "address") + "|" + number(cursor, "date") + "|" + number(cursor, "type") + "|" + column(cursor, "body"));
             }
         }
         for (String line : sms) {
@@ -114,7 +114,7 @@ final class Messages {
         Set<String> pictures = new HashSet<>();
         try (Cursor cursor = resolver.query(MMS_URI, null, null, null, null)) {
             while (cursor != null && cursor.moveToNext()) if (!deleted(cursor))
-                pictures.add(number(cursor, "date") + "|" + number(cursor, "msg_box") + "|" + text(cursor, "m_id") + "|" + text(cursor, "tr_id"));
+                pictures.add(number(cursor, "date") + "|" + number(cursor, "msg_box") + "|" + column(cursor, "m_id") + "|" + column(cursor, "tr_id"));
         }
         for (String line : mms) {
             job.check(); job.done++;
