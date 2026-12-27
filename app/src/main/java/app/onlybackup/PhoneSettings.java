@@ -74,7 +74,11 @@ final class PhoneSettings {
             while (cursor.moveToNext())
                 if (title.equals(cursor.getString(RingtoneManager.TITLE_COLUMN_INDEX))) return manager.getRingtoneUri(cursor.getPosition());
         }
-        return null;
+        // Any audio file can be chosen as a sound, also one that Android does not list among sounds of this type.
+        Uri audio = android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+        try (Cursor cursor = context.getContentResolver().query(audio, new String[]{"_id"}, "title=?", new String[]{title}, null)) {
+            return cursor != null && cursor.moveToFirst() ? ContentUris.withAppendedId(audio, cursor.getLong(0)) : null;
+        }
     }
 
     static void restore(Context context, Store store, File folder, Job job) throws Exception {
