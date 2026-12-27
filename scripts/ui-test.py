@@ -94,7 +94,7 @@ OTHERS = {
     "contacts": ("content://com.android.contacts/data", "data1='Uitest Person'", CONTACTS),
     "calls": ("content://call_log/calls", "duration=77", "content://call_log/calls"),
     "calendar": ("content://com.android.calendar/events", "title='Uitest party' AND deleted=0",
-                 "content://com.android.calendar/events?caller_is_syncadapter=true&account_name=uitest&account_type=LOCAL"),
+                 "content://com.android.calendar/events"),
 }
 
 
@@ -108,9 +108,20 @@ def last_id(uri):
     return max(map(int, re.findall(r"_id=(\d+)", shell(f"content query --uri '{uri}' --projection _id"))))
 
 
+def delete_others():
+    shell(f"content delete --uri '{CONTACTS}'")
+    shell("content delete --uri content://call_log/calls")
+    # Events are only really deleted one by one, as the calendar's own owner.
+    events = shell("content query --uri content://com.android.calendar/events --projection _id")
+    for event in re.findall(r"_id=(\d+)", events):
+        said = shell(f"content delete --uri 'content://com.android.calendar/events/{event}?caller_is_syncadapter=true"
+                     "&account_name=uitest&account_type=LOCAL' 2>&1")
+        if said:
+            print("delete:", said[:600], flush=True)
+
+
 def add_others():
-    for _, _, everything in OTHERS.values():
-        shell(f"content delete --uri '{everything}'")
+    delete_others()
     insert("content://com.android.contacts/raw_contacts", "account_name:n:", "account_type:n:")
     raw = last_id("content://com.android.contacts/raw_contacts")
     insert("content://com.android.contacts/data", f"raw_contact_id:i:{raw}",
@@ -145,8 +156,9 @@ def answer_android(until, wait=60):
 
 
 # Android 11 lets the shell into the call history only as root.
-adb("root", check=False)
-adb("wait-for-device")
+if int(shell("getprop ro.build.version.sdk")) <= 30:
+    adb("root", check=False)
+    adb("wait-for-device")
 usual = holder()
 print("messaging app:", usual, flush=True)
 assert usual and usual != APP, "no usual messaging app"
@@ -196,8 +208,7 @@ tap("OK")
 # The person deletes every message.
 shell("content delete --uri content://sms")
 assert messages() == [], "messages were not deleted"
-for _, _, everything in OTHERS.values():
-    shell(f"content delete --uri '{everything}'")
+delete_others()
 assert not any(others().values()), f"not deleted: {others()}"
 shell("rm /sdcard/DCIM/Camera/ui-smoke.jpg")
 
