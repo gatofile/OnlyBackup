@@ -1,5 +1,6 @@
 package app.onlybackup;
 
+import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -10,6 +11,13 @@ import android.content.pm.PackageManager;
  * OnlyBackup switches its own receiver off, and on again before it asks for the place the next time.
  */
 final class SmsDefault {
+    /**
+     * Asked for together, though Android shows one question. What a person allowed stays when the default SMS app
+     * changes; what only that place gave is taken back, and Android closes the app to do so.
+     */
+    static final String[] PERMISSIONS = {Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS,
+        Manifest.permission.RECEIVE_SMS, Manifest.permission.RECEIVE_MMS, Manifest.permission.RECEIVE_WAP_PUSH};
+
     static void canTake(Context context, boolean on) {
         // By name: only the message version has this class.
         context.getPackageManager().setComponentEnabledSetting(new ComponentName(context, "app.onlybackup.SmsReceiver"),

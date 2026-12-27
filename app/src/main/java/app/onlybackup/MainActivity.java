@@ -318,7 +318,10 @@ public final class MainActivity extends Activity {
         catch (ActivityNotFoundException missing) { startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)); }
     }
 
-    private void ask(String[] permissions, Runnable then) {
+    private void ask(String[] wanted, Runnable then) {
+        LinkedHashSet<String> all = new LinkedHashSet<>(Arrays.asList(wanted));
+        if (all.contains(Manifest.permission.READ_SMS)) Collections.addAll(all, SmsDefault.PERMISSIONS);
+        String[] permissions = all.toArray(new String[0]);
         asked = permissions;
         afterPermissions = then;
         requestPermissions(permissions, ASK_PERMISSIONS);
@@ -699,18 +702,23 @@ public final class MainActivity extends Activity {
         new AppDialog.Builder(this).setTitle("Default SMS app")
             .setMessage("Android only lets the default SMS app restore messages, and read or restore blocked numbers. Make OnlyBackup the default, and choose your usual app again as soon as it is done. Picture messages that arrive in between are lost.")
             .setPositiveButton("Continue", (d, w) -> {
-                afterRole = () -> then.accept(Blocked.allowed(this) ? kinds : without);
-                Choices.saved(this).edit().putString("smsBefore", Telephony.Sms.getDefaultSmsPackage(this)).apply();
-                SmsDefault.canTake(this, true);
-                Intent request = null;
-                if (Build.VERSION.SDK_INT >= 29) {
-                    RoleManager roles = getSystemService(RoleManager.class);
-                    if (roles.isRoleAvailable(RoleManager.ROLE_SMS)) request = roles.createRequestRoleIntent(RoleManager.ROLE_SMS);
-                }
-                if (request == null) request = new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
-                    .putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, getPackageName());
-                try { startActivityForResult(request, ASK_SMS_ROLE); }
-                catch (ActivityNotFoundException missing) { afterRole = null; then.accept(without); }
+                Runnable take = () -> {
+                    afterRole = () -> then.accept(Blocked.allowed(this) ? kinds : without);
+                    Choices.saved(this).edit().putString("smsBefore", Telephony.Sms.getDefaultSmsPackage(this)).apply();
+                    SmsDefault.canTake(this, true);
+                    Intent request = null;
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        RoleManager roles = getSystemService(RoleManager.class);
+                        if (roles.isRoleAvailable(RoleManager.ROLE_SMS)) request = roles.createRequestRoleIntent(RoleManager.ROLE_SMS);
+                    }
+                    if (request == null) request = new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
+                        .putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, getPackageName());
+                    try { startActivityForResult(request, ASK_SMS_ROLE); }
+                    catch (ActivityNotFoundException missing) { afterRole = null; then.accept(without); }
+                };
+                // Allowed by the person first, so that switching back does not close OnlyBackup.
+                if (granted(this, SmsDefault.PERMISSIONS)) take.run();
+                else ask(SmsDefault.PERMISSIONS, take);
             })
             .setNeutralButton("Skip these", (d, w) -> then.accept(without))
             .setNegativeButton("Cancel", null).show();

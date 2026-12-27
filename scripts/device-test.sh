@@ -27,7 +27,12 @@ done
 for permission in POST_NOTIFICATIONS READ_MEDIA_IMAGES; do
     adb shell pm grant app.onlybackup "android.permission.$permission" 2>/dev/null || true
 done
-usual=$(adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r')
+# Who has the messages. Android 11 has no "get-role-holders".
+holder() {
+    adb shell dumpsys role | tr -d '\r' |
+        awk '/name=android.app.role.SMS$/ { found = 1; next } found && /holders=/ { sub(/.*holders=/, ""); print; exit } found && /name=/ { exit }'
+}
+usual=$(holder)
 adb shell cmd role add-role-holder android.app.role.SMS app.onlybackup
 # For the log when messages cannot be restored.
 adb shell cmd role get-role-holders android.app.role.SMS || true
@@ -37,12 +42,9 @@ adb logcat -d -v time AndroidRuntime:E OnlyBackup:V SmsApplication:V '*:S' > dev
 pictures home settings more folder
 grep -q '^PASS' device-results/test.txt || { cat device-results/log.txt; exit 1; }
 
-# Hand the messages back with the button, having only what a person's phone would have: the role's own grants.
-holder() { adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r'; }
+# Hand the messages back with the button. The app stays open, having asked for all the SMS permissions itself.
+echo "messaging app before: $usual"
 test -n "$usual"
-adb shell cmd role add-role-holder android.app.role.SMS "$usual"
-for permission in SEND_SMS RECEIVE_SMS RECEIVE_MMS RECEIVE_WAP_PUSH; do adb shell pm revoke app.onlybackup "android.permission.$permission"; done
-adb shell cmd role add-role-holder android.app.role.SMS app.onlybackup
 test "$(holder)" = app.onlybackup
 adb shell am start -W -n app.onlybackup/.MainActivity
 sleep 5
@@ -59,6 +61,7 @@ sleep 15
 adb exec-out screencap -p > device-results/switched.png
 echo "messaging app now: $(holder), before: $usual, OnlyBackup still running: $(adb shell pidof app.onlybackup || echo no)"
 test "$(holder)" = "$usual"
+adb shell pidof app.onlybackup
 # And back to the version without messages.
 adb install -r "$1"
 adb shell dumpsys package app.onlybackup > device-results/package.txt
