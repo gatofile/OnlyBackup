@@ -205,6 +205,10 @@ public final class MainActivity extends Activity {
             if (!granted(this, new String[]{permission})) needed.add(permission);
         if (Build.VERSION.SDK_INT >= 33 && !granted(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}))
             needed.add(Manifest.permission.POST_NOTIFICATIONS);
+        // Only the wallpaper needs this one, so saying no does not leave out the other phone settings.
+        if (Build.VERSION.SDK_INT >= 33 && !restoring && kinds.contains(Kind.SETTINGS)
+                && !granted(this, new String[]{Manifest.permission.READ_MEDIA_IMAGES}))
+            needed.add(Manifest.permission.READ_MEDIA_IMAGES);
         Runnable go = () -> {
             List<Kind> allowed = new ArrayList<>(), refused = new ArrayList<>();
             for (Kind kind : kinds) (granted(this, kind.permissions(restoring)) ? allowed : refused).add(kind);

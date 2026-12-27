@@ -9,8 +9,10 @@ adb shell appops set app.onlybackup WRITE_SETTINGS allow
 for permission in READ_CONTACTS WRITE_CONTACTS READ_CALL_LOG WRITE_CALL_LOG READ_SMS READ_CALENDAR WRITE_CALENDAR; do
     adb shell pm grant app.onlybackup "android.permission.$permission"
 done
-# Android 13 added this one.
-adb shell pm grant app.onlybackup android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+# Android 13 added these.
+for permission in POST_NOTIFICATIONS READ_MEDIA_IMAGES; do
+    adb shell pm grant app.onlybackup "android.permission.$permission" 2>/dev/null || true
+done
 adb shell cmd role add-role-holder android.app.role.SMS app.onlybackup
 adb shell am instrument -w -r app.onlybackup.test/app.onlybackup.SmokeInstrumentation | tee device-results/test.txt
 adb logcat -d -v time AndroidRuntime:E OnlyBackup:V '*:S' > device-results/log.txt || true

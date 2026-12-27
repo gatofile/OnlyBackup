@@ -31,7 +31,10 @@ final class PhoneSettings {
                         write(out, new JSONObject().put("wallpaper", which).put("h", store.keep(input, job)));
                         job.count(Kind.SETTINGS);
                     }
-                } catch (SecurityException error) { job.problem(Kind.SETTINGS, "The wallpaper could not be read", error); }
+                } catch (SecurityException error) {
+                    job.problem(Kind.SETTINGS, "The wallpaper could not be read", error);
+                    break; // The other wallpaper would be refused too.
+                }
             }
             job.done++;
             for (int type : SOUNDS) {
