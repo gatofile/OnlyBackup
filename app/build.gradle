@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.onlybackup'
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+    defaultConfig {
+        applicationId 'app.onlybackup'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.20261227.001b'
+        testInstrumentationRunner 'app.onlybackup.SmokeInstrumentation'
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('ONLYBACKUP_KEYSTORE')) {
+                storeFile file(System.getenv('ONLYBACKUP_KEYSTORE'))
+                storePassword System.getenv('ONLYBACKUP_KEY_PASSWORD')
+                keyAlias 'onlybackup'
+                keyPassword System.getenv('ONLYBACKUP_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes { release { if (System.getenv('ONLYBACKUP_KEYSTORE')) signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+}

@@ -1,0 +1,222 @@
+# On a claude/ branch it builds, signs and tests. Only main publishes: the APK that a branch tested when the code is
+# exactly the same, or else one that it builds and tests itself. A version that is out already is left alone.
+name: Build and publish OnlyBackup 1.0.20261227.001b
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - ".github/workflows/build-release-*.yml"
+      - "app/**"
+      - "scripts/**"
+      - "tests/**"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: onlybackup-1.0.20261227.001b-release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: v1.0.20261227.001b
+  VERSION: 1.0.20261227.001b
+  APK: OnlyBackup-1.0.20261227.001b.apk
+  EXPECTED_CERT: d49697647cc957a18427fe9d4f9e69ef331b18e8f2b43815325199f6144c95e2
+  ANDROID_HOME: /usr/local/lib/android/sdk
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      released: ${{ steps.plan.outputs.released }}
+      tested: ${{ steps.plan.outputs.tested }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: See what is left to do
+        id: plan
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/plan-release.sh "$TAG" >> "$GITHUB_OUTPUT"
+  checks:
+    needs: plan
+    if: needs.plan.outputs.released != 'true' && !needs.plan.outputs.tested
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Check the translations
+        run: node tests/languages.cjs
+      - name: Check storage and update handling
+        run: |
+          grep -Fq "versionName '$VERSION'" app/build.gradle
+          src=app/src/main/java/app/onlybackup
+          javac -d "$RUNNER_TEMP" $src/UpdateInfo.java $src/UpdateDownload.java $src/Store.java $src/SharedFiles.java tests/*Test.java
+          for test in StoreTest UpdateInfoTest UpdateDownloadTest; do java -cp "$RUNNER_TEMP" app.onlybackup.$test; done
+  device:
+    name: backup and restore on Android ${{ matrix.api }}
+    needs: plan
+    if: needs.plan.outputs.released != 'true' && !needs.plan.outputs.tested
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Build the app and its test
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || test "${PIPESTATUS[1]}" = 0
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;36.0.0" >/dev/null
+          ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+          sudo chgrp "$(id -gn)" /dev/kvm && sudo chmod g+rw /dev/kvm
+      - name: Back up and restore on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          disable-linux-hw-accel: false
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swangle_indirect -no-snapshot
+          script: bash scripts/device-test.sh app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-results-${{ matrix.api }}
+          retention-days: 7
+          path: device-results
+      - name: Print small pictures of the app
+        if: always()
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pictures" && "$RUNNER_TEMP/pictures/bin/pip" -q install pillow
+          "$RUNNER_TEMP/pictures/bin/python" - <<'PY'
+          import base64, io, pathlib
+          from PIL import Image
+          for path in sorted(pathlib.Path("device-results").rglob("*.png")):
+              try:
+                  image = Image.open(path).convert("RGB")
+              except OSError:
+                  continue
+              image.thumbnail((360, 800))
+              out = io.BytesIO()
+              image.save(out, "JPEG", quality=70)
+              print("PICTURE", path.name, base64.b64encode(out.getvalue()).decode())
+          PY
+  release:
+    needs: plan
+    if: needs.plan.outputs.released != 'true' && !needs.plan.outputs.tested
+    runs-on: ubuntu-24.04
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || test "${PIPESTATUS[1]}" = 0
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;35.0.0" "build-tools;36.0.0"
+      - name: Build unsigned release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
+      - name: See whether the signing key is set
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.ONLYBACKUP_RELEASE_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "signed=true" >> "$GITHUB_OUTPUT"
+          else echo "signed=false" >> "$GITHUB_OUTPUT"; echo "::warning::The signing secrets are not set, so nothing is signed or published. See RELEASING.md."; fi
+      - name: Validate, align and sign APK
+        if: steps.key.outputs.signed == 'true'
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ONLYBACKUP_RELEASE_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ONLYBACKUP_RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f release.p12 aligned.apk' EXIT
+          sdk_tools="$ANDROID_HOME/build-tools/35.0.0"
+          unsigned="app/build/outputs/apk/release/app-release-unsigned.apk"
+          test -f "$unsigned"
+          python3 scripts/update-metadata.py "$TAG" "$unsigned" --aapt2 "$sdk_tools/aapt2" --check-only
+          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > release.p12
+          "$sdk_tools/zipalign" -f -P 16 4 "$unsigned" aligned.apk
+          "$sdk_tools/apksigner" sign --ks release.p12 --ks-key-alias onlybackup --ks-pass env:KEYSTORE_PASSWORD --v4-signing-enabled false --out "$APK" aligned.apk
+          cert=$("$sdk_tools/apksigner" verify --print-certs "$APK" | awk -F ': ' '/^Signer #1 certificate SHA-256 digest:/ {print $2}')
+          test "$cert" = "$EXPECTED_CERT"
+          python3 scripts/update-metadata.py "$TAG" "$APK" --aapt2 "$sdk_tools/aapt2" --notes "release-notes/$VERSION.txt" > update.json
+      - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.signed == 'true'
+        with:
+          name: signed-release
+          compression-level: 0
+          retention-days: 7
+          path: |
+            ${{ env.APK }}
+            update.json
+  publish:
+    needs: [plan, checks, release, device]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.plan.result == 'success' &&
+      needs.plan.outputs.released != 'true' && (needs.plan.outputs.tested ||
+      (needs.checks.result == 'success' && needs.release.result == 'success' && needs.release.outputs.signed == 'true' &&
+      needs.device.result == 'success'))
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-release
+          run-id: ${{ needs.plan.outputs.tested || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=$(jq -r .sha256 update.json)
+          echo "$sha  $APK" | sha256sum -c -
+          stable=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          # A version that ends in b is a beta. Any other becomes the latest stable release.
+          case "$VERSION" in
+            *b) beta=true; kind=(--prerelease --latest=false) ;;
+            *) beta=false; kind=(--latest); stable=$TAG ;;
+          esac
+          gh release create "$TAG" "$APK" update.json --target "$GITHUB_SHA" "${kind[@]}" \
+            --title "OnlyBackup $VERSION" --notes-file "release-notes/$VERSION.txt"
+          test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = "$beta"
+          test "$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq ".assets[] | select(.name == \"$APK\") | .digest")" = "sha256:$sha"
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$stable"
+      - name: Verify the public feed
+        run: |
+          feed="download/$TAG"
+          case "$VERSION" in *b) ;; *) feed=latest/download ;; esac
+          for attempt in {1..8}; do
+            if curl -fsSL "https://github.com/gatofile/OnlyBackup/releases/$feed/update.json" -o public.json && cmp update.json public.json; then
+              echo "The public feed matches the signed APK"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

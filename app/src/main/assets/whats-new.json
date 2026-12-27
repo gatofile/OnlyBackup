@@ -1,0 +1,9 @@
+[
+ {
+  "tag_name": "v1.0.20261227.001b",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-27T00:00:00Z",
+  "body": "• First version of OnlyBackup\n• Backs up photos, videos, music, documents, contacts, call history, SMS and MMS, calendar, apps and some phone settings\n• Restores them on the same phone or another one, without root\n• Backups stay on the phone, in the OnlyBackup folder; files that did not change are kept only once\n• Automatic backup every day or week while charging\n• Black theme, accent colors, and updates from GitHub"
+ }
+]

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Backs up and restores on a running emulator. scripts/device-test.sh APP.apk TEST.apk
+set -euo pipefail
+mkdir -p device-results
+adb install -g "$1"
+adb install -g "$2"
+adb shell appops set app.onlybackup MANAGE_EXTERNAL_STORAGE allow
+adb shell appops set app.onlybackup WRITE_SETTINGS allow
+for permission in READ_CONTACTS WRITE_CONTACTS READ_CALL_LOG WRITE_CALL_LOG READ_SMS READ_CALENDAR WRITE_CALENDAR POST_NOTIFICATIONS; do
+    adb shell pm grant app.onlybackup "android.permission.$permission"
+done
+adb shell cmd role add-role-holder android.app.role.SMS app.onlybackup
+adb shell am instrument -w -r app.onlybackup.test/app.onlybackup.SmokeInstrumentation | tee device-results/test.txt
+adb logcat -d -v time AndroidRuntime:E OnlyBackup:V '*:S' > device-results/log.txt || true
+for name in home settings more; do
+    adb pull "/sdcard/Android/data/app.onlybackup/files/$name.png" device-results/ || true
+done
+grep -q '^PASS' device-results/test.txt || { cat device-results/log.txt; exit 1; }

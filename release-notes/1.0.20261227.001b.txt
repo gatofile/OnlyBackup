@@ -1,0 +1,6 @@
+• First version of OnlyBackup
+• Backs up photos, videos, music, documents, contacts, call history, SMS and MMS, calendar, apps and some phone settings
+• Restores them on the same phone or another one, without root
+• Backups stay on the phone, in the OnlyBackup folder; files that did not change are kept only once
+• Automatic backup every day or week while charging
+• Black theme, accent colors, and updates from GitHub

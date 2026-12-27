@@ -1,0 +1,225 @@
+package app.onlybackup;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.*;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.CalendarContract;
+import android.provider.CallLog;
+import android.provider.ContactsContract;
+import android.provider.ContactsContract.CommonDataKinds.Phone;
+import android.provider.ContactsContract.CommonDataKinds.Photo;
+import android.provider.ContactsContract.CommonDataKinds.StructuredName;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.*;
+
+/**
+ * A real backup and restore on a real Android: puts things on the phone, saves them, removes them, puts them
+ * back and looks. scripts/device-test.sh gives the permissions first and makes the app the default SMS app.
+ */
+public final class SmokeInstrumentation extends Instrumentation {
+    private Context app;
+    private ContentResolver resolver;
+
+    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments); start(); }
+
+    @Override public void onStart() {
+        Bundle result = new Bundle();
+        try {
+            app = getTargetContext();
+            resolver = app.getContentResolver();
+            backupAndRestore();
+            screens();
+            result.putString("stream", "\nPASS\n");
+            finish(Activity.RESULT_OK, result);
+        } catch (Throwable failed) {
+            StringWriter trace = new StringWriter();
+            failed.printStackTrace(new PrintWriter(trace));
+            result.putString("stream", "\nFAIL " + trace + "\n");
+            finish(Activity.RESULT_CANCELED, result);
+        }
+    }
+
+    private static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what); }
+
+    private int count(Uri uri, String where) {
+        try (Cursor cursor = resolver.query(uri, null, where, null, null)) { return cursor.getCount(); }
+    }
+
+    private File file(String path) { return new File(Backups.phone(), path); }
+
+    private void write(String path, String text) throws IOException {
+        file(path).getParentFile().mkdirs();
+        Files.write(file(path).toPath(), text.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private Job run(boolean restoring, String id) {
+        Job job = new Job(restoring, new ArrayList<>(Arrays.asList(Kind.values())), id);
+        Backups.run(app, job);
+        check(job.failure == null, "job failed: " + job.failure);
+        check(job.problems.isEmpty(), "problems: " + job.problems);
+        return job;
+    }
+
+    private static int of(Job job, Kind kind) { return job.counts.getOrDefault(kind, 0); }
+
+    private void backupAndRestore() throws Exception {
+        check(MainActivity.hasStorage(app), "no access to files");
+        Store.delete(Backups.store().root);
+
+        write("DCIM/Camera/smoke.jpg", "a picture");
+        write("Music/smoke.mp3", "a song");
+        write("Documents/smoke notes.txt", "notes");
+
+        ArrayList<ContentProviderOperation> contact = new ArrayList<>();
+        contact.add(ContentProviderOperation.newInsert(ContactsContract.RawContacts.CONTENT_URI)
+            .withValue("account_type", null).withValue("account_name", null).build());
+        contact.add(ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI).withValueBackReference("raw_contact_id", 0)
+            .withValue("mimetype", StructuredName.CONTENT_ITEM_TYPE).withValue("data1", "Ada Smoke").build());
+        contact.add(ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI).withValueBackReference("raw_contact_id", 0)
+            .withValue("mimetype", Phone.CONTENT_ITEM_TYPE).withValue("data1", "+351 910 000 001").withValue("data2", 2).build());
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        Bitmap picture = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888);
+        picture.eraseColor(0xff00aff0);
+        picture.compress(Bitmap.CompressFormat.PNG, 100, png);
+        contact.add(ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI).withValueBackReference("raw_contact_id", 0)
+            .withValue("mimetype", Photo.CONTENT_ITEM_TYPE).withValue("data15", png.toByteArray()).build());
+        resolver.applyBatch(ContactsContract.AUTHORITY, contact);
+
+        ContentValues call = new ContentValues();
+        call.put("number", "+351910000001"); call.put("type", 1); call.put("date", 1_700_000_000_000L); call.put("duration", 42);
+        resolver.insert(CallLog.Calls.CONTENT_URI, call);
+
+        Uri calendars = CalendarContract.Calendars.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true")
+            .appendQueryParameter("account_name", "smoke").appendQueryParameter("account_type", "LOCAL").build();
+        ContentValues calendar = new ContentValues();
+        calendar.put("account_name", "smoke"); calendar.put("account_type", "LOCAL"); calendar.put("name", "Smoke");
+        calendar.put("calendar_displayName", "Smoke"); calendar.put("calendar_access_level", 700); calendar.put("ownerAccount", "smoke");
+        long calendarId = ContentUris.parseId(resolver.insert(calendars, calendar));
+        ContentValues event = new ContentValues();
+        event.put("calendar_id", calendarId); event.put("title", "Smoke party"); event.put("dtstart", 1_800_000_000_000L);
+        event.put("dtend", 1_800_000_360_000L); event.put("eventTimezone", "UTC");
+        long eventId = ContentUris.parseId(resolver.insert(CalendarContract.Events.CONTENT_URI, event));
+        ContentValues reminder = new ContentValues();
+        reminder.put("event_id", eventId); reminder.put("minutes", 15); reminder.put("method", 1);
+        resolver.insert(CalendarContract.Reminders.CONTENT_URI, reminder);
+
+        ContentValues sms = new ContentValues();
+        sms.put("address", "+351910000001"); sms.put("body", "hello from smoke"); sms.put("date", 1_700_000_100_000L);
+        sms.put("type", 1); sms.put("read", 1);
+        check(resolver.insert(Uri.parse("content://sms"), sms) != null, "the test could not add an SMS");
+
+        ContentValues mms = new ContentValues();
+        mms.put("date", 1_700_000_200L); mms.put("msg_box", 1); mms.put("m_type", 132); mms.put("read", 1);
+        mms.put("ct_t", "application/vnd.wap.multipart.related");
+        long mmsId = ContentUris.parseId(resolver.insert(Uri.parse("content://mms"), mms));
+        ContentValues part = new ContentValues();
+        part.put("ct", "image/png"); part.put("cl", "smoke.png");
+        Uri added = resolver.insert(Uri.parse("content://mms/" + mmsId + "/part"), part);
+        try (OutputStream out = resolver.openOutputStream(added)) { out.write(png.toByteArray()); }
+        ContentValues from = new ContentValues();
+        from.put("address", "+351910000001"); from.put("type", 137); from.put("charset", 106);
+        resolver.insert(Uri.parse("content://mms/" + mmsId + "/addr"), from);
+
+        Job backup = run(false, null);
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.MESSAGES, Kind.CALENDAR, Kind.SETTINGS})
+            check(of(backup, kind) > 0, "nothing saved for " + kind);
+        check(Backups.list().size() == 1, "one backup listed");
+
+        // A second one copies nothing again.
+        long before = size(new File(Backups.store().root, "files"));
+        Thread.sleep(1100);
+        run(false, null);
+        check(size(new File(Backups.store().root, "files")) == before, "unchanged contents were copied again");
+
+        file("DCIM/Camera/smoke.jpg").delete();
+        file("Music/smoke.mp3").delete();
+        write("Documents/smoke notes.txt", "changed since");
+        resolver.delete(ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), null, null);
+        resolver.delete(CallLog.Calls.CONTENT_URI, null, null);
+        resolver.delete(calendars, "account_name=?", new String[]{"smoke"});
+        resolver.delete(Uri.parse("content://sms"), null, null);
+        resolver.delete(Uri.parse("content://mms"), null, null);
+
+        Job restore = run(true, backup.id);
+        check(new String(Files.readAllBytes(file("DCIM/Camera/smoke.jpg").toPath()), StandardCharsets.UTF_8).equals("a picture"), "photo");
+        check(file("Music/smoke.mp3").isFile(), "music");
+        check(file("Documents/smoke notes (restored).txt").isFile(), "a changed file must be kept, and the old one put beside it");
+        check(of(restore, Kind.CONTACTS) == 1, "contacts restored: " + of(restore, Kind.CONTACTS));
+        check(count(ContactsContract.Data.CONTENT_URI, "data1='Ada Smoke'") == 1, "contact name");
+        check(count(ContactsContract.Data.CONTENT_URI, "mimetype='" + Photo.CONTENT_ITEM_TYPE + "' AND data15 IS NOT NULL") == 1, "contact photo");
+        check(count(CallLog.Calls.CONTENT_URI, "duration=42") == 1, "call");
+        check(count(CalendarContract.Events.CONTENT_URI, "title='Smoke party' AND deleted=0") == 1, "event");
+        check(count(Uri.parse("content://sms"), "body='hello from smoke'") == 1, "sms");
+        check(count(Uri.parse("content://mms"), null) == 1, "mms");
+        try (Cursor cursor = resolver.query(Uri.parse("content://mms/part"), new String[]{"_id"}, "ct='image/png'", null, null)) {
+            check(cursor.moveToFirst(), "mms picture");
+            try (InputStream in = resolver.openInputStream(Uri.parse("content://mms/part/" + cursor.getLong(0)))) {
+                check(Store.copy(in, null, Store.NEVER).equals(Store.copy(new ByteArrayInputStream(png.toByteArray()), null, Store.NEVER)), "mms picture contents");
+            }
+        }
+
+        // Restoring again must not double anything.
+        Job again = run(true, backup.id);
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.MESSAGES, Kind.CALENDAR})
+            check(of(again, kind) == 0, "restored twice: " + kind + " " + of(again, kind));
+    }
+
+    private static long size(File file) {
+        File[] inside = file.listFiles();
+        if (inside == null) return file.length();
+        long total = 0;
+        for (File one : inside) total += size(one);
+        return total;
+    }
+
+    /** Pictures of the app, for a person to look at. */
+    private void screens() throws Exception {
+        Activity activity = startActivitySync(new Intent(app, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        picture("home");
+        for (String[] step : new String[][]{{"onlybackup-settings", "settings"}, {"onlybackup-more", "more"}}) {
+            tap(activity, step[0]);
+            picture(step[1]);
+        }
+    }
+
+    private void tap(Activity activity, String tag) throws Exception {
+        for (int tries = 0; tries < 50; tries++, Thread.sleep(100)) {
+            boolean[] done = {false};
+            runOnMainSync(() -> {
+                for (android.view.View root : roots()) {
+                    android.view.View found = root.findViewWithTag(tag);
+                    if (found != null && !done[0]) done[0] = found.performClick();
+                }
+            });
+            if (done[0]) return;
+        }
+        throw new AssertionError("not on screen: " + tag);
+    }
+
+    /** The windows of the app, dialogs too. */
+    @SuppressWarnings("unchecked")
+    private static List<android.view.View> roots() {
+        try {
+            Class<?> global = Class.forName("android.view.WindowManagerGlobal");
+            Object instance = global.getMethod("getInstance").invoke(null);
+            java.lang.reflect.Field views = global.getDeclaredField("mViews");
+            views.setAccessible(true);
+            return new ArrayList<>((List<android.view.View>)views.get(instance));
+        } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
+    }
+
+    private void picture(String name) throws Exception {
+        waitForIdleSync();
+        Thread.sleep(1500);
+        Bitmap screen = getUiAutomation().takeScreenshot();
+        try (OutputStream out = new FileOutputStream(new File(app.getExternalFilesDir(null), name + ".png"))) {
+            screen.compress(Bitmap.CompressFormat.PNG, 100, out);
+        }
+    }
+}

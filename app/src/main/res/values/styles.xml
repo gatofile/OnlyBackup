@@ -1,0 +1,17 @@
+<resources>
+    <style name="BaseAppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#0F0F0F</item>
+        <item name="android:navigationBarColor">#0F0F0F</item>
+        <item name="android:windowBackground">#0F0F0F</item>
+        <item name="android:colorAccent">#00AFF0</item>
+    </style>
+    <style name="AppTheme" parent="BaseAppTheme" />
+    <style name="AppDialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/dialog_open</item>
+        <item name="android:windowExitAnimation">@anim/dialog_close</item>
+    </style>
+    <string name="backup_label">Back up now</string>
+    <string name="settings_label">Settings</string>
+</resources>

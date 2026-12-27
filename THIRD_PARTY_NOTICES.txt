@@ -1,0 +1,5 @@
+OnlyBackup includes:
+
+- AndroidX Core, Apache License 2.0: https://developer.android.com/jetpack/androidx
+- The wordmark is drawn with the fonts Montserrat and Damion, SIL Open Font License 1.1
+  (app/src/main/assets/licenses/).
