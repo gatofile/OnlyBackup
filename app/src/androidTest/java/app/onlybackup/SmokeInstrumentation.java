@@ -217,7 +217,17 @@ public final class SmokeInstrumentation extends Instrumentation {
         }
         check(app.getPackageManager().resolveActivity(MainActivity.folderIntent(), 0) != null, "nothing opens the backup folder");
         app.startActivity(MainActivity.folderIntent());
+        // Another app draws this one, so wait until the folder's own contents are there.
+        boolean shown = false;
+        CharSequence front = null;
+        for (int tries = 0; tries < 60 && !shown; tries++, Thread.sleep(500)) {
+            android.view.accessibility.AccessibilityNodeInfo window = getUiAutomation().getRootInActiveWindow();
+            if (window == null) continue;
+            front = window.getPackageName();
+            shown = !app.getPackageName().contentEquals(front) && !window.findAccessibilityNodeInfosByText("backups").isEmpty();
+        }
         picture("folder");
+        check(shown, "the backup folder did not open, in front: " + front);
     }
 
     private void tap(Activity activity, String tag) throws Exception {
