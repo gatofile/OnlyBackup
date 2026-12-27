@@ -69,3 +69,9 @@ adb shell pidof app.onlybackup
 adb install -r "$1"
 adb shell dumpsys package app.onlybackup > device-results/package.txt
 if grep -q 'android.permission.READ_SMS' device-results/package.txt; then echo "Messages stayed allowed"; exit 1; fi
+
+# The same as a person does it, on the screen. Android 13 and newer may also refuse a downloaded app the SMS role.
+python3 scripts/ui-test.py "$2" 2>&1 | tee device-results/ui.txt
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
+    python3 scripts/ui-test.py "$2" restricted 2>&1 | tee device-results/restricted.txt
+fi
