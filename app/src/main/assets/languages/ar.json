@@ -149,7 +149,6 @@
  "Not allowed": "غير مسموح",
  "Delete this backup?": "حذف هذه النسخة؟",
  "This cannot be undone.": "لا يمكن التراجع عن هذا.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "لاستعادة الأصوات والسطوع ومهلة الشاشة، اسمح لـ OnlyBackup بتغيير إعدادات النظام. ثم ابدأ الاستعادة من جديد.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "تعود كل إعدادات OnlyBackup كما كانت عند التثبيت. تبقى نسخك الاحتياطية.",
  "Continue without": "المتابعة بدونها",
  "Delete": "حذف",
@@ -205,5 +204,8 @@
  "Switch back to %s": "العودة إلى %s",
  "Switch your messaging app back": "أعد تطبيق الرسائل",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "ما زال OnlyBackup تطبيق الرسائل الافتراضي. تضيع رسائل الصور الجديدة حتى تعيده.",
- "%s is your messaging app again": "أصبح %s تطبيق الرسائل من جديد"
+ "%s is your messaging app again": "أصبح %s تطبيق الرسائل من جديد",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "لإعادة الأصوات والسطوع ومهلة الشاشة، اسمح لـ OnlyBackup بتغيير إعدادات النظام. تستمر الاستعادة عند عودتك.",
+ "Not the default SMS app": "ليس تطبيق الرسائل الافتراضي",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "بدون ذلك لا يمكن استعادة الرسائل النصية، ولا قراءة الأرقام المحظورة أو استعادتها.\n\nقد يطلب Android أولًا من التطبيق المنزَّل ما يلي: افتح إعدادات التطبيق، اضغط النقاط الثلاث، اسمح بالإعدادات المقيّدة، ثم حاول مجددًا."
 }

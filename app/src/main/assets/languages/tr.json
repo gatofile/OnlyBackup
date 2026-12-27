@@ -149,7 +149,6 @@
  "Not allowed": "İzin verilmedi",
  "Delete this backup?": "Bu yedek silinsin mi?",
  "This cannot be undone.": "Bu geri alınamaz.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Sesleri, parlaklığı ve zaman aşımını geri yüklemek için OnlyBackup'ın sistem ayarlarını değiştirmesine izin ver. Sonra geri yüklemeyi yeniden başlat.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "OnlyBackup'ın tüm ayarları ilk yüklendiği hale döner. Yedeklerin kalır.",
  "Continue without": "Bunlarsız devam et",
  "Delete": "Sil",
@@ -205,5 +204,8 @@
  "Switch back to %s": "%s uygulamasına dön",
  "Switch your messaging app back": "Mesaj uygulamanızı geri alın",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup hâlâ varsayılan SMS uygulaması. Geri dönene kadar yeni resimli mesajlar kaybolur.",
- "%s is your messaging app again": "%s yeniden mesaj uygulamanız"
+ "%s is your messaging app again": "%s yeniden mesaj uygulamanız",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Sesleri, parlaklığı ve ekran zaman aşımını geri getirmek için OnlyBackup'ın sistem ayarlarını değiştirmesine izin verin. Döndüğünüzde geri yükleme devam eder.",
+ "Not the default SMS app": "Varsayılan SMS uygulaması değil",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bu olmadan SMS'ler geri yüklenemez, engellenen numaralar okunamaz veya geri yüklenemez.\n\nİndirilen bir uygulama için Android önce şunu isteyebilir: uygulama ayarlarını açın, üç noktaya dokunun, kısıtlanmış ayarlara izin verin ve yeniden deneyin."
 }

@@ -149,7 +149,6 @@
  "Not allowed": "Não permitido",
  "Delete this backup?": "Apagar esta cópia?",
  "This cannot be undone.": "Não é possível anular.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Para repor sons, brilho e tempo limite do ecrã, permite que o OnlyBackup altere as definições do sistema. Depois começa o restauro outra vez.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Todas as definições do OnlyBackup voltam a ser como eram na instalação. As cópias de segurança ficam.",
  "Continue without": "Continuar sem",
  "Delete": "Apagar",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Voltar para %s",
  "Switch your messaging app back": "Repõe a tua app de mensagens",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "O OnlyBackup continua a ser a app de SMS predefinida. As novas mensagens com imagens perdem-se até voltares a mudar.",
- "%s is your messaging app again": "%s voltou a ser a tua app de mensagens"
+ "%s is your messaging app again": "%s voltou a ser a tua app de mensagens",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para repor sons, brilho e tempo limite do ecrã, permite que o OnlyBackup altere as definições do sistema. O restauro continua quando voltares.",
+ "Not the default SMS app": "Não é a app de SMS predefinida",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sem isso não é possível repor as mensagens, nem ler ou repor os números bloqueados.\n\nNuma app transferida, o Android pode querer primeiro isto: abre as definições da app, toca nos três pontos, permite as definições restritas e tenta de novo."
 }

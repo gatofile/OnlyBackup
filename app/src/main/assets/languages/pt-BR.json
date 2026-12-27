@@ -149,7 +149,6 @@
  "Not allowed": "Não permitido",
  "Delete this backup?": "Apagar esto backup?",
  "This cannot be undone.": "Não dá para desfazer.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Para repor sons, brilho e tempo limite do tela, permite que o OnlyBackup altere as configurações do sistema. Depois começa o restauro outra vez.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Todas as configurações do OnlyBackup voltam a ser como eram na instalação. As backups de segurança ficam.",
  "Continue without": "Continuar sem",
  "Delete": "Apagar",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Voltar para o %s",
  "Switch your messaging app back": "Volte ao seu app de mensagens",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "O OnlyBackup ainda é o app de SMS padrão. Novas mensagens com imagens são perdidas até você voltar.",
- "%s is your messaging app again": "%s voltou a ser seu app de mensagens"
+ "%s is your messaging app again": "%s voltou a ser seu app de mensagens",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para restaurar sons, brilho e tempo limite da tela, permita que o OnlyBackup altere as configurações do sistema. A restauração continua quando você voltar.",
+ "Not the default SMS app": "Não é o app de SMS padrão",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sem isso não é possível restaurar as mensagens de texto, nem ler ou restaurar os números bloqueados.\n\nEm um app baixado, o Android pode querer primeiro isto: abra as configurações do app, toque nos três pontos, permita as configurações restritas e tente de novo."
 }

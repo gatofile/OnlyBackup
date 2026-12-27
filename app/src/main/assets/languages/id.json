@@ -149,7 +149,6 @@
  "Not allowed": "Tidak diizinkan",
  "Delete this backup?": "Hapus cadangan ini?",
  "This cannot be undone.": "Ini tidak bisa dibatalkan.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Untuk mengembalikan suara, kecerahan, dan waktu layar mati, izinkan OnlyBackup mengubah setelan sistem. Lalu mulai pemulihan lagi.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Semua setelan OnlyBackup kembali seperti saat dipasang. Cadangan Anda tetap ada.",
  "Continue without": "Lanjutkan tanpa itu",
  "Delete": "Hapus",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Kembali ke %s",
  "Switch your messaging app back": "Kembalikan aplikasi pesan Anda",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup masih menjadi aplikasi SMS default. Pesan gambar baru akan hilang sampai Anda mengembalikannya.",
- "%s is your messaging app again": "%s kembali menjadi aplikasi pesan Anda"
+ "%s is your messaging app again": "%s kembali menjadi aplikasi pesan Anda",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Untuk mengembalikan suara, kecerahan, dan batas waktu layar, izinkan OnlyBackup mengubah setelan sistem. Pemulihan berlanjut saat Anda kembali.",
+ "Not the default SMS app": "Bukan aplikasi SMS default",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Tanpa itu, SMS tidak dapat dipulihkan, dan nomor yang diblokir tidak dapat dibaca atau dipulihkan.\n\nUntuk aplikasi unduhan, Android mungkin meminta ini dulu: buka setelan aplikasi, ketuk tiga titik, izinkan setelan terbatas, lalu coba lagi."
 }

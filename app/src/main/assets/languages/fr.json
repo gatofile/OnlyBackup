@@ -149,7 +149,6 @@
  "Not allowed": "Non autorisé",
  "Delete this backup?": "Supprimer cette sauvegarde ?",
  "This cannot be undone.": "Action irréversible.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Pour rétablir les sons, la luminosité et la mise en veille, autorisez OnlyBackup à modifier les paramètres système. Puis relancez la restauration.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Tous les réglages d’OnlyBackup reviennent à leur état d’installation. Vos sauvegardes restent.",
  "Continue without": "Continuer sans",
  "Delete": "Supprimer",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Revenir à %s",
  "Switch your messaging app back": "Rétablissez votre appli de messages",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup est encore l’appli SMS par défaut. Les nouveaux messages avec images sont perdus tant que vous ne revenez pas en arrière.",
- "%s is your messaging app again": "%s est de nouveau votre appli de messages"
+ "%s is your messaging app again": "%s est de nouveau votre appli de messages",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Pour rétablir les sons, la luminosité et la mise en veille, autorisez OnlyBackup à modifier les paramètres système. La restauration continue à votre retour.",
+ "Not the default SMS app": "Ce n’est pas l’appli SMS par défaut",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sans cela, les SMS ne peuvent pas être restaurés, ni les numéros bloqués lus ou restaurés.\n\nPour une appli téléchargée, Android peut d’abord demander ceci : ouvrez les paramètres de l’appli, touchez les trois points, autorisez les paramètres restreints, puis réessayez."
 }

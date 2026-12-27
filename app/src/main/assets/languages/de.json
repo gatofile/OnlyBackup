@@ -149,7 +149,6 @@
  "Not allowed": "Nicht erlaubt",
  "Delete this backup?": "Diese Sicherung löschen?",
  "This cannot be undone.": "Das kann nicht rückgängig gemacht werden.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Um Töne, Helligkeit und Timeout zurückzusetzen, erlaube OnlyBackup, die Systemeinstellungen zu ändern. Starte dann die Wiederherstellung erneut.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Alle Einstellungen von OnlyBackup werden wie bei der Installation. Deine Sicherungen bleiben.",
  "Continue without": "Ohne diese fortfahren",
  "Delete": "Löschen",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Zurück zu %s",
  "Switch your messaging app back": "Nachrichten-App zurückwechseln",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup ist noch die Standard-SMS-App. Neue Bildnachrichten gehen verloren, bis du zurückwechselst.",
- "%s is your messaging app again": "%s ist wieder deine Nachrichten-App"
+ "%s is your messaging app again": "%s ist wieder deine Nachrichten-App",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Um Töne, Helligkeit und Bildschirm-Timeout zurückzusetzen, erlaube OnlyBackup, Systemeinstellungen zu ändern. Die Wiederherstellung läuft weiter, wenn du zurückkommst.",
+ "Not the default SMS app": "Nicht die Standard-SMS-App",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Ohne das können keine Textnachrichten wiederhergestellt und blockierte Nummern weder gelesen noch wiederhergestellt werden.\n\nBei einer heruntergeladenen App verlangt Android vielleicht zuerst: App-Einstellungen öffnen, die drei Punkte antippen, eingeschränkte Einstellungen zulassen und erneut versuchen."
 }

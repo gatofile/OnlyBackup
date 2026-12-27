@@ -176,7 +176,12 @@ final class Backups {
         Store store = store();
         File folder = store.backup(job.id);
         // Files first: a restored sound has to be there before it can become the ringtone.
-        restoreFiles(context, store, folder, job);
+        try { restoreFiles(context, store, folder, job); }
+        catch (Store.Cancelled stop) { throw stop; }
+        // What is wrong with the files must not keep the messages and the rest from coming back.
+        catch (Exception error) {
+            for (Kind kind : job.kinds) if (kind.isFiles()) { job.problem(kind, "Could not be restored", error); break; }
+        }
         for (Kind kind : job.kinds) {
             job.check();
             try {

@@ -165,10 +165,10 @@ if chosen:
     tap("Set as default|Set default|Yes", 10, optional=True)
 
 if restricted:
-    time.sleep(3)
+    tap("OK|Got it|Close", 5, optional=True)
     picture("refused")
     assert holder() != APP, "Android did not refuse, so this shows nothing"
-    assert find("Messages cannot be restored yet", 20), f"nothing says why the messages were left out: {words()}"
+    assert find("Not the default SMS app", 20), f"nothing says why the messages were left out: {words()}"
     print("PASS restricted: the app says that Android refused", flush=True)
     sys.exit()
 

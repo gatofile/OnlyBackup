@@ -149,7 +149,6 @@
  "Not allowed": "לא אושר",
  "Delete this backup?": "למחוק את הגיבוי הזה?",
  "This cannot be undone.": "אי אפשר לבטל את הפעולה.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "כדי להחזיר צלילים, בהירות וכיבוי מסך, אפשרו ל-OnlyBackup לשנות את הגדרות המערכת. אחר כך התחילו שוב את השחזור.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "כל ההגדרות של OnlyBackup יחזרו לכפי שהיו בהתקנה. הגיבויים יישארו.",
  "Continue without": "להמשיך בלעדיהם",
  "Delete": "מחיקה",
@@ -205,5 +204,8 @@
  "Switch back to %s": "חזרה אל %s",
  "Switch your messaging app back": "החזירו את אפליקציית ההודעות",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup עדיין אפליקציית ה-SMS שמוגדרת כברירת מחדל. הודעות תמונה חדשות אובדות עד שתחליפו חזרה.",
- "%s is your messaging app again": "%s היא שוב אפליקציית ההודעות שלך"
+ "%s is your messaging app again": "%s היא שוב אפליקציית ההודעות שלך",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "כדי להחזיר צלילים, בהירות וזמן כיבוי מסך, אפשרו ל-OnlyBackup לשנות הגדרות מערכת. השחזור ימשיך כשתחזרו.",
+ "Not the default SMS app": "לא אפליקציית ה-SMS שמוגדרת כברירת מחדל",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "בלי זה אי אפשר לשחזר הודעות טקסט, וגם לא לקרוא או לשחזר מספרים חסומים.\n\nבאפליקציה שהורדה, Android עשוי לדרוש קודם: פתחו את הגדרות האפליקציה, הקישו על שלוש הנקודות, אפשרו הגדרות מוגבלות ונסו שוב."
 }

@@ -149,7 +149,6 @@
  "Not allowed": "허용되지 않음",
  "Delete this backup?": "이 백업을 삭제할까요?",
  "This cannot be undone.": "되돌릴 수 없습니다.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "소리, 밝기, 화면 꺼짐 시간을 되돌리려면 OnlyBackup의 시스템 설정 변경을 허용하세요. 그런 다음 복원을 다시 시작하세요.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "OnlyBackup의 모든 설정이 설치 당시로 돌아갑니다. 백업은 남습니다.",
  "Continue without": "제외하고 계속",
  "Delete": "삭제",
@@ -205,5 +204,8 @@
  "Switch back to %s": "%s(으)로 되돌리기",
  "Switch your messaging app back": "메시지 앱을 되돌리세요",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup이 아직 기본 SMS 앱입니다. 되돌리기 전까지 새 사진 메시지는 사라집니다.",
- "%s is your messaging app again": "%s이(가) 다시 메시지 앱이 되었습니다"
+ "%s is your messaging app again": "%s이(가) 다시 메시지 앱이 되었습니다",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "소리, 밝기, 화면 시간 제한을 되돌리려면 OnlyBackup이 시스템 설정을 바꾸도록 허용하세요. 돌아오면 복원이 계속됩니다.",
+ "Not the default SMS app": "기본 SMS 앱이 아닙니다",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "그렇지 않으면 문자 메시지를 복원할 수 없고, 차단한 번호를 읽거나 복원할 수 없습니다.\n\n다운로드한 앱은 Android가 먼저 다음을 요구할 수 있습니다: 앱 설정을 열고 점 세 개를 누른 뒤 제한된 설정을 허용하고 다시 시도하세요."
 }

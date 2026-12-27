@@ -149,7 +149,6 @@
  "Not allowed": "未获允许",
  "Delete this backup?": "删除此备份？",
  "This cannot be undone.": "此操作无法撤销。",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "要恢复声音、亮度和熄屏时间，请允许 OnlyBackup 修改系统设置。然后重新开始恢复。",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "OnlyBackup 的所有设置将恢复为安装时的状态。备份会保留。",
  "Continue without": "跳过这些继续",
  "Delete": "删除",
@@ -205,5 +204,8 @@
  "Switch back to %s": "切换回 %s",
  "Switch your messaging app back": "请换回您的短信应用",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup 仍是默认短信应用。换回之前，新的彩信会丢失。",
- "%s is your messaging app again": "%s 已重新成为您的短信应用"
+ "%s is your messaging app again": "%s 已重新成为您的短信应用",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "要恢复提示音、亮度和屏幕超时，请允许 OnlyBackup 修改系统设置。返回后恢复会继续。",
+ "Not the default SMS app": "不是默认短信应用",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "否则无法恢复短信，也无法读取或恢复屏蔽号码。\n\n对于下载安装的应用，Android 可能要求先执行：打开应用设置，点按三个点，允许受限设置，然后重试。"
 }

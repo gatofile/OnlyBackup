@@ -149,7 +149,6 @@
  "Not allowed": "Hindi pinayagan",
  "Delete this backup?": "Burahin ang backup na ito?",
  "This cannot be undone.": "Hindi na ito mababawi.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Para maibalik ang tunog, liwanag at oras ng screen, payagan ang OnlyBackup na baguhin ang mga setting ng system. Saka simulan ulit ang pagbabalik.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Babalik ang lahat ng setting ng OnlyBackup sa dati noong na-install. Mananatili ang mga backup mo.",
  "Continue without": "Ituloy nang wala ang mga ito",
  "Delete": "Burahin",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Bumalik sa %s",
  "Switch your messaging app back": "Ibalik ang app sa mensahe",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "Ang OnlyBackup pa rin ang default na SMS app. Mawawala ang mga bagong picture message hangga't hindi mo ibinabalik.",
- "%s is your messaging app again": "Ang %s na ulit ang app mo sa mensahe"
+ "%s is your messaging app again": "Ang %s na ulit ang app mo sa mensahe",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para maibalik ang mga tunog, liwanag at screen timeout, payagan ang OnlyBackup na baguhin ang mga setting ng system. Magpapatuloy ang pag-restore pagbalik mo.",
+ "Not the default SMS app": "Hindi ang default na SMS app",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Kung wala iyon, hindi maibabalik ang mga text message, at hindi mababasa o maibabalik ang mga naka-block na numero.\n\nPara sa na-download na app, maaaring ito muna ang gusto ng Android: buksan ang mga setting ng app, i-tap ang tatlong tuldok, payagan ang mga pinaghihigpitang setting, at subukan ulit."
 }

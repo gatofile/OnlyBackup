@@ -149,7 +149,6 @@
  "Not allowed": "Ei sallittu",
  "Delete this backup?": "Poistetaanko tämä kopio?",
  "This cannot be undone.": "Tätä ei voi kumota.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Salli OnlyBackupin muuttaa järjestelmäasetuksia, jotta äänet, kirkkaus ja aikakatkaisu voidaan palauttaa. Aloita palautus sitten uudelleen.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Kaikki OnlyBackupin asetukset palaavat asennuksen aikaisiksi. Varmuuskopiot säilyvät.",
  "Continue without": "Jatka ilman",
  "Delete": "Poista",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Vaihda takaisin: %s",
  "Switch your messaging app back": "Vaihda viestisovellus takaisin",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup on yhä oletustekstiviestisovellus. Uudet kuvaviestit katoavat, kunnes vaihdat takaisin.",
- "%s is your messaging app again": "%s on taas viestisovelluksesi"
+ "%s is your messaging app again": "%s on taas viestisovelluksesi",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Jotta äänet, kirkkaus ja näytön aikakatkaisu voidaan palauttaa, salli OnlyBackupin muuttaa järjestelmäasetuksia. Palautus jatkuu, kun tulet takaisin.",
+ "Not the default SMS app": "Ei oletustekstiviestisovellus",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Ilman sitä tekstiviestejä ei voi palauttaa eikä estettyjä numeroita lukea tai palauttaa.\n\nLadatulta sovellukselta Android voi vaatia ensin tämän: avaa sovelluksen asetukset, napauta kolmea pistettä, salli rajoitetut asetukset ja yritä uudelleen."
 }

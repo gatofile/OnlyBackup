@@ -149,7 +149,6 @@
  "Not allowed": "Nepermis",
  "Delete this backup?": "Ștergi această copie?",
  "This cannot be undone.": "Acțiunea nu poate fi anulată.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Pentru a reface sunetele, luminozitatea și oprirea ecranului, permite OnlyBackup să modifice setările sistemului. Apoi pornește din nou restaurarea.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Toate setările OnlyBackup revin ca la instalare. Copiile rămân.",
  "Continue without": "Continuă fără ele",
  "Delete": "Șterge",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Revino la %s",
  "Switch your messaging app back": "Revino la aplicația de mesaje",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup este încă aplicația SMS implicită. Mesajele noi cu imagini se pierd până revii.",
- "%s is your messaging app again": "%s este din nou aplicația ta de mesaje"
+ "%s is your messaging app again": "%s este din nou aplicația ta de mesaje",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Pentru a readuce sunetele, luminozitatea și timpul de stingere a ecranului, permite OnlyBackup să modifice setările de sistem. Restaurarea continuă când revii.",
+ "Not the default SMS app": "Nu este aplicația SMS implicită",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Fără asta, mesajele text nu pot fi restaurate, iar numerele blocate nu pot fi citite sau restaurate.\n\nPentru o aplicație descărcată, Android poate cere mai întâi: deschide setările aplicației, atinge cele trei puncte, permite setările restricționate și încearcă din nou."
 }

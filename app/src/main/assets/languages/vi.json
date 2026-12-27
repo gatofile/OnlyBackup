@@ -149,7 +149,6 @@
  "Not allowed": "Không được phép",
  "Delete this backup?": "Xóa bản sao lưu này?",
  "This cannot be undone.": "Không thể hoàn tác.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Để khôi phục âm thanh, độ sáng và thời gian tắt màn hình, hãy cho phép OnlyBackup sửa cài đặt hệ thống. Sau đó khôi phục lại.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Mọi cài đặt của OnlyBackup trở về như lúc mới cài. Các bản sao lưu vẫn còn.",
  "Continue without": "Tiếp tục không kèm",
  "Delete": "Xóa",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Chuyển lại sang %s",
  "Switch your messaging app back": "Đổi lại ứng dụng tin nhắn",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup vẫn là ứng dụng SMS mặc định. Tin nhắn hình ảnh mới sẽ mất cho đến khi bạn đổi lại.",
- "%s is your messaging app again": "%s lại là ứng dụng tin nhắn của bạn"
+ "%s is your messaging app again": "%s lại là ứng dụng tin nhắn của bạn",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Để khôi phục âm thanh, độ sáng và thời gian chờ màn hình, hãy cho phép OnlyBackup thay đổi cài đặt hệ thống. Việc khôi phục tiếp tục khi bạn quay lại.",
+ "Not the default SMS app": "Không phải ứng dụng SMS mặc định",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Nếu không, không thể khôi phục tin nhắn, cũng không thể đọc hay khôi phục số bị chặn.\n\nVới ứng dụng tải về, Android có thể yêu cầu trước: mở cài đặt ứng dụng, chạm vào ba chấm, cho phép cài đặt bị hạn chế rồi thử lại."
 }

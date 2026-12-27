@@ -149,7 +149,6 @@
  "Not allowed": "Ikke tilladt",
  "Delete this backup?": "Slet denne kopi?",
  "This cannot be undone.": "Det kan ikke fortrydes.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Giv OnlyBackup lov til at ændre systemindstillinger for at gendanne lyde, lysstyrke og timeout. Start derefter gendannelsen igen.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Alle indstillinger i OnlyBackup bliver som ved installationen. Dine kopier bliver.",
  "Continue without": "Fortsæt uden",
  "Delete": "Slet",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Skift tilbage til %s",
  "Switch your messaging app back": "Skift din beskedapp tilbage",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup er stadig standardapp til sms. Nye billedbeskeder går tabt, indtil du skifter tilbage.",
- "%s is your messaging app again": "%s er din beskedapp igen"
+ "%s is your messaging app again": "%s er din beskedapp igen",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "For at gendanne lyde, lysstyrke og skærmens tidsgrænse skal du give OnlyBackup lov til at ændre systemindstillinger. Gendannelsen fortsætter, når du kommer tilbage.",
+ "Not the default SMS app": "Ikke standardapp til sms",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Uden det kan sms'er ikke gendannes, og blokerede numre kan hverken læses eller gendannes.\n\nFor en downloadet app vil Android måske først have dette: åbn appindstillingerne, tryk på de tre prikker, tillad begrænsede indstillinger, og prøv igen."
 }

@@ -696,7 +696,10 @@ public final class MainActivity extends Activity {
             .setMessage("Android only lets the default SMS app restore messages, and read or restore blocked numbers. Make OnlyBackup the default, and choose your usual app again as soon as it is done. Picture messages that arrive in between are lost.")
             .setPositiveButton("Continue", (d, w) -> {
                 Runnable take = () -> {
-                    afterRole = () -> then.accept(Blocked.allowed(this) ? kinds : without);
+                    afterRole = () -> {
+                        if (Blocked.allowed(this)) then.accept(kinds);
+                        else notSmsApp(without, then);
+                    };
                     Choices.saved(this).edit().putString("smsBefore", Telephony.Sms.getDefaultSmsPackage(this)).apply();
                     SmsDefault.canTake(this, true);
                     Intent request = null;
@@ -707,7 +710,7 @@ public final class MainActivity extends Activity {
                     if (request == null) request = new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
                         .putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, getPackageName());
                     try { startActivityForResult(request, ASK_SMS_ROLE); }
-                    catch (ActivityNotFoundException missing) { afterRole = null; then.accept(without); }
+                    catch (ActivityNotFoundException missing) { afterRole = null; notSmsApp(without, then); }
                 };
                 // Allowed by the person first, so that switching back does not close OnlyBackup.
                 if (granted(this, SmsDefault.PERMISSIONS)) take.run();
@@ -715,6 +718,16 @@ public final class MainActivity extends Activity {
             })
             .setNeutralButton("Skip these", (d, w) -> then.accept(without))
             .setNegativeButton("Cancel", null).show();
+    }
+
+    /** Android refused, as it may for a downloaded app. Says so, instead of leaving the messages out unseen. */
+    private void notSmsApp(List<Kind> without, java.util.function.Consumer<List<Kind>> then) {
+        AlertDialog.Builder dialog = new AppDialog.Builder(this).setTitle("Not the default SMS app")
+            .setMessage("Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.")
+            .setNeutralButton("App settings", (d, w) -> appSettings())
+            .setNegativeButton("Cancel", null);
+        if (!without.isEmpty()) dialog.setPositiveButton("Continue without", (d, w) -> then.accept(without));
+        dialog.show();
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
@@ -727,9 +740,12 @@ public final class MainActivity extends Activity {
     private void withSettingsAccess(List<Kind> kinds, java.util.function.Consumer<List<Kind>> then) {
         if (!kinds.contains(Kind.SETTINGS) || Settings.System.canWrite(this)) { then.accept(kinds); return; }
         new AppDialog.Builder(this).setTitle("Phone settings")
-            .setMessage("To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.")
-            .setPositiveButton("Allow", (d, w) -> startActivity(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                Uri.parse("package:" + getPackageName()))))
+            .setMessage("To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.")
+            .setPositiveButton("Allow", (d, w) -> {
+                // Allowed there or not, the rest is restored; what still needs it is listed afterwards.
+                afterReturn = () -> then.accept(kinds);
+                startActivity(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:" + getPackageName())));
+            })
             .setNeutralButton("Wallpaper only", (d, w) -> then.accept(kinds))
             .setNegativeButton("Cancel", null).show();
     }

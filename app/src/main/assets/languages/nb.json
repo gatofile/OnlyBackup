@@ -149,7 +149,6 @@
  "Not allowed": "Ikke tillatt",
  "Delete this backup?": "Slette denne kopien?",
  "This cannot be undone.": "Dette kan ikke angres.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "La OnlyBackup endre systeminnstillinger for å gjenopprette lyder, lysstyrke og tidsavbrudd. Start deretter gjenopprettingen på nytt.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Alle innstillinger i OnlyBackup blir som ved installasjonen. Kopiene dine blir.",
  "Continue without": "Fortsett uten",
  "Delete": "Slett",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Bytt tilbake til %s",
  "Switch your messaging app back": "Bytt tilbake meldingsappen",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup er fortsatt standard SMS-app. Nye bildemeldinger går tapt til du bytter tilbake.",
- "%s is your messaging app again": "%s er meldingsappen din igjen"
+ "%s is your messaging app again": "%s er meldingsappen din igjen",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "For å få tilbake lyder, lysstyrke og skjermtidsavbrudd må du la OnlyBackup endre systeminnstillinger. Gjenopprettingen fortsetter når du kommer tilbake.",
+ "Not the default SMS app": "Ikke standard SMS-app",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Uten det kan ikke tekstmeldinger gjenopprettes, og blokkerte numre kan verken leses eller gjenopprettes.\n\nFor en nedlastet app vil Android kanskje først ha dette: åpne appinnstillingene, trykk på de tre prikkene, tillat begrensede innstillinger og prøv igjen."
 }

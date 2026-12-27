@@ -149,7 +149,6 @@
  "Not allowed": "Non consentito",
  "Delete this backup?": "Eliminare questo backup?",
  "This cannot be undone.": "L’operazione non si può annullare.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Per ripristinare suoni, luminosità e spegnimento schermo, consenti a OnlyBackup di modificare le impostazioni di sistema. Poi avvia di nuovo il ripristino.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Tutte le impostazioni di OnlyBackup tornano come all’installazione. I backup restano.",
  "Continue without": "Continua senza",
  "Delete": "Elimina",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Torna a %s",
  "Switch your messaging app back": "Ripristina l’app dei messaggi",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup è ancora l’app SMS predefinita. I nuovi messaggi con immagini vanno persi finché non torni indietro.",
- "%s is your messaging app again": "%s è di nuovo la tua app dei messaggi"
+ "%s is your messaging app again": "%s è di nuovo la tua app dei messaggi",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Per ripristinare suoni, luminosità e spegnimento schermo, consenti a OnlyBackup di modificare le impostazioni di sistema. Il ripristino continua quando torni.",
+ "Not the default SMS app": "Non è l’app SMS predefinita",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Senza, non si possono ripristinare gli SMS, né leggere o ripristinare i numeri bloccati.\n\nPer un’app scaricata, Android può prima richiedere questo: apri le impostazioni dell’app, tocca i tre puntini, consenti le impostazioni con restrizioni e riprova."
 }

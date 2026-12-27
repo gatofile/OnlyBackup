@@ -149,7 +149,6 @@
  "Not allowed": "Niet toegestaan",
  "Delete this backup?": "Deze back-up verwijderen?",
  "This cannot be undone.": "Dit kan niet ongedaan worden gemaakt.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Sta toe dat OnlyBackup systeeminstellingen wijzigt om geluiden, helderheid en time-out terug te zetten. Start daarna het terugzetten opnieuw.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Alle instellingen van OnlyBackup worden weer zoals bij de installatie. Je back-ups blijven.",
  "Continue without": "Doorgaan zonder",
  "Delete": "Verwijderen",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Terug naar %s",
  "Switch your messaging app back": "Zet je berichtenapp terug",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup is nog de standaard sms-app. Nieuwe fotoberichten gaan verloren tot je terugschakelt.",
- "%s is your messaging app again": "%s is weer je berichtenapp"
+ "%s is your messaging app again": "%s is weer je berichtenapp",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Sta toe dat OnlyBackup systeeminstellingen wijzigt om geluiden, helderheid en schermtime-out terug te zetten. Het terugzetten gaat verder als je terugkomt.",
+ "Not the default SMS app": "Niet de standaard sms-app",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Zonder dat kunnen sms-berichten niet worden teruggezet en geblokkeerde nummers niet worden gelezen of teruggezet.\n\nBij een gedownloade app wil Android misschien eerst dit: open de app-instellingen, tik op de drie puntjes, sta beperkte instellingen toe en probeer opnieuw."
 }

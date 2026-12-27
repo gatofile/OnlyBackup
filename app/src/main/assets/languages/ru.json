@@ -149,7 +149,6 @@
  "Not allowed": "Не разрешено",
  "Delete this backup?": "Удалить эту копию?",
  "This cannot be undone.": "Это действие нельзя отменить.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Чтобы вернуть звуки, яркость и отключение экрана, разрешите OnlyBackup менять системные настройки. Затем запустите восстановление снова.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Все настройки OnlyBackup станут такими, как при установке. Копии останутся.",
  "Continue without": "Продолжить без них",
  "Delete": "Удалить",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Вернуть %s",
  "Switch your messaging app back": "Верните приложение сообщений",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup всё ещё приложение SMS по умолчанию. Новые сообщения с картинками теряются, пока вы не вернёте прежнее.",
- "%s is your messaging app again": "%s снова ваше приложение сообщений"
+ "%s is your messaging app again": "%s снова ваше приложение сообщений",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Чтобы вернуть звуки, яркость и тайм-аут экрана, разрешите OnlyBackup изменять системные настройки. Восстановление продолжится, когда вы вернётесь.",
+ "Not the default SMS app": "Не приложение SMS по умолчанию",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Без этого нельзя восстановить SMS, а также прочитать или восстановить заблокированные номера.\n\nДля скачанного приложения Android может сначала потребовать: откройте настройки приложения, нажмите три точки, разрешите ограниченные настройки и повторите."
 }

@@ -149,7 +149,6 @@
  "Not allowed": "ไม่ได้รับอนุญาต",
  "Delete this backup?": "ลบข้อมูลสำรองนี้ไหม",
  "This cannot be undone.": "ไม่สามารถเลิกทำได้",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "หากต้องการคืนค่าเสียง ความสว่าง และเวลาปิดหน้าจอ ให้อนุญาต OnlyBackup แก้ไขการตั้งค่าระบบ แล้วเริ่มกู้คืนอีกครั้ง",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "การตั้งค่าทั้งหมดของ OnlyBackup จะกลับเป็นเหมือนตอนติดตั้ง ข้อมูลสำรองยังอยู่",
  "Continue without": "ทำต่อโดยไม่รวม",
  "Delete": "ลบ",
@@ -205,5 +204,8 @@
  "Switch back to %s": "สลับกลับไปที่ %s",
  "Switch your messaging app back": "สลับแอปข้อความกลับ",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup ยังเป็นแอป SMS เริ่มต้น ข้อความรูปภาพใหม่จะหายจนกว่าจะสลับกลับ",
- "%s is your messaging app again": "%s กลับมาเป็นแอปข้อความของคุณแล้ว"
+ "%s is your messaging app again": "%s กลับมาเป็นแอปข้อความของคุณแล้ว",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "หากต้องการกู้คืนเสียง ความสว่าง และเวลาปิดหน้าจอ ให้อนุญาตให้ OnlyBackup แก้ไขการตั้งค่าระบบ การกู้คืนจะทำต่อเมื่อคุณกลับมา",
+ "Not the default SMS app": "ไม่ใช่แอป SMS เริ่มต้น",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "หากไม่ใช่ จะกู้คืนข้อความไม่ได้ และอ่านหรือกู้คืนหมายเลขที่บล็อกไม่ได้\n\nสำหรับแอปที่ดาวน์โหลดมา Android อาจต้องการสิ่งนี้ก่อน: เปิดการตั้งค่าแอป แตะจุดสามจุด อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง"
 }

@@ -149,7 +149,6 @@
  "Not allowed": "Не дозволено",
  "Delete this backup?": "Видалити цю копію?",
  "This cannot be undone.": "Це не можна скасувати.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Щоб повернути звуки, яскравість і вимкнення екрана, дозвольте OnlyBackup змінювати системні налаштування. Потім запустіть відновлення знову.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Усі налаштування OnlyBackup стануть такими, як під час установлення. Копії залишаться.",
  "Continue without": "Продовжити без них",
  "Delete": "Видалити",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Повернути %s",
  "Switch your messaging app back": "Поверніть застосунок повідомлень",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup досі типовий застосунок SMS. Нові повідомлення з картинками губляться, доки ви не повернете попередній.",
- "%s is your messaging app again": "%s знову ваш застосунок повідомлень"
+ "%s is your messaging app again": "%s знову ваш застосунок повідомлень",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Щоб повернути звуки, яскравість і тайм-аут екрана, дозвольте OnlyBackup змінювати системні налаштування. Відновлення продовжиться, коли ви повернетеся.",
+ "Not the default SMS app": "Не типовий застосунок SMS",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Без цього не можна відновити SMS, а також прочитати чи відновити заблоковані номери.\n\nДля завантаженого застосунку Android може спершу вимагати: відкрийте налаштування застосунку, торкніться трьох крапок, дозвольте обмежені налаштування й спробуйте ще раз."
 }

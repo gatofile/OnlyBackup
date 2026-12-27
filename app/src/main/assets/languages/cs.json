@@ -149,7 +149,6 @@
  "Not allowed": "Nepovoleno",
  "Delete this backup?": "Smazat tuto zálohu?",
  "This cannot be undone.": "Tuto akci nelze vrátit.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Chcete-li obnovit zvuky, jas a zhasínání, povolte OnlyBackup měnit nastavení systému. Pak spusťte obnovení znovu.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Všechna nastavení OnlyBackup budou jako po instalaci. Zálohy zůstanou.",
  "Continue without": "Pokračovat bez nich",
  "Delete": "Smazat",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Přepnout zpět na %s",
  "Switch your messaging app back": "Vraťte aplikaci pro zprávy",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup je stále výchozí aplikací pro SMS. Nové obrázkové zprávy se ztrácejí, dokud nepřepnete zpět.",
- "%s is your messaging app again": "%s je znovu vaše aplikace pro zprávy"
+ "%s is your messaging app again": "%s je znovu vaše aplikace pro zprávy",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Chcete-li vrátit zvuky, jas a vypínání obrazovky, povolte OnlyBackup měnit nastavení systému. Obnovení bude pokračovat, až se vrátíte.",
+ "Not the default SMS app": "Není výchozí aplikací pro SMS",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bez toho nelze obnovit textové zprávy ani číst či obnovit blokovaná čísla.\n\nU stažené aplikace může Android nejdřív chtít toto: otevřete nastavení aplikace, klepněte na tři tečky, povolte omezená nastavení a zkuste to znovu."
 }

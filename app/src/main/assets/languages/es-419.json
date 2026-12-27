@@ -149,7 +149,6 @@
  "Not allowed": "No permitido",
  "Delete this backup?": "¿Eliminar esta copia?",
  "This cannot be undone.": "No se puede deshacer.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Para recuperar sonidos, brillo y tiempo de espera, permite que OnlyBackup cambie la configuración del sistema. Luego empieza la restauración otra vez.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Toda la configuración de OnlyBackup vuelve a como estaba al instalarla. Tus copias se quedan.",
  "Continue without": "Continuar sin ellos",
  "Delete": "Eliminar",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Volver a %s",
  "Switch your messaging app back": "Recupera tu app de mensajes",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup sigue siendo la app de SMS predeterminada. Los nuevos mensajes con imágenes se pierden hasta que vuelvas a cambiar.",
- "%s is your messaging app again": "%s vuelve a ser tu app de mensajes"
+ "%s is your messaging app again": "%s vuelve a ser tu app de mensajes",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para recuperar sonidos, brillo y tiempo de pantalla, permite que OnlyBackup cambie los ajustes del sistema. La restauración sigue cuando vuelvas.",
+ "Not the default SMS app": "No es la app de SMS predeterminada",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sin eso no se pueden restaurar los mensajes de texto, ni leer o restaurar los números bloqueados.\n\nCon una app descargada, Android puede pedir antes esto: abre los ajustes de la app, toca los tres puntos, permite los ajustes restringidos y vuelve a intentarlo."
 }

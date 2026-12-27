@@ -149,7 +149,6 @@
  "Not allowed": "未獲允許",
  "Delete this backup?": "要刪除這份備份嗎？",
  "This cannot be undone.": "這項操作無法復原。",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "要還原音效、亮度和螢幕逾時，請允許 OnlyBackup 修改系統設定。然後重新開始還原。",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "OnlyBackup 的所有設定會回到安裝時的狀態。備份會保留。",
  "Continue without": "略過這些並繼續",
  "Delete": "刪除",
@@ -205,5 +204,8 @@
  "Switch back to %s": "切換回 %s",
  "Switch your messaging app back": "請換回您的簡訊應用程式",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup 仍是預設簡訊應用程式。換回之前，新的多媒體訊息會遺失。",
- "%s is your messaging app again": "%s 已重新成為您的簡訊應用程式"
+ "%s is your messaging app again": "%s 已重新成為您的簡訊應用程式",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "要還原音效、亮度和螢幕逾時，請允許 OnlyBackup 修改系統設定。返回後會繼續還原。",
+ "Not the default SMS app": "不是預設簡訊應用程式",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "否則無法還原簡訊，也無法讀取或還原封鎖的號碼。\n\n對下載安裝的應用程式，Android 可能要求先：開啟應用程式設定，點三個點，允許受限制的設定，然後再試一次。"
 }

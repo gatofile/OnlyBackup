@@ -149,7 +149,6 @@
  "Not allowed": "अनुमति नहीं",
  "Delete this backup?": "यह बैकअप मिटाएँ?",
  "This cannot be undone.": "इसे पलटा नहीं जा सकता।",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "आवाज़ें, चमक और स्क्रीन टाइमआउट वापस लाने के लिए OnlyBackup को सिस्टम सेटिंग बदलने दें। फिर दोबारा वापस लाना शुरू करें।",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "OnlyBackup की सभी सेटिंग इंस्टॉल के समय जैसी हो जाएँगी। आपके बैकअप रहेंगे।",
  "Continue without": "इनके बिना जारी रखें",
  "Delete": "मिटाएँ",
@@ -205,5 +204,8 @@
  "Switch back to %s": "%s पर वापस जाएँ",
  "Switch your messaging app back": "अपना संदेश ऐप वापस लाएँ",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup अब भी डिफ़ॉल्ट SMS ऐप है। वापस बदलने तक नए चित्र संदेश खो जाते हैं।",
- "%s is your messaging app again": "%s फिर से आपका संदेश ऐप है"
+ "%s is your messaging app again": "%s फिर से आपका संदेश ऐप है",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "आवाज़ें, चमक और स्क्रीन टाइमआउट वापस लाने के लिए OnlyBackup को सिस्टम सेटिंग बदलने दें। लौटने पर रीस्टोर जारी रहेगा।",
+ "Not the default SMS app": "डिफ़ॉल्ट SMS ऐप नहीं है",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "इसके बिना संदेश वापस नहीं लाए जा सकते, और ब्लॉक किए गए नंबर पढ़े या वापस नहीं लाए जा सकते।\n\nडाउनलोड किए गए ऐप के लिए Android पहले यह चाह सकता है: ऐप सेटिंग खोलें, तीन बिंदु दबाएँ, प्रतिबंधित सेटिंग की अनुमति दें, और फिर कोशिश करें।"
 }

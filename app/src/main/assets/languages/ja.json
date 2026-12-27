@@ -149,7 +149,6 @@
  "Not allowed": "許可されていません",
  "Delete this backup?": "このバックアップを削除しますか？",
  "This cannot be undone.": "元に戻せません。",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "サウンド、明るさ、消灯時間を戻すには、OnlyBackupにシステム設定の変更を許可してください。その後もう一度復元してください。",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "OnlyBackupの設定はすべてインストール時の状態に戻ります。バックアップは残ります。",
  "Continue without": "除いて続行",
  "Delete": "削除",
@@ -205,5 +204,8 @@
  "Switch back to %s": "%sに戻す",
  "Switch your messaging app back": "メッセージアプリを元に戻してください",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup がまだ既定の SMS アプリです。元に戻すまで、新しい画像メッセージは失われます。",
- "%s is your messaging app again": "%sがメッセージアプリに戻りました"
+ "%s is your messaging app again": "%sがメッセージアプリに戻りました",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "着信音、明るさ、画面消灯時間を戻すには、OnlyBackup にシステム設定の変更を許可してください。戻ると復元が続きます。",
+ "Not the default SMS app": "既定の SMS アプリではありません",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "そのままでは、SMS の復元も、ブロックした番号の読み取りや復元もできません。\n\nダウンロードしたアプリの場合、Android が先に次の操作を求めることがあります: アプリの設定を開き、︙をタップし、制限付き設定を許可してから、もう一度お試しください。"
 }

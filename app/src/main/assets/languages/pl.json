@@ -149,7 +149,6 @@
  "Not allowed": "Brak zezwolenia",
  "Delete this backup?": "Usunąć tę kopię?",
  "This cannot be undone.": "Tego nie można cofnąć.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "Aby przywrócić dźwięki, jasność i wygaszanie, pozwól OnlyBackup zmieniać ustawienia systemu. Potem zacznij przywracanie od nowa.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Wszystkie ustawienia OnlyBackup wrócą do stanu z instalacji. Kopie zostają.",
  "Continue without": "Kontynuuj bez tego",
  "Delete": "Usuń",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Wróć do: %s",
  "Switch your messaging app back": "Przywróć aplikację do wiadomości",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup nadal jest domyślną aplikacją SMS. Nowe wiadomości ze zdjęciami przepadają, dopóki nie przełączysz z powrotem.",
- "%s is your messaging app again": "%s znów jest Twoją aplikacją do wiadomości"
+ "%s is your messaging app again": "%s znów jest Twoją aplikacją do wiadomości",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Aby przywrócić dźwięki, jasność i czas wygaszania ekranu, pozwól OnlyBackup zmieniać ustawienia systemu. Przywracanie będzie kontynuowane po powrocie.",
+ "Not the default SMS app": "To nie domyślna aplikacja SMS",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bez tego nie można przywrócić SMS-ów ani odczytać czy przywrócić zablokowanych numerów.\n\nW przypadku pobranej aplikacji Android może najpierw wymagać: otwórz ustawienia aplikacji, dotknij trzech kropek, zezwól na ustawienia z ograniczeniami i spróbuj ponownie."
 }

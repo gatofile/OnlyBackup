@@ -149,7 +149,6 @@
  "Not allowed": "Nincs engedélyezve",
  "Delete this backup?": "Törlöd ezt a mentést?",
  "This cannot be undone.": "Ez nem vonható vissza.",
- "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. Then start the restore again.": "A hangok, a fényerő és az időkorlát visszaállításához engedd, hogy az OnlyBackup módosítsa a rendszerbeállításokat. Utána indítsd újra a visszaállítást.",
  "All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.": "Az OnlyBackup minden beállítása a telepítéskori lesz. A mentések megmaradnak.",
  "Continue without": "Folytatás nélkülük",
  "Delete": "Törlés",
@@ -205,5 +204,8 @@
  "Switch back to %s": "Vissza erre: %s",
  "Switch your messaging app back": "Állítsd vissza az üzenetküldőt",
  "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "Még az OnlyBackup az alapértelmezett SMS-alkalmazás. Az új képes üzenetek elvesznek, amíg vissza nem váltasz.",
- "%s is your messaging app again": "Újra a(z) %s az üzenetküldőd"
+ "%s is your messaging app again": "Újra a(z) %s az üzenetküldőd",
+ "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "A hangok, a fényerő és a képernyő-időkorlát visszaállításához engedd, hogy az OnlyBackup módosítsa a rendszerbeállításokat. A visszaállítás folytatódik, amikor visszatérsz.",
+ "Not the default SMS app": "Nem az alapértelmezett SMS-alkalmazás",
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "E nélkül az SMS-ek nem állíthatók vissza, a letiltott számok pedig nem olvashatók és nem állíthatók vissza.\n\nLetöltött alkalmazásnál az Android előbb ezt kérheti: nyisd meg az alkalmazás beállításait, koppints a három pontra, engedélyezd a korlátozott beállításokat, majd próbáld újra."
 }

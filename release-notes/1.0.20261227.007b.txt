@@ -1,0 +1,3 @@
+• Fixed: a restore stopped without restoring anything after you allowed "change system settings". It now goes on when you come back
+• If Android refuses to make OnlyBackup your SMS app, it now says so and how to allow it, instead of skipping the messages
+• A problem with the files no longer stops the messages and the rest from being restored
