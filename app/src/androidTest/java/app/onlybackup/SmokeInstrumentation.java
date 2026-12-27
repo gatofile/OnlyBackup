@@ -38,8 +38,9 @@ public final class SmokeInstrumentation extends Instrumentation {
             if (screensOnly) firstOpening();
             else {
                 backupAndRestore();
-                reminder();
                 screens();
+                // Last, as it removes the backups.
+                reminder();
             }
             result.putString("stream", "\nmemory card: " + (Backups.card(app) != null) + "\nPASS\n");
             finish(Activity.RESULT_OK, result);

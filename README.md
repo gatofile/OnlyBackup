@@ -17,11 +17,21 @@ nothing uploaded.
 - The installed apps (their APK files)
 - Wallpapers, ringtone and notification sounds, brightness and screen timeout
 
+## Backing up and restoring
+
+A backup is made when you tap **Back up now**: there is no automatic one, as Android may need you for its questions.
+**Backup reminder** can send a notification every day or every week when one is due.
+
+After a restore, OnlyBackup lists what it did not restore and why. What you deleted may still be in the recycle bin of
+the app that showed it; restore it from there.
+
 ## What Android does not allow
 
 Without root no app can read what is inside other apps (logins, game progress, chats kept inside the app), Wi-Fi
 passwords, or the phone's alarms. Restoring messages needs OnlyBackup to be the default SMS app for a moment.
-Android asks before it installs each restored app.
+Android asks before it installs each restored app. When OnlyBackup was the default SMS app for a backup or a restore,
+a pop-up gives your messaging app back afterwards. For a downloaded app, Android 15 and newer may not let you allow
+"change system settings", which sounds and brightness need, until you allow restricted settings in the app settings.
 
 ## Two versions
 
