@@ -8,6 +8,8 @@ import android.os.StatFs;
 import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import org.json.*;
 
 /** Makes, lists and restores backups. */
@@ -21,6 +23,15 @@ final class Backups {
 
     static File phone() { return Environment.getExternalStorageDirectory(); }
     static Store store() { return new Store(new File(phone(), FOLDER)); }
+
+    /** The memory card, or null when the phone has none in it. */
+    static File card(Context context) {
+        File[] own = context.getExternalFilesDirs(null);
+        // The first one is the phone's own storage.
+        for (int i = 1; i < own.length; i++)
+            if (own[i] != null && Environment.isExternalStorageRemovable(own[i])) return SharedFiles.volume(own[i]);
+        return null;
+    }
 
     static List<Info> list() {
         List<Info> found = new ArrayList<>();
@@ -73,6 +84,7 @@ final class Backups {
                     switch (kind) {
                         case CONTACTS -> Contacts.backup(context, store, folder, job);
                         case CALLS -> Calls.backup(context, folder, job);
+                        case BLOCKED -> Blocked.backup(context, store, folder, job);
                         case MESSAGES -> Messages.backup(context, store, folder, job);
                         case CALENDAR -> Calendars.backup(context, folder, job);
                         case APPS -> Apps.backup(context, store, folder, job);
@@ -85,7 +97,7 @@ final class Backups {
                     job.problem(kind, "Could not be saved", error);
                 }
             }
-            files(store, folder, job);
+            files(context, store, folder, job);
             job.check();
             JSONObject counts = new JSONObject();
             for (Map.Entry<Kind, Integer> one : job.counts.entrySet()) counts.put(one.getKey().name(), one.getValue());
@@ -113,7 +125,7 @@ final class Backups {
         return total;
     }
 
-    private static void files(Store store, File folder, Job job) throws Exception {
+    private static void files(Context context, Store store, File folder, Job job) throws Exception {
         boolean[] wanted = {job.kinds.contains(Kind.PHOTOS), job.kinds.contains(Kind.MUSIC), job.kinds.contains(Kind.FILES)};
         if (!wanted[0] && !wanted[1] && !wanted[2]) return;
         job.start("Looking for files…", 0);
@@ -122,24 +134,33 @@ final class Backups {
         List<String> ids = store.ids();
         if (!ids.isEmpty()) for (String line : Store.lines(new File(store.backup(ids.get(0)), FILES))) {
             JSONObject file = new JSONObject(line);
-            known.put(file.getString("p") + "|" + file.getLong("s") + "|" + file.getLong("t"), file.getString("h"));
+            known.put(file.optString("v") + "|" + file.getString("p") + "|" + file.getLong("s") + "|" + file.getLong("t"), file.getString("h"));
         }
-        List<SharedFiles.Found> files = SharedFiles.find(phone(), wanted, SKIP, job);
+        List<SharedFiles.Found> files = new ArrayList<>(SharedFiles.find(phone(), wanted, SKIP, job));
+        // The memory card's files come after the phone's own, and are marked as its own.
+        int onPhone = files.size();
+        File card = card(context);
+        if (card != null) files.addAll(SharedFiles.find(card, wanted, SKIP, job));
         long needed = 0;
-        for (SharedFiles.Found file : files) {
-            String hash = known.get(file.path() + "|" + file.size() + "|" + file.time());
+        for (int i = 0; i < files.size(); i++) {
+            SharedFiles.Found file = files.get(i);
+            String hash = known.get((i < onPhone ? "" : SharedFiles.CARD) + "|" + file.path() + "|" + file.size() + "|" + file.time());
             if (hash == null || store.object(hash).length() != file.size()) needed += file.size();
         }
         if (needed > free() - (100L << 20)) throw new IOException("Not enough space for the files");
         job.start("Copying files…", files.size());
         try (BufferedWriter out = Store.writer(new File(folder, FILES))) {
-            for (SharedFiles.Found file : files) {
+            for (int i = 0; i < files.size(); i++) {
+                SharedFiles.Found file = files.get(i);
+                String volume = i < onPhone ? "" : SharedFiles.CARD;
                 job.check(); job.done++;
                 Kind kind = Kind.values()[SharedFiles.kind(file.file().getName())];
                 try {
-                    String hash = known.get(file.path() + "|" + file.size() + "|" + file.time());
+                    String hash = known.get(volume + "|" + file.path() + "|" + file.size() + "|" + file.time());
                     if (hash == null || store.object(hash).length() != file.size()) hash = store.keep(file.file(), job);
-                    out.write(new JSONObject().put("p", file.path()).put("s", file.size()).put("t", file.time()).put("h", hash).toString());
+                    JSONObject line = new JSONObject().put("p", file.path()).put("s", file.size()).put("t", file.time()).put("h", hash);
+                    if (!volume.isEmpty()) line.put("v", volume);
+                    out.write(line.toString());
                     out.newLine();
                     job.count(kind);
                 } catch (Store.Cancelled stop) { throw stop; }
@@ -162,6 +183,7 @@ final class Backups {
                 switch (kind) {
                     case CONTACTS -> Contacts.restore(context, store, folder, job);
                     case CALLS -> Calls.restore(context, folder, job);
+                    case BLOCKED -> Blocked.restore(context, folder, job);
                     case MESSAGES -> Messages.restore(context, store, folder, job);
                     case CALENDAR -> Calendars.restore(context, folder, job);
                     case SETTINGS -> PhoneSettings.restore(context, store, folder, job);
@@ -179,6 +201,7 @@ final class Backups {
         List<String> lines = Store.lines(new File(folder, FILES));
         job.start("Restoring files…", lines.size());
         List<String> added = new ArrayList<>();
+        File card = card(context);
         try {
             for (String line : lines) {
                 job.check(); job.done++;
@@ -188,7 +211,7 @@ final class Backups {
                 if (!wanted[type]) continue;
                 try {
                     String hash = file.getString("h");
-                    File target = SharedFiles.place(store, SharedFiles.target(phone(), path), file.getLong("s"), hash, job);
+                    File target = SharedFiles.place(store, SharedFiles.target(SharedFiles.base(phone(), card, file.optString("v")), path), file.getLong("s"), hash, job);
                     if (target == null) continue;
                     store.restore(hash, target, job);
                     target.setLastModified(file.getLong("t"));
@@ -201,9 +224,20 @@ final class Backups {
                 }
             }
         } finally {
-            // So that the gallery and the music apps see them.
-            for (int i = 0; i < added.size(); i += 500)
-                MediaScannerConnection.scanFile(context, added.subList(i, Math.min(i + 500, added.size())).toArray(new String[0]), null, null);
+            scan(context, added);
         }
+    }
+
+    /**
+     * So that the gallery and the music apps see them. Waits a while, as a restored sound has to be known
+     * before it can become a ringtone again.
+     */
+    private static void scan(Context context, List<String> added) {
+        CountDownLatch left = new CountDownLatch(added.size());
+        for (int i = 0; i < added.size(); i += 500)
+            MediaScannerConnection.scanFile(context, added.subList(i, Math.min(i + 500, added.size())).toArray(new String[0]), null,
+                (path, uri) -> left.countDown());
+        try { left.await(60, TimeUnit.SECONDS); }
+        catch (InterruptedException stopped) { Thread.currentThread().interrupt(); }
     }
 }

@@ -36,6 +36,13 @@ public final class StoreTest {
         check(SharedFiles.find(phone, new boolean[]{false, true, false}, skip, Store.NEVER).size() == 1, "music only");
         check(SharedFiles.kind("noending") == SharedFiles.OTHER, "no ending");
 
+        check(SharedFiles.volume(new File("/storage/1A2B-3C4D/Android/data/app.onlybackup/files")).equals(new File("/storage/1A2B-3C4D")), "card");
+        File card = new File(temp, "card");
+        card.mkdirs();
+        check(SharedFiles.base(phone, card, "").equals(phone), "the phone's files stay on the phone");
+        check(SharedFiles.base(phone, card, SharedFiles.CARD).equals(card), "back to the card");
+        check(SharedFiles.base(phone, null, SharedFiles.CARD).equals(new File(phone, "SD card")), "no card");
+
         Store store = new Store(saved);
         String first = store.create("20260101-100000");
         List<String> hashes = new ArrayList<>();

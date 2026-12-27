@@ -1,0 +1,5 @@
+• Open backup folder: a new button on the first screen
+• Files on the SD card are backed up and restored too
+• Contacts keep their groups, their own ringtone and "send to voicemail"
+• Blocked numbers can be backed up: switch them on when you back up (needs OnlyBackup as the default SMS app for a moment)
+• Android's questions now come when you first open the app; what you refuse stays off until you switch it on

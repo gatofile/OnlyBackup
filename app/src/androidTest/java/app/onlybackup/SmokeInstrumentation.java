@@ -35,7 +35,7 @@ public final class SmokeInstrumentation extends Instrumentation {
             resolver = app.getContentResolver();
             backupAndRestore();
             screens();
-            result.putString("stream", "\nPASS\n");
+            result.putString("stream", "\nmemory card: " + (Backups.card(app) != null) + "\nPASS\n");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable failed) {
             StringWriter trace = new StringWriter();
@@ -89,7 +89,25 @@ public final class SmokeInstrumentation extends Instrumentation {
         picture.compress(Bitmap.CompressFormat.PNG, 100, png);
         contact.add(ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI).withValueBackReference("raw_contact_id", 0)
             .withValue("mimetype", Photo.CONTENT_ITEM_TYPE).withValue("data15", png.toByteArray()).build());
+        ContentValues family = new ContentValues();
+        family.put("title", "Smoke family");
+        long group = ContentUris.parseId(resolver.insert(ContactsContract.Groups.CONTENT_URI, family));
+        contact.add(ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI).withValueBackReference("raw_contact_id", 0)
+            .withValue("mimetype", "vnd.android.cursor.item/group_membership").withValue("data1", group).build());
         resolver.applyBatch(ContactsContract.AUTHORITY, contact);
+        ContentValues voicemail = new ContentValues();
+        voicemail.put("send_to_voicemail", 1);
+        resolver.update(ContactsContract.RawContacts.CONTENT_URI, voicemail, null, null);
+
+        ContentValues blocked = new ContentValues();
+        blocked.put("original_number", "+351910000002");
+        resolver.insert(android.provider.BlockedNumberContract.BlockedNumbers.CONTENT_URI, blocked);
+
+        File card = Backups.card(app);
+        if (card != null) {
+            new File(card, "Smoke").mkdirs();
+            Files.write(new File(card, "Smoke/card.txt").toPath(), "on the card".getBytes(StandardCharsets.UTF_8));
+        }
 
         ContentValues call = new ContentValues();
         call.put("number", "+351910000001"); call.put("type", 1); call.put("date", 1_700_000_000_000L); call.put("duration", 42);
@@ -127,7 +145,7 @@ public final class SmokeInstrumentation extends Instrumentation {
         resolver.insert(Uri.parse("content://mms/" + mmsId + "/addr"), from);
 
         Job backup = run(false, null);
-        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.MESSAGES, Kind.CALENDAR, Kind.SETTINGS})
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.BLOCKED, Kind.MESSAGES, Kind.CALENDAR, Kind.SETTINGS})
             check(of(backup, kind) > 0, "nothing saved for " + kind);
         check(Backups.list().size() == 1, "one backup listed");
 
@@ -142,6 +160,9 @@ public final class SmokeInstrumentation extends Instrumentation {
         write("Documents/smoke notes.txt", "changed since");
         resolver.delete(ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), null, null);
         resolver.delete(CallLog.Calls.CONTENT_URI, null, null);
+        resolver.delete(ContactsContract.Groups.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), "title=?", new String[]{"Smoke family"});
+        android.provider.BlockedNumberContract.unblock(app, "+351910000002");
+        if (card != null) new File(card, "Smoke/card.txt").delete();
         resolver.delete(calendars, "account_name=?", new String[]{"smoke"});
         resolver.delete(Uri.parse("content://sms"), null, null);
         resolver.delete(Uri.parse("content://mms"), null, null);
@@ -154,6 +175,14 @@ public final class SmokeInstrumentation extends Instrumentation {
         check(count(ContactsContract.Data.CONTENT_URI, "data1='Ada Smoke'") == 1, "contact name");
         check(count(ContactsContract.Data.CONTENT_URI, "mimetype='" + Photo.CONTENT_ITEM_TYPE + "' AND data15 IS NOT NULL") == 1, "contact photo");
         check(count(CallLog.Calls.CONTENT_URI, "duration=42") == 1, "call");
+        check(count(ContactsContract.Groups.CONTENT_URI, "title='Smoke family' AND deleted=0") == 1, "group");
+        try (Cursor cursor = resolver.query(ContactsContract.Groups.CONTENT_URI, new String[]{"_id"}, "title='Smoke family' AND deleted=0", null, null)) {
+            check(cursor.moveToFirst() && count(ContactsContract.Data.CONTENT_URI,
+                "mimetype='vnd.android.cursor.item/group_membership' AND data1=" + cursor.getLong(0)) == 1, "group membership");
+        }
+        check(count(ContactsContract.RawContacts.CONTENT_URI, "send_to_voicemail=1 AND deleted=0") == 1, "send to voicemail");
+        check(android.provider.BlockedNumberContract.isBlocked(app, "+351910000002"), "blocked number");
+        if (card != null) check(new File(card, "Smoke/card.txt").isFile(), "the card's file");
         check(count(CalendarContract.Events.CONTENT_URI, "title='Smoke party' AND deleted=0") == 1, "event");
         check(count(Uri.parse("content://sms"), "body='hello from smoke'") == 1, "sms");
         check(count(Uri.parse("content://mms"), null) == 1, "mms");
@@ -166,7 +195,7 @@ public final class SmokeInstrumentation extends Instrumentation {
 
         // Restoring again must not double anything.
         Job again = run(true, backup.id);
-        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.MESSAGES, Kind.CALENDAR})
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.BLOCKED, Kind.MESSAGES, Kind.CALENDAR})
             check(of(again, kind) == 0, "restored twice: " + kind + " " + of(again, kind));
     }
 
@@ -186,6 +215,9 @@ public final class SmokeInstrumentation extends Instrumentation {
             tap(activity, step[0]);
             picture(step[1]);
         }
+        check(app.getPackageManager().resolveActivity(MainActivity.folderIntent(), 0) != null, "nothing opens the backup folder");
+        app.startActivity(MainActivity.folderIntent());
+        picture("folder");
     }
 
     private void tap(Activity activity, String tag) throws Exception {

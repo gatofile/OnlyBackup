@@ -10,7 +10,7 @@ final class Choices {
 
     static SharedPreferences saved(Context context) { return context.getSharedPreferences("onlybackup", Context.MODE_PRIVATE); }
 
-    static boolean included(Context context, Kind kind) { return saved(context).getBoolean("include_" + kind.name(), true); }
+    static boolean included(Context context, Kind kind) { return saved(context).getBoolean("include_" + kind.name(), kind != Kind.BLOCKED); }
     static void include(Context context, Kind kind, boolean on) { saved(context).edit().putBoolean("include_" + kind.name(), on).apply(); }
 
     static List<Kind> kinds(Context context) {

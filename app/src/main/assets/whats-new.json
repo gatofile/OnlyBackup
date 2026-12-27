@@ -1,5 +1,12 @@
 [
  {
+  "tag_name": "v1.0.20261227.004b",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-27T10:01:05Z",
+  "body": "• Open backup folder: a new button on the first screen\n• Files on the SD card are backed up and restored too\n• Contacts keep their groups, their own ringtone and \"send to voicemail\"\n• Blocked numbers can be backed up: switch them on when you back up (needs OnlyBackup as the default SMS app for a moment)\n• Android's questions now come when you first open the app; what you refuse stays off until you switch it on"
+ },
+ {
   "tag_name": "v1.0.20261227.003b",
   "draft": false,
   "prerelease": true,

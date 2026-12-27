@@ -17,6 +17,22 @@ final class SharedFiles {
         return PICTURE.contains(end) ? PHOTOS : SOUND.contains(end) ? MUSIC : OTHER;
     }
 
+    /** How a saved list marks a file of the memory card. */
+    static final String CARD = "sd";
+
+    /** The top of the storage that holds an app's own folder, /storage/XXXX/Android/data/app/files. */
+    static File volume(File own) {
+        for (File folder = own; folder != null; folder = folder.getParentFile())
+            if (folder.getName().equals("Android")) return folder.getParentFile();
+        return null;
+    }
+
+    /** Where the files of a volume go back. Without a card to write to, they go in a folder on the phone. */
+    static File base(File phone, File card, String volume) {
+        if (!volume.equals(CARD)) return phone;
+        return card != null && card.canWrite() ? card : new File(phone, "SD card");
+    }
+
     record Found(File file, String path, long size, long time) {}
 
     /**

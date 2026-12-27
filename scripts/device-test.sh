@@ -19,7 +19,7 @@ adb shell cmd role get-role-holders android.app.role.SMS || true
 adb shell appops get app.onlybackup | grep -i -E 'sms|cell|wap|mms' || true
 adb shell am instrument -w -r app.onlybackup.test/app.onlybackup.SmokeInstrumentation | tee device-results/test.txt
 adb logcat -d -v time AndroidRuntime:E OnlyBackup:V SmsApplication:V '*:S' > device-results/log.txt || true
-for name in home settings more; do
+for name in home settings more folder; do
     adb pull "/sdcard/Android/data/app.onlybackup/files/$name.png" device-results/ || true
 done
 grep -q '^PASS' device-results/test.txt || { cat device-results/log.txt; exit 1; }

@@ -8,7 +8,9 @@ nothing uploaded.
 ## What it saves
 
 - Photos, videos, music, documents and all other files in the phone's storage, also WhatsApp's media and its own local backups
-- Contacts with their photos
+- Contacts with their photos, groups, own ringtones and "send to voicemail"
+- Blocked numbers, if you choose them (OnlyBackup is the default SMS app for a moment)
+- The files of an SD card, with the photos, music and documents
 - Call history
 - SMS and MMS
 - Calendar events and reminders

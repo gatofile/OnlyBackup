@@ -13,6 +13,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.*;
+import android.provider.DocumentsContract;
 import android.provider.Settings;
 import android.provider.Telephony;
 import android.text.format.Formatter;
@@ -39,6 +40,8 @@ public final class MainActivity extends Activity {
     private Runnable afterPermissions, afterRole;
     private String[] asked;
     private boolean backupWaitsForStorage;
+    /** What goes on when the screen is back from Android's settings. */
+    private Runnable afterReturn;
     private boolean seen;
     private List<Backups.Info> backups = List.of();
     private ProgressBar progress;
@@ -109,12 +112,80 @@ public final class MainActivity extends Activity {
         else registerReceiver(installed, results);
         updates.prepare();
         showHome();
-        if (state == null) shortcut(getIntent());
+        if (state == null) {
+            if (!Choices.saved(this).getBoolean("setup", false)) setUp();
+            else shortcut(getIntent());
+        }
     }
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         shortcut(intent);
+    }
+
+    /** The first opening: asks for everything at once, so that no backup has to stop for it. */
+    private void setUp() {
+        Choices.saved(this).edit().putBoolean("setup", true).apply();
+        LinkedHashSet<String> needed = new LinkedHashSet<>();
+        for (Kind kind : Kind.values()) Collections.addAll(needed, kind.permissions(true));
+        if (Build.VERSION.SDK_INT >= 33) {
+            needed.add(Manifest.permission.POST_NOTIFICATIONS);
+            needed.add(Manifest.permission.READ_MEDIA_IMAGES);
+        }
+        if (Build.VERSION.SDK_INT < 30) {
+            needed.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+            needed.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        }
+        needed.removeIf(permission -> granted(this, new String[]{permission}));
+        Runnable files = () -> {
+            loadBackups();
+            showHome();
+            if (Build.VERSION.SDK_INT >= 30 && !hasStorage(this)) new AppDialog.Builder(this).setTitle("Access to your files")
+                .setMessage("The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.")
+                .setPositiveButton("Allow access", (d, w) -> askStorage())
+                .setNegativeButton("Cancel", null).show();
+        };
+        if (needed.isEmpty()) files.run();
+        else ask(needed.toArray(new String[0]), files);
+    }
+
+    /** Whether Android allows what backing up this kind needs. */
+    private boolean available(Kind kind) {
+        return granted(this, kind.permissions(false)) && (!kind.needsStorage() || hasStorage(this));
+    }
+
+    /** A kind that was switched on without being allowed: asks, and switches it on when Android says yes. */
+    private void allow(Kind kind, Switch toggle) {
+        Runnable then = () -> {
+            if (available(kind)) toggle.setChecked(true);
+            else if (!granted(this, kind.permissions(false))) notAllowed(List.of(kind));
+        };
+        List<String> needed = new ArrayList<>(Arrays.asList(kind.permissions(true)));
+        // Only the wallpaper needs this one, so saying no does not leave out the other phone settings.
+        if (kind == Kind.SETTINGS && Build.VERSION.SDK_INT >= 33) needed.add(Manifest.permission.READ_MEDIA_IMAGES);
+        needed.removeIf(permission -> granted(this, new String[]{permission}));
+        if (!granted(this, kind.permissions(false))) ask(needed.toArray(new String[0]), then);
+        else if (kind.needsStorage() && !hasStorage(this)) {
+            if (Build.VERSION.SDK_INT >= 30) afterReturn = then;
+            askStorage(then);
+        }
+    }
+
+    private void notAllowed(List<Kind> refused) {
+        new AppDialog.Builder(this).setTitle("Not allowed").setMessage(refusal(refused))
+            .setNeutralButton("App settings", (d, w) -> appSettings())
+            .setNegativeButton("Close", null).show();
+    }
+
+    private String refusal(List<Kind> refused) {
+        StringBuilder names = new StringBuilder();
+        for (Kind kind : refused) names.append("\n• ").append(Texts.t(kind.title));
+        return Texts.t("Android did not allow these:") + names + "\n\n" +
+            Texts.t("If Android does not ask any more, open the app settings. For messages and calls you may first have to tap the three dots there and allow restricted settings.");
+    }
+
+    private void appSettings() {
+        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
     }
 
     /** Opened from a shortcut on the app's icon. */
@@ -132,6 +203,7 @@ public final class MainActivity extends Activity {
         loadBackups();
         showHome();
         if (backupWaitsForStorage && hasStorage(this)) { backupWaitsForStorage = false; chooseBackup(); }
+        if (afterReturn != null) { Runnable then = afterReturn; afterReturn = null; then.run(); }
     }
 
     @Override protected void onPause() {
@@ -173,11 +245,15 @@ public final class MainActivity extends Activity {
         return true;
     }
 
-    private void askStorage() {
+    private void askStorage() { askStorage(() -> {}); }
+
+    /** Before Android 11 the answer comes here; newer ones show their settings, and onResume goes on. */
+    private void askStorage(Runnable then) {
         if (Build.VERSION.SDK_INT < 30) {
             ask(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, () -> {
                 loadBackups(); showHome();
                 if (hasStorage(this) && backupWaitsForStorage) { backupWaitsForStorage = false; chooseBackup(); }
+                then.run();
             });
             return;
         }
@@ -203,24 +279,13 @@ public final class MainActivity extends Activity {
         LinkedHashSet<String> needed = new LinkedHashSet<>();
         for (Kind kind : kinds) for (String permission : kind.permissions(restoring))
             if (!granted(this, new String[]{permission})) needed.add(permission);
-        if (Build.VERSION.SDK_INT >= 33 && !granted(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}))
-            needed.add(Manifest.permission.POST_NOTIFICATIONS);
-        // Only the wallpaper needs this one, so saying no does not leave out the other phone settings.
-        if (Build.VERSION.SDK_INT >= 33 && !restoring && kinds.contains(Kind.SETTINGS)
-                && !granted(this, new String[]{Manifest.permission.READ_MEDIA_IMAGES}))
-            needed.add(Manifest.permission.READ_MEDIA_IMAGES);
         Runnable go = () -> {
             List<Kind> allowed = new ArrayList<>(), refused = new ArrayList<>();
             for (Kind kind : kinds) (granted(this, kind.permissions(restoring)) ? allowed : refused).add(kind);
             if (refused.isEmpty()) { then.accept(allowed); return; }
-            StringBuilder names = new StringBuilder();
-            for (Kind kind : refused) names.append("\n• ").append(Texts.t(kind.title));
-            new AppDialog.Builder(this).setTitle("Not allowed")
-                .setMessage(Texts.t("Android did not allow these:") + names + "\n\n" +
-                    Texts.t("If Android does not ask any more, open the app settings. For messages and calls you may first have to tap the three dots there and allow restricted settings."))
+            new AppDialog.Builder(this).setTitle("Not allowed").setMessage(refusal(refused))
                 .setPositiveButton("Continue without", (d, w) -> then.accept(allowed))
-                .setNeutralButton("App settings", (d, w) -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.parse("package:" + getPackageName()))))
+                .setNeutralButton("App settings", (d, w) -> appSettings())
                 .setNegativeButton("Cancel", null).show();
         };
         if (needed.isEmpty()) go.run();
@@ -281,8 +346,30 @@ public final class MainActivity extends Activity {
         note.setTextSize(13);
         note.setTextColor(0xffaeb9c4);
         page.addView(note, wide(4));
+        Button folder = button("Open backup folder", false, this::openFolder);
+        folder.setTag("onlybackup-folder");
+        page.addView(folder, wide(12));
         scroll.post(() -> scroll.scrollTo(0, place));
         if (busy && seen) ui.post(watch);
+    }
+
+    /** Android's own file manager, at the folder of the backups. */
+    static Intent folderIntent() {
+        Uri folder = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:" + Backups.FOLDER);
+        return new Intent(Intent.ACTION_VIEW).setDataAndType(folder, DocumentsContract.Document.MIME_TYPE_DIR)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    }
+
+    private void openFolder() {
+        if (!hasStorage(this)) { askStorage(); return; }
+        try {
+            // Before the first backup there is no folder yet.
+            Backups.store().prepare();
+            startActivity(folderIntent());
+        } catch (java.io.IOException | ActivityNotFoundException | SecurityException error) {
+            EventLog.w("OnlyBackup", "Cannot open the folder", error);
+            toast("No app could open the folder. Look for OnlyBackup in your files app.");
+        }
     }
 
     private void header() {
@@ -415,8 +502,9 @@ public final class MainActivity extends Activity {
         if (BackupApp.busy()) return;
         if (!hasStorage(this)) { backupWaitsForStorage = true; askStorage(); return; }
         chooseKinds("Back up now", Arrays.asList(Kind.values()), null, "Start", kinds -> {
-            for (Kind kind : Kind.values()) Choices.include(this, kind, kinds.contains(kind));
-            withPermissions(kinds, false, allowed -> start(new Job(false, allowed, null)));
+            // What is not allowed shows as off, and keeps what was chosen for when it is.
+            for (Kind kind : Kind.values()) if (available(kind)) Choices.include(this, kind, kinds.contains(kind));
+            withPermissions(kinds, false, allowed -> withSmsRole(allowed, false, ready -> start(new Job(false, ready, null))));
         });
     }
 
@@ -426,9 +514,17 @@ public final class MainActivity extends Activity {
         SettingsList list = new SettingsList(this);
         list.group(null);
         Map<Kind, Switch> switches = new EnumMap<>(Kind.class);
-        for (Kind kind : offered) switches.put(kind, list.toggle(kind.icon, kind.title,
-            counts == null ? kind.summary : Texts.t("%s saved", counts.get(kind)), "onlybackup-kind-" + kind.name(),
-            counts != null || Choices.included(this, kind)));
+        for (Kind kind : offered) {
+            Switch toggle = list.toggle(kind.icon, kind.title,
+                counts == null ? kind.summary : Texts.t("%s saved", counts.get(kind)), "onlybackup-kind-" + kind.name(),
+                counts != null || Choices.included(this, kind) && available(kind));
+            if (counts == null) toggle.setOnCheckedChangeListener((view, on) -> {
+                if (!on || available(kind)) return;
+                toggle.setChecked(false);
+                allow(kind, toggle);
+            });
+            switches.put(kind, toggle);
+        }
         new AppDialog.Builder(this).setTitle(heading).setView(list.view())
             .setPositiveButton(action, (d, w) -> {
                 List<Kind> kinds = new ArrayList<>();
@@ -476,21 +572,23 @@ public final class MainActivity extends Activity {
     private void chooseRestore(Backups.Info info) {
         if (BackupApp.busy()) { toast("Wait until the backup is finished"); return; }
         chooseKinds("Restore", new ArrayList<>(info.counts().keySet()), info.counts(), "Restore", kinds ->
-            withPermissions(kinds, true, allowed -> withSmsRole(allowed, ready -> withSettingsAccess(ready, last -> {
+            withPermissions(kinds, true, allowed -> withSmsRole(allowed, true, ready -> withSettingsAccess(ready, last -> {
                 if (last.equals(List.of(Kind.APPS))) showApps(info.id());
                 else start(new Job(true, last, info.id()));
             }))));
     }
 
-    /** Android lets only the default SMS app write messages, so OnlyBackup is that for a moment. */
-    private void withSmsRole(List<Kind> kinds, java.util.function.Consumer<List<Kind>> then) {
-        if (!kinds.contains(Kind.MESSAGES) || getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this))) { then.accept(kinds); return; }
+    /** Some things Android gives only to the default SMS app, so OnlyBackup is that for a moment. */
+    private void withSmsRole(List<Kind> kinds, boolean restoring, java.util.function.Consumer<List<Kind>> then) {
         List<Kind> without = new ArrayList<>(kinds);
-        without.remove(Kind.MESSAGES);
-        new AppDialog.Builder(this).setTitle("Restoring messages")
-            .setMessage("Android only lets the default SMS app restore messages. Make OnlyBackup the default, and choose your usual app again as soon as it is done. Picture messages that arrive in between are lost.")
+        without.remove(Kind.BLOCKED);
+        // Saving messages needs no more than their permission.
+        if (restoring) without.remove(Kind.MESSAGES);
+        if (without.size() == kinds.size() || Blocked.allowed(this)) { then.accept(kinds); return; }
+        new AppDialog.Builder(this).setTitle("Default SMS app")
+            .setMessage("Android only lets the default SMS app restore messages, and read or restore blocked numbers. Make OnlyBackup the default, and choose your usual app again as soon as it is done. Picture messages that arrive in between are lost.")
             .setPositiveButton("Continue", (d, w) -> {
-                afterRole = () -> then.accept(getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this)) ? kinds : without);
+                afterRole = () -> then.accept(Blocked.allowed(this) ? kinds : without);
                 Intent request = null;
                 if (Build.VERSION.SDK_INT >= 29) {
                     RoleManager roles = getSystemService(RoleManager.class);
@@ -501,7 +599,7 @@ public final class MainActivity extends Activity {
                 try { startActivityForResult(request, ASK_SMS_ROLE); }
                 catch (ActivityNotFoundException missing) { afterRole = null; then.accept(without); }
             })
-            .setNeutralButton("Skip messages", (d, w) -> then.accept(without))
+            .setNeutralButton("Skip these", (d, w) -> then.accept(without))
             .setNegativeButton("Cancel", null).show();
     }
 

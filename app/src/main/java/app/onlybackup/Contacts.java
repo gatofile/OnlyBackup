@@ -3,10 +3,12 @@ package app.onlybackup;
 import android.content.*;
 import android.content.res.AssetFileDescriptor;
 import android.database.Cursor;
+import android.media.RingtoneManager;
 import android.net.Uri;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds.*;
 import android.provider.ContactsContract.Data;
+import android.provider.ContactsContract.Groups;
 import android.provider.ContactsContract.RawContacts;
 import java.io.*;
 import java.util.*;
@@ -24,7 +26,7 @@ final class Contacts {
         "data8", "data9", "data10", "data11", "data12", "data13", "data14", "data15", Data.IS_PRIMARY, Data.IS_SUPER_PRIMARY};
 
     /** One contact of the phone: its data rows, and what it is recognised by. */
-    private record Person(long raw, boolean starred, List<JSONObject> rows) {
+    private record Person(long raw, boolean starred, boolean voicemail, String ringtone, List<String> groups, List<JSONObject> rows) {
         String key() {
             List<String> parts = new ArrayList<>();
             for (JSONObject row : rows) {
@@ -40,12 +42,16 @@ final class Contacts {
 
     private static List<Person> read(Context context, Job job) throws IOException, JSONException {
         ContentResolver resolver = context.getContentResolver();
-        Map<Long, Boolean> raws = new LinkedHashMap<>();
-        try (Cursor cursor = resolver.query(RawContacts.CONTENT_URI, new String[]{RawContacts._ID, RawContacts.STARRED},
-                RawContacts.DELETED + "=0", null, RawContacts._ID)) {
+        record Raw(boolean starred, boolean voicemail, String ringtone) {}
+        Map<Long, Raw> raws = new LinkedHashMap<>();
+        try (Cursor cursor = resolver.query(RawContacts.CONTENT_URI, new String[]{RawContacts._ID, RawContacts.STARRED,
+                RawContacts.SEND_TO_VOICEMAIL, RawContacts.CUSTOM_RINGTONE}, RawContacts.DELETED + "=0", null, RawContacts._ID)) {
             if (cursor == null) throw new IOException("Contacts are not available");
-            while (cursor.moveToNext()) raws.put(cursor.getLong(0), cursor.getInt(1) != 0);
+            while (cursor.moveToNext())
+                raws.put(cursor.getLong(0), new Raw(cursor.getInt(1) != 0, cursor.getInt(2) != 0, cursor.getString(3)));
         }
+        Map<Long, String> names = groups(resolver);
+        Map<Long, List<String>> member = new HashMap<>();
         Map<Long, List<JSONObject>> rows = new HashMap<>();
         String[] wanted = Arrays.copyOf(COLUMNS, COLUMNS.length + 1);
         wanted[COLUMNS.length] = Data.RAW_CONTACT_ID;
@@ -57,15 +63,46 @@ final class Contacts {
                 long raw = row.optLong(Data.RAW_CONTACT_ID);
                 row.remove(Data.RAW_CONTACT_ID);
                 if (Photo.CONTENT_ITEM_TYPE.equals(row.optString(Data.MIMETYPE))) row.remove("data14");
+                if (GroupMembership.CONTENT_ITEM_TYPE.equals(row.optString(Data.MIMETYPE))) {
+                    String group = names.get(row.optLong("data1"));
+                    if (group != null) member.computeIfAbsent(raw, id -> new ArrayList<>()).add(group);
+                }
                 if (STANDARD.contains(row.optString(Data.MIMETYPE))) rows.computeIfAbsent(raw, id -> new ArrayList<>()).add(row);
             }
         }
         List<Person> people = new ArrayList<>();
-        for (Map.Entry<Long, Boolean> raw : raws.entrySet()) {
-            List<JSONObject> own = rows.get(raw.getKey());
-            if (own != null) people.add(new Person(raw.getKey(), raw.getValue(), own));
+        for (Map.Entry<Long, Raw> one : raws.entrySet()) {
+            List<JSONObject> own = rows.get(one.getKey());
+            Raw raw = one.getValue();
+            if (own != null) people.add(new Person(one.getKey(), raw.starred(), raw.voicemail(), raw.ringtone(),
+                member.getOrDefault(one.getKey(), List.of()), own));
         }
         return people;
+    }
+
+    /** The groups a person made, by their number. Android's own ones, as "My contacts", are made by the phone. */
+    private static Map<Long, String> groups(ContentResolver resolver) {
+        Map<Long, String> names = new HashMap<>();
+        try (Cursor cursor = resolver.query(Groups.CONTENT_URI, new String[]{Groups._ID, Groups.TITLE},
+                Groups.DELETED + "=0 AND " + Groups.SYSTEM_ID + " IS NULL AND " + Groups.AUTO_ADD + "=0 AND " + Groups.FAVORITES + "=0",
+                null, null)) {
+            while (cursor != null && cursor.moveToNext()) if (cursor.getString(1) != null) names.put(cursor.getLong(0), cursor.getString(1));
+        }
+        return names;
+    }
+
+    /** The phone's own group of that name, made when there is none. */
+    private static long group(ContentResolver resolver, String title) throws IOException {
+        try (Cursor cursor = resolver.query(Groups.CONTENT_URI, new String[]{Groups._ID},
+                Groups.TITLE + "=? AND " + Groups.ACCOUNT_TYPE + " IS NULL AND " + Groups.DELETED + "=0", new String[]{title}, null)) {
+            if (cursor != null && cursor.moveToFirst()) return cursor.getLong(0);
+        }
+        ContentValues values = new ContentValues();
+        values.put(Groups.TITLE, title);
+        values.put(Groups.GROUP_VISIBLE, 1);
+        Uri made = resolver.insert(Groups.CONTENT_URI, values);
+        if (made == null) throw new IOException("Refused");
+        return ContentUris.parseId(made);
     }
 
     private static Uri photo(long raw) {
@@ -75,17 +112,34 @@ final class Contacts {
     static void backup(Context context, Store store, File folder, Job job) throws Exception {
         List<Person> people = read(context, job);
         job.start("Saving contacts…", people.size());
-        Set<String> seen = new HashSet<>();
+        // The same person from two accounts is one entry, unless they differ; their groups and such are put together.
+        Map<String, JSONObject> entries = new LinkedHashMap<>();
+        for (Person person : people) {
+            job.check();
+            job.done++;
+            JSONObject entry = new JSONObject().put("rows", new JSONArray(person.rows()));
+            try (AssetFileDescriptor file = context.getContentResolver().openAssetFileDescriptor(photo(person.raw()), "r")) {
+                if (file != null) try (InputStream input = file.createInputStream()) { entry.put("photo", store.keep(input, job)); }
+            } catch (FileNotFoundException | IllegalArgumentException none) { /* No large photo. */ }
+            String same = entry.toString();
+            JSONObject saved = entries.putIfAbsent(same, entry);
+            if (saved == null) saved = entry;
+            saved.put("starred", saved.optBoolean("starred") || person.starred());
+            if (person.voicemail()) saved.put("voicemail", true);
+            if (!saved.has("ringtone") && person.ringtone() != null && !person.ringtone().isEmpty()) {
+                // A sound has another address on another phone, so its name is kept.
+                try {
+                    String title = PhoneSettings.title(context, Uri.parse(person.ringtone()));
+                    if (title != null) saved.put("ringtone", title);
+                } catch (RuntimeException gone) { EventLog.w("OnlyBackup", "A ringtone could not be read", gone); }
+            }
+            Set<String> groups = new TreeSet<>(person.groups());
+            JSONArray before = saved.optJSONArray("groups");
+            if (before != null) for (int i = 0; i < before.length(); i++) groups.add(before.getString(i));
+            if (!groups.isEmpty()) saved.put("groups", new JSONArray(groups));
+        }
         try (BufferedWriter out = Store.writer(new File(folder, LIST))) {
-            for (Person person : people) {
-                job.check();
-                job.done++;
-                JSONObject entry = new JSONObject().put("starred", person.starred()).put("rows", new JSONArray(person.rows()));
-                try (AssetFileDescriptor file = context.getContentResolver().openAssetFileDescriptor(photo(person.raw()), "r")) {
-                    if (file != null) try (InputStream input = file.createInputStream()) { entry.put("photo", store.keep(input, job)); }
-                } catch (FileNotFoundException | IllegalArgumentException none) { /* No large photo. */ }
-                // The same person from two accounts is one entry, unless they differ.
-                if (!seen.add(entry.toString())) continue;
+            for (JSONObject entry : entries.values()) {
                 out.write(entry.toString()); out.newLine();
                 job.count(Kind.CONTACTS);
             }
@@ -106,12 +160,25 @@ final class Contacts {
                 JSONArray saved = entry.getJSONArray("rows");
                 List<JSONObject> rows = new ArrayList<>();
                 for (int i = 0; i < saved.length(); i++) rows.add(saved.getJSONObject(i));
-                String key = new Person(0, false, rows).key();
+                String key = new Person(0, false, false, null, List.of(), rows).key();
                 if (!key.isEmpty() && !present.add(key)) continue;
                 ArrayList<ContentProviderOperation> operations = new ArrayList<>();
-                operations.add(ContentProviderOperation.newInsert(RawContacts.CONTENT_URI)
-                    .withValue(RawContacts.ACCOUNT_TYPE, null).withValue(RawContacts.ACCOUNT_NAME, null)
-                    .withValue(RawContacts.STARRED, entry.optBoolean("starred") ? 1 : 0).build());
+                ContentValues own = new ContentValues();
+                own.putNull(RawContacts.ACCOUNT_TYPE);
+                own.putNull(RawContacts.ACCOUNT_NAME);
+                own.put(RawContacts.STARRED, entry.optBoolean("starred") ? 1 : 0);
+                own.put(RawContacts.SEND_TO_VOICEMAIL, entry.optBoolean("voicemail") ? 1 : 0);
+                if (entry.has("ringtone")) {
+                    Uri sound = PhoneSettings.sound(context, RingtoneManager.TYPE_RINGTONE, entry.getString("ringtone"));
+                    if (sound != null) own.put(RawContacts.CUSTOM_RINGTONE, sound.toString());
+                }
+                operations.add(ContentProviderOperation.newInsert(RawContacts.CONTENT_URI).withValues(own).build());
+                JSONArray groups = entry.optJSONArray("groups");
+                if (groups != null) for (int i = 0; i < groups.length(); i++)
+                    operations.add(ContentProviderOperation.newInsert(Data.CONTENT_URI)
+                        .withValueBackReference(Data.RAW_CONTACT_ID, 0)
+                        .withValue(Data.MIMETYPE, GroupMembership.CONTENT_ITEM_TYPE)
+                        .withValue(GroupMembership.GROUP_ROW_ID, group(resolver, groups.getString(i))).build());
                 for (JSONObject row : rows) {
                     ContentValues values = Rows.values(row, COLUMNS);
                     // Android derives the other parts of a name from the display name and its parts.

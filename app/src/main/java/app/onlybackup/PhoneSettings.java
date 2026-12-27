@@ -60,14 +60,14 @@ final class PhoneSettings {
 
     private static void write(BufferedWriter out, JSONObject line) throws IOException { out.write(line.toString()); out.newLine(); }
 
-    private static String title(Context context, Uri sound) {
+    static String title(Context context, Uri sound) {
         try (Cursor cursor = context.getContentResolver().query(sound, new String[]{"title"}, null, null, null)) {
             return cursor != null && cursor.moveToFirst() ? cursor.getString(0) : null;
         }
     }
 
     /** The ringtone of that name on this phone; the files restored before this one are found too. */
-    private static Uri sound(Context context, int type, String title) {
+    static Uri sound(Context context, int type, String title) {
         RingtoneManager manager = new RingtoneManager(context);
         manager.setType(type);
         try (Cursor cursor = manager.getCursor()) {
