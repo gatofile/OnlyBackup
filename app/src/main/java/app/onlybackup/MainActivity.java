@@ -52,6 +52,8 @@ public final class MainActivity extends Activity {
     private final Map<String, Button> appButtons = new HashMap<>();
     private final ArrayDeque<Apps.Saved> installing = new ArrayDeque<>();
     private boolean installerBusy;
+    /** The backup whose apps are listed. */
+    private String appsOf;
 
     private final Runnable watch = new Runnable() {
         @Override public void run() {
@@ -267,6 +269,21 @@ public final class MainActivity extends Activity {
         showHome();
         if (backupWaitsForStorage && hasStorage(this)) { backupWaitsForStorage = false; chooseBackup(); }
         if (afterReturn != null) { Runnable then = afterReturn; afterReturn = null; then.run(); }
+        else resumeInstalling();
+    }
+
+    /** Goes on with installing when Android closed OnlyBackup while it was being allowed. */
+    private void resumeInstalling() {
+        String id = Choices.saved(this).getString("installFrom", null);
+        if (id == null) return;
+        Set<String> names = Choices.saved(this).getStringSet("installNames", Set.of());
+        Choices.saved(this).edit().remove("installFrom").remove("installNames").apply();
+        if (!hasStorage(this) || !getPackageManager().canRequestPackageInstalls()) return;
+        showApps(id);
+        try {
+            for (Apps.Saved one : Apps.saved(Backups.store().backup(id))) if (names.contains(one.name())) installing.add(one);
+        } catch (java.io.IOException | org.json.JSONException error) { return; }
+        installNext();
     }
 
     @Override protected void onPause() {
@@ -799,6 +816,7 @@ public final class MainActivity extends Activity {
     // Installing apps.
 
     private void showApps(String id) {
+        appsOf = id;
         List<Apps.Saved> apps;
         try { apps = Apps.saved(Backups.store().backup(id)); }
         catch (Exception error) { EventLog.w("OnlyBackup", "Cannot read the apps", error); toast("Could not be restored"); return; }
@@ -850,7 +868,12 @@ public final class MainActivity extends Activity {
         if (next == null) return;
         if (!getPackageManager().canRequestPackageInstalls()) {
             installing.addFirst(next);
+            // Android may close OnlyBackup when this is allowed, so what was to be installed is written down.
+            Set<String> names = new HashSet<>();
+            for (Apps.Saved one : installing) names.add(one.name());
+            Choices.saved(this).edit().putString("installFrom", appsOf).putStringSet("installNames", names).apply();
             afterReturn = () -> {
+                Choices.saved(this).edit().remove("installFrom").remove("installNames").apply();
                 if (getPackageManager().canRequestPackageInstalls()) installNext();
                 else {
                     installing.clear();
