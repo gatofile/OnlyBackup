@@ -123,17 +123,13 @@ public final class MainActivity extends Activity {
         if (!welcoming()) shortcut(intent);
     }
 
-    /** Until "Set up" or "Not now" is tapped at the first opening. */
+    /** Until "Set up" is tapped at the first opening; there is no way around it. */
     private boolean welcoming() { return !Choices.saved(this).getBoolean("setup", false); }
-
-    private void welcomed() {
-        Choices.saved(this).edit().putBoolean("setup", true).apply();
-        showHome();
-    }
 
     /** Asks for everything at once, so that no backup has to stop for it. */
     private void setUp() {
-        welcomed();
+        Choices.saved(this).edit().putBoolean("setup", true).apply();
+        showHome();
         LinkedHashSet<String> needed = new LinkedHashSet<>();
         for (Kind kind : Kind.offered()) Collections.addAll(needed, kind.permissions(true));
         if (Build.VERSION.SDK_INT >= 33) {
@@ -194,9 +190,6 @@ public final class MainActivity extends Activity {
         Button start = button("Set up", true, this::setUp);
         start.setTag("onlybackup-setup");
         page.addView(start, wide(16));
-        Button later = button("Not now", false, this::welcomed);
-        later.setTag("onlybackup-later");
-        page.addView(later, wide(8));
         if (app.animations()) {
             content.setAlpha(0);
             content.setTranslationY(dp(24));

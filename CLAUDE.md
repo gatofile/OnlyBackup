@@ -15,8 +15,8 @@ OnlyBackup is an Android app (Java) that backs up a phone without root and resto
 - The look and settings are those of the other Only apps: black theme, accent colors, 32 languages, updates from GitHub. 14 dp for buttons, 24 dp for dialogs.
 - Beta updates are off by default.
 - Backups stay on the phone. Nothing is uploaded.
-- The first opening shows a calm welcome screen. Android's permission questions come only after "Set up" is tapped there,
-  never by themselves. What was refused is off in the backup, and switching it on asks.
+- The first opening shows a calm welcome screen. It has only "Set up", as the owner wants no way
+  around it, and Android's permission questions come only after that tap, never by themselves. What was refused is off in the backup, and switching it on asks.
 - There are two versions of the same app: `…b` without anything about messages, and `…Mb` with text messages and blocked
   numbers (Play Protect may block installing that one). The switch "Message backups" in the settings changes between them.
   Both have the same version code, so that each installs over the other. Updates keep to the version that is installed.

@@ -10,8 +10,9 @@ pictures() {
     done
 }
 
-adb install "$1"
+adb install -g "$1"
 adb install -g "$3"
+adb shell appops set --uid app.onlybackup MANAGE_EXTERNAL_STORAGE allow
 instrument -e screens true | tee device-results/first.txt
 pictures welcome plain-home plain-more
 grep -q '^PASS' device-results/first.txt

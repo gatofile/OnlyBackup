@@ -220,7 +220,7 @@ public final class SmokeInstrumentation extends Instrumentation {
         for (String permission : requested) check(!permission.contains("SMS"), "asks for " + permission);
         Activity activity = startActivitySync(new Intent(app, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         picture("welcome");
-        tap(activity, "onlybackup-later");
+        tap(activity, "onlybackup-setup");
         picture("plain-home");
         tap(activity, "onlybackup-settings");
         tap(activity, "onlybackup-more");
@@ -230,8 +230,8 @@ public final class SmokeInstrumentation extends Instrumentation {
     /** Pictures of the app, for a person to look at. */
     private void screens() throws Exception {
         Activity activity = startActivitySync(new Intent(app, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        // Unless "Not now" was tapped before the change to this version.
-        if (!Choices.saved(app).getBoolean("setup", false)) tap(activity, "onlybackup-later");
+        // Unless it was set up before the change to this version.
+        if (!Choices.saved(app).getBoolean("setup", false)) tap(activity, "onlybackup-setup");
         picture("home");
         for (String[] step : new String[][]{{"onlybackup-settings", "settings"}, {"onlybackup-more", "more"}}) {
             tap(activity, step[0]);

@@ -1,4 +1,5 @@
 • After a backup or restore that needed OnlyBackup as your SMS app, a pop-up gives your messaging app back with one tap
 • Updates keep your choice: with Message backups on you get the message version, otherwise the normal one
 • The release page now has only the normal version; the message version comes through the switch in the app
+• The welcome screen has only "Set up" now
 • Coming from 005Mb: switch Message backups off, update, and switch it on again
