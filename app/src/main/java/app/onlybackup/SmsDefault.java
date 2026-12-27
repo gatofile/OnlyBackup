@@ -16,7 +16,7 @@ final class SmsDefault {
      * changes; what only that place gave is taken back, and Android closes the app to do so.
      */
     static final String[] PERMISSIONS = {Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS,
-        Manifest.permission.RECEIVE_SMS, Manifest.permission.RECEIVE_MMS, Manifest.permission.RECEIVE_WAP_PUSH};
+        Manifest.permission.RECEIVE_SMS, Manifest.permission.RECEIVE_MMS, Manifest.permission.RECEIVE_WAP_PUSH, "android.permission.READ_CELL_BROADCASTS"};
 
     static void canTake(Context context, boolean on) {
         // By name: only the message version has this class.
