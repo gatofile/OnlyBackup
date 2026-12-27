@@ -427,7 +427,7 @@ public final class MainActivity extends Activity {
         String before = Choices.saved(this).getString("smsBefore", null);
         if (Build.VERSION.SDK_INT >= 29) {
             SmsDefault.canTake(this, false);
-            switchedBack(before, 20);
+            switchedBack(before, 60);
         } else if (before != null) {
             // Older Android asks "change to this app?" itself.
             startActivity(new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)

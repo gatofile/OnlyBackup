@@ -60,7 +60,8 @@ a, b, c, d = map(int, found.groups())
 print((a + c) // 2, (b + d) // 2)')
 adb exec-out screencap -p > device-results/switch-back.png
 adb shell input tap "$x" "$y"
-sleep 15
+for _ in $(seq 40); do [ "$(holder)" = "$usual" ] && break; sleep 1; done
+sleep 3
 adb exec-out screencap -p > device-results/switched.png
 echo "messaging app now: $(holder), before: $usual, OnlyBackup still running: $(adb shell pidof app.onlybackup || echo no)"
 test "$(holder)" = "$usual"

@@ -80,6 +80,24 @@ def messages():
     return sorted(re.findall(r"body=(smoke [^,\n]*)", shell("content query --uri content://sms --projection body")))
 
 
+def rows(uri, where=""):
+    found = shell(f"content query --uri {uri} --projection _id" + (f' --where "{where}"' if where else ""))
+    return len(re.findall(r"^Row:", found, re.M))
+
+
+# What the tests before this one left on the phone, besides the messages added here.
+OTHERS = {
+    "contacts": ("content://com.android.contacts/data", "data1='Ada Smoke'",
+                 "content://com.android.contacts/raw_contacts?caller_is_syncadapter=true"),
+    "calls": ("content://call_log/calls", "duration=42", "content://call_log/calls"),
+    "calendar": ("content://com.android.calendar/events", "title='Smoke party' AND deleted=0", "content://com.android.calendar/events"),
+}
+
+
+def others():
+    return {name: rows(uri, where.replace("'", "\\'")) for name, (uri, where, _) in OTHERS.items()}
+
+
 def holder():
     text = shell("dumpsys role")
     part = text.split("name=android.app.role.SMS\n", 1)[-1].split("name=", 1)[0]
@@ -118,6 +136,10 @@ seeded = messages()
 assert len(seeded) == 3, f"could not add messages: {seeded}"
 shell("mkdir -p /sdcard/DCIM/Camera && echo picture > /sdcard/DCIM/Camera/ui-smoke.jpg")
 
+before = others()
+print("on the phone:", before, flush=True)
+assert all(before.values()), f"nothing to lose and get back: {before}"
+
 shell(f"am start -W -n {APP}/.MainActivity")
 picture("welcome")
 tap("Set up")
@@ -142,6 +164,9 @@ tap("OK")
 # The person deletes every message.
 shell("content delete --uri content://sms")
 assert messages() == [], "messages were not deleted"
+for _, _, everything in OTHERS.values():
+    shell(f"content delete --uri '{everything}'")
+assert not any(others().values()), f"not deleted: {others()}"
 shell("rm /sdcard/DCIM/Camera/ui-smoke.jpg")
 
 if restricted:
@@ -178,19 +203,23 @@ if tap("Allow", 8, optional=True):
     tap("Allow modifying system settings|Allow changing system settings", 10, optional=True)
     shell("input keyevent BACK")
 
-assert find("Restore finished", 180), f"the restore did not finish: {words()}"
-picture("restored")
-print("result:", [text for text in words() if text][:30], flush=True)
-assert messages() == seeded, f"messages after the restore: {messages()}"
-assert shell("ls /sdcard/DCIM/Camera/ui-smoke.jpg", check=False).endswith("ui-smoke.jpg"), "the photo did not come back"
-
-# The pop-up that gives the messages back.
-assert find("Switch your messaging app back", 15), f"no pop-up: {words()}"
+# The pop-up that gives the messages back comes over the result.
+assert find("Switch your messaging app back", 180), f"the restore did not finish: {words()}"
 picture("pop-up")
+assert messages() == seeded, f"messages after the restore: {messages()}"
 tap("Switch back( to .*)?", last=True)
-time.sleep(10)
+end = time.time() + 40
+while holder() != usual and time.time() < end:
+    time.sleep(1)
 assert holder() == usual, f"the messaging app is {holder()!r}, not {usual!r}"
 assert shell(f"pidof {APP}", check=False), "OnlyBackup closed"
+
+assert find("Restore finished", 20), f"no result: {words()}"
+picture("restored")
+print("result:", words()[:30], flush=True)
+assert shell("ls /sdcard/DCIM/Camera/ui-smoke.jpg", check=False).endswith("ui-smoke.jpg"), "the photo did not come back"
+after = others()
+assert all(after.values()), f"not restored: {after}"
 
 # And the messaging app shows them.
 shell(f"monkey -p {usual} -c android.intent.category.LAUNCHER 1")
