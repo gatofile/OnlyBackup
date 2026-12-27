@@ -81,7 +81,9 @@ def messages():
 
 
 def rows(uri, where=""):
-    found = shell(f"content query --uri {uri} --projection _id" + (f' --where "{where}"' if where else ""))
+    found = shell(f"content query --uri '{uri}' --projection _id" + (f' --where "{where}"' if where else "") + " 2>&1")
+    if "Row:" not in found and "No result found" not in found:
+        print("query:", uri, found[:600], flush=True)
     return len(re.findall(r"^Row:", found, re.M))
 
 
@@ -96,7 +98,9 @@ OTHERS = {
 
 
 def insert(uri, *values):
-    shell(f"content insert --uri '{uri}' " + " ".join(f"--bind '{value}'" for value in values))
+    said = shell(f"content insert --uri '{uri}' " + " ".join(f"--bind '{value}'" for value in values) + " 2>&1")
+    if said:
+        print("insert:", uri, said[:600], flush=True)
 
 
 def last_id(uri):
@@ -118,7 +122,7 @@ def add_others():
 
 
 def others():
-    return {name: rows(uri, where.replace("'", "\\'")) for name, (uri, where, _) in OTHERS.items()}
+    return {name: rows(uri, where) for name, (uri, where, _) in OTHERS.items()}
 
 
 def holder():
