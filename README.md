@@ -38,7 +38,7 @@ and put it back in the storage to restore. It is not encrypted, so apps with acc
 
 ## Settings and updates
 
-Black theme, accent colors, 32 languages, automatic backup while charging, how many backups to keep, and updates
+Black theme, accent colors, 32 languages, a reminder to back up, how many backups to keep, and updates
 from GitHub releases with optional beta versions.
 
 ## Build

@@ -145,7 +145,6 @@
  "%s freed": "已釋出 %s",
  "Android could not install this app": "Android 無法安裝這個應用程式",
  "Wait until the backup is finished": "請等待備份完成",
- "Runs while the phone charges, after your first backup": "第一次備份後，於充電時執行",
  "Not allowed": "未獲允許",
  "Delete this backup?": "要刪除這份備份嗎？",
  "This cannot be undone.": "這項操作無法復原。",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android 會逐一詢問應用程式。來自不同類型手機的應用程式可能無法安裝，請從商店取得。",
  "Your backups": "您的備份",
  "Updates, backups, look and tools": "更新、備份、外觀和工具",
- "Automatic backup": "自動備份",
  "Backups to keep": "保留的備份數量",
  "Delete what no backup uses": "刪除所有備份都未使用的資料",
  "Start": "開始",
@@ -222,5 +220,10 @@
  "There is not enough space.": "空間不足。",
  "The phone or Play Protect blocked it.": "遭手機或 Play 安全防護封鎖。",
  "The saved copy is damaged or incomplete.": "儲存的副本已損毀或不完整。",
- "Android did not say why.": "Android 未說明原因。"
+ "Android did not say why.": "Android 未說明原因。",
+ "Backup reminder": "備份提醒",
+ "A notification reminds you when a backup is due": "到了該備份的時候會發通知提醒你",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "沒有通知權限，OnlyBackup 無法提醒你。請在應用程式設定中允許。",
+ "Time to back up your phone": "該備份手機了",
+ "Tap to make a backup": "點一下即可備份"
 }

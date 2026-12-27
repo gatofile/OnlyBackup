@@ -145,7 +145,6 @@
  "%s freed": "Đã giải phóng %s",
  "Android could not install this app": "Android không cài được ứng dụng này",
  "Wait until the backup is finished": "Hãy đợi sao lưu xong",
- "Runs while the phone charges, after your first backup": "Chạy khi đang sạc, sau lần sao lưu đầu tiên",
  "Not allowed": "Không được phép",
  "Delete this backup?": "Xóa bản sao lưu này?",
  "This cannot be undone.": "Không thể hoàn tác.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android hỏi từng ứng dụng. Ứng dụng từ loại điện thoại khác có thể không cài được; khi đó hãy tải từ cửa hàng.",
  "Your backups": "Các bản sao lưu",
  "Updates, backups, look and tools": "Cập nhật, sao lưu, giao diện và công cụ",
- "Automatic backup": "Sao lưu tự động",
  "Backups to keep": "Số bản sao lưu giữ lại",
  "Delete what no backup uses": "Xóa những gì không bản sao lưu nào dùng",
  "Start": "Bắt đầu",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Không đủ dung lượng.",
  "The phone or Play Protect blocked it.": "Điện thoại hoặc Play Protect đã chặn.",
  "The saved copy is damaged or incomplete.": "Bản đã lưu bị hỏng hoặc không đầy đủ.",
- "Android did not say why.": "Android không cho biết lý do."
+ "Android did not say why.": "Android không cho biết lý do.",
+ "Backup reminder": "Nhắc sao lưu",
+ "A notification reminds you when a backup is due": "Thông báo sẽ nhắc bạn khi đến lúc sao lưu",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Không có thông báo, OnlyBackup không thể nhắc bạn. Hãy cho phép trong cài đặt ứng dụng.",
+ "Time to back up your phone": "Đã đến lúc sao lưu điện thoại",
+ "Tap to make a backup": "Chạm để tạo bản sao lưu"
 }

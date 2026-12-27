@@ -145,7 +145,6 @@
  "%s freed": "เพิ่มพื้นที่ว่าง %s",
  "Android could not install this app": "Android ติดตั้งแอปนี้ไม่ได้",
  "Wait until the backup is finished": "โปรดรอให้สำรองเสร็จ",
- "Runs while the phone charges, after your first backup": "ทำงานขณะชาร์จ หลังการสำรองครั้งแรก",
  "Not allowed": "ไม่ได้รับอนุญาต",
  "Delete this backup?": "ลบข้อมูลสำรองนี้ไหม",
  "This cannot be undone.": "ไม่สามารถเลิกทำได้",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android จะถามทีละแอป แอปจากโทรศัพท์ต่างชนิดอาจติดตั้งไม่ได้ ให้ดาวน์โหลดจากร้านค้าแทน",
  "Your backups": "ข้อมูลสำรองของคุณ",
  "Updates, backups, look and tools": "อัปเดต การสำรอง รูปลักษณ์ และเครื่องมือ",
- "Automatic backup": "สำรองอัตโนมัติ",
  "Backups to keep": "จำนวนข้อมูลสำรองที่เก็บ",
  "Delete what no backup uses": "ลบสิ่งที่ไม่มีข้อมูลสำรองใดใช้",
  "Start": "เริ่ม",
@@ -222,5 +220,10 @@
  "There is not enough space.": "พื้นที่ไม่พอ",
  "The phone or Play Protect blocked it.": "โทรศัพท์หรือ Play Protect บล็อกไว้",
  "The saved copy is damaged or incomplete.": "สำเนาที่บันทึกไว้เสียหายหรือไม่ครบ",
- "Android did not say why.": "Android ไม่ได้บอกเหตุผล"
+ "Android did not say why.": "Android ไม่ได้บอกเหตุผล",
+ "Backup reminder": "เตือนให้สำรองข้อมูล",
+ "A notification reminds you when a backup is due": "การแจ้งเตือนจะเตือนคุณเมื่อถึงเวลาสำรองข้อมูล",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "หากไม่มีการแจ้งเตือน OnlyBackup จะเตือนคุณไม่ได้ โปรดอนุญาตในการตั้งค่าแอป",
+ "Time to back up your phone": "ถึงเวลาสำรองข้อมูลโทรศัพท์แล้ว",
+ "Tap to make a backup": "แตะเพื่อสำรองข้อมูล"
 }

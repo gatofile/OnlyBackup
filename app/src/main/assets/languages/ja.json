@@ -145,7 +145,6 @@
  "%s freed": "%sを解放しました",
  "Android could not install this app": "Androidはこのアプリをインストールできませんでした",
  "Wait until the backup is finished": "バックアップが終わるまでお待ちください",
- "Runs while the phone charges, after your first backup": "最初のバックアップ以降、充電中に実行されます",
  "Not allowed": "許可されていません",
  "Delete this backup?": "このバックアップを削除しますか？",
  "This cannot be undone.": "元に戻せません。",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Androidはアプリごとに確認します。種類の違う端末のアプリはインストールできない場合があります。その場合はストアから入手してください。",
  "Your backups": "あなたのバックアップ",
  "Updates, backups, look and tools": "更新、バックアップ、外観、ツール",
- "Automatic backup": "自動バックアップ",
  "Backups to keep": "保存する世代数",
  "Delete what no backup uses": "どのバックアップも使わないデータを削除",
  "Start": "開始",
@@ -222,5 +220,10 @@
  "There is not enough space.": "空き容量が足りません。",
  "The phone or Play Protect blocked it.": "スマホまたは Play プロテクトがブロックしました。",
  "The saved copy is damaged or incomplete.": "保存したコピーが壊れているか不完全です。",
- "Android did not say why.": "Android は理由を示しませんでした。"
+ "Android did not say why.": "Android は理由を示しませんでした。",
+ "Backup reminder": "バックアップのリマインダー",
+ "A notification reminds you when a backup is due": "バックアップの時期になると通知でお知らせします",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "通知がないと OnlyBackup はお知らせできません。アプリの設定で許可してください。",
+ "Time to back up your phone": "スマホをバックアップする時期です",
+ "Tap to make a backup": "タップしてバックアップ"
 }

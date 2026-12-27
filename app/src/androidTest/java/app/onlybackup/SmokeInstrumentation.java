@@ -38,6 +38,7 @@ public final class SmokeInstrumentation extends Instrumentation {
             if (screensOnly) firstOpening();
             else {
                 backupAndRestore();
+                reminder();
                 screens();
             }
             result.putString("stream", "\nmemory card: " + (Backups.card(app) != null) + "\nPASS\n");
@@ -257,6 +258,33 @@ public final class SmokeInstrumentation extends Instrumentation {
             .putInt(16).putShort((short)1).putShort((short)1).putInt(8000).putInt(16000).putShort((short)2).putShort((short)16)
             .put("data".getBytes(StandardCharsets.US_ASCII)).putInt(16000);
         return wav.array();
+    }
+
+    /** The reminder shows when a backup is due, and only then. */
+    private void reminder() throws Exception {
+        android.app.NotificationManager manager = app.getSystemService(android.app.NotificationManager.class);
+        long day = 24 * 60 * 60 * 1000L, now = System.currentTimeMillis();
+        Choices.saved(app).edit().putInt("schedule", 2).putLong("remindSince", now - 30 * day).remove("reminded").commit();
+        Reminder.schedule(app);
+        check(app.getSystemService(android.app.job.JobScheduler.class).getPendingJob(2) != null, "no reminder planned");
+        // The backups of this test were just made.
+        Reminder.check(app);
+        Thread.sleep(1000);
+        check(!reminded(manager), "reminded right after a backup");
+        Store.delete(Backups.store().root);
+        Reminder.check(app);
+        Thread.sleep(1000);
+        check(reminded(manager), "no reminder although one is due");
+        Reminder.done(app);
+        Choices.saved(app).edit().putInt("schedule", 0).commit();
+        Reminder.schedule(app);
+        check(app.getSystemService(android.app.job.JobScheduler.class).getPendingJob(2) == null, "reminder still planned");
+    }
+
+    private static boolean reminded(android.app.NotificationManager manager) {
+        for (android.service.notification.StatusBarNotification one : manager.getActiveNotifications())
+            if (one.getId() == 2) return true;
+        return false;
     }
 
     private static long size(File file) {

@@ -145,7 +145,6 @@
  "%s freed": "%s eliberați",
  "Android could not install this app": "Android nu a putut instala această aplicație",
  "Wait until the backup is finished": "Așteaptă să se termine copia",
- "Runs while the phone charges, after your first backup": "Rulează în timpul încărcării, după prima copie",
  "Not allowed": "Nepermis",
  "Delete this backup?": "Ștergi această copie?",
  "This cannot be undone.": "Acțiunea nu poate fi anulată.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android întreabă pentru fiecare aplicație. O aplicație de pe alt tip de telefon poate să nu se instaleze; ia-o atunci din magazin.",
  "Your backups": "Copiile tale",
  "Updates, backups, look and tools": "Actualizări, copii, aspect și instrumente",
- "Automatic backup": "Copie automată",
  "Backups to keep": "Copii păstrate",
  "Delete what no backup uses": "Șterge ce nu folosește nicio copie",
  "Start": "Pornește",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Nu este destul spațiu.",
  "The phone or Play Protect blocked it.": "Telefonul sau Play Protect a blocat-o.",
  "The saved copy is damaged or incomplete.": "Copia salvată este deteriorată sau incompletă.",
- "Android did not say why.": "Android nu a spus de ce."
+ "Android did not say why.": "Android nu a spus de ce.",
+ "Backup reminder": "Memento pentru copie",
+ "A notification reminds you when a backup is due": "O notificare îți amintește când e timpul pentru o copie",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Fără notificări OnlyBackup nu îți poate aminti. Permite-le în setările aplicației.",
+ "Time to back up your phone": "E timpul să faci o copie a telefonului",
+ "Tap to make a backup": "Atinge pentru a face o copie"
 }

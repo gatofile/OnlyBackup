@@ -145,7 +145,6 @@
  "%s freed": "%s פונו",
  "Android could not install this app": "Android לא הצליח להתקין את האפליקציה הזו",
  "Wait until the backup is finished": "המתינו לסיום הגיבוי",
- "Runs while the phone charges, after your first backup": "פועל בזמן טעינה, אחרי הגיבוי הראשון",
  "Not allowed": "לא אושר",
  "Delete this backup?": "למחוק את הגיבוי הזה?",
  "This cannot be undone.": "אי אפשר לבטל את הפעולה.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android שואל על כל אפליקציה. אפליקציה מסוג טלפון אחר עלולה לא להיות מותקנת; הורידו אותה אז מהחנות.",
  "Your backups": "הגיבויים שלכם",
  "Updates, backups, look and tools": "עדכונים, גיבויים, מראה וכלים",
- "Automatic backup": "גיבוי אוטומטי",
  "Backups to keep": "כמה גיבויים לשמור",
  "Delete what no backup uses": "מחיקת מה שאף גיבוי לא משתמש בו",
  "Start": "התחלה",
@@ -222,5 +220,10 @@
  "There is not enough space.": "אין מספיק מקום.",
  "The phone or Play Protect blocked it.": "הטלפון או Play Protect חסמו אותה.",
  "The saved copy is damaged or incomplete.": "העותק השמור פגום או חלקי.",
- "Android did not say why.": "Android לא מסר סיבה."
+ "Android did not say why.": "Android לא מסר סיבה.",
+ "Backup reminder": "תזכורת לגיבוי",
+ "A notification reminds you when a backup is due": "התראה תזכיר לך כשהגיע זמן לגבות",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "בלי התראות OnlyBackup לא יכולה להזכיר לך. אפשרו אותן בהגדרות האפליקציה.",
+ "Time to back up your phone": "הגיע הזמן לגבות את הטלפון",
+ "Tap to make a backup": "הקישו כדי ליצור גיבוי"
 }

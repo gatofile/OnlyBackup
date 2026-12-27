@@ -145,7 +145,6 @@
  "%s freed": "Uvolněno %s",
  "Android could not install this app": "Android tuto aplikaci nemohl nainstalovat",
  "Wait until the backup is finished": "Počkejte na dokončení zálohy",
- "Runs while the phone charges, after your first backup": "Běží při nabíjení, po první záloze",
  "Not allowed": "Nepovoleno",
  "Delete this backup?": "Smazat tuto zálohu?",
  "This cannot be undone.": "Tuto akci nelze vrátit.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android se ptá u každé aplikace. Aplikace z jiného typu telefonu se nemusí nainstalovat; pak ji stáhněte z obchodu.",
  "Your backups": "Vaše zálohy",
  "Updates, backups, look and tools": "Aktualizace, zálohy, vzhled a nástroje",
- "Automatic backup": "Automatická záloha",
  "Backups to keep": "Kolik záloh ponechat",
  "Delete what no backup uses": "Smazat, co žádná záloha nepoužívá",
  "Start": "Spustit",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Není dost místa.",
  "The phone or Play Protect blocked it.": "Zablokoval ji telefon nebo Play Protect.",
  "The saved copy is damaged or incomplete.": "Uložená kopie je poškozená nebo neúplná.",
- "Android did not say why.": "Android neuvedl důvod."
+ "Android did not say why.": "Android neuvedl důvod.",
+ "Backup reminder": "Připomenutí zálohy",
+ "A notification reminds you when a backup is due": "Až bude čas na zálohu, připomene vám to oznámení",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Bez oznámení vám to OnlyBackup nemůže připomenout. Povolte je v nastavení aplikace.",
+ "Time to back up your phone": "Je čas zálohovat telefon",
+ "Tap to make a backup": "Klepnutím vytvoříte zálohu"
 }

@@ -145,7 +145,6 @@
  "%s freed": "%s boşaltıldı",
  "Android could not install this app": "Android bu uygulamayı yükleyemedi",
  "Wait until the backup is finished": "Yedeğin bitmesini bekle",
- "Runs while the phone charges, after your first backup": "Telefon şarj olurken, ilk yedeğinden sonra çalışır",
  "Not allowed": "İzin verilmedi",
  "Delete this backup?": "Bu yedek silinsin mi?",
  "This cannot be undone.": "Bu geri alınamaz.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android her uygulama için sorar. Farklı tür bir telefondan gelen uygulama yüklenmeyebilir; o zaman mağazasından al.",
  "Your backups": "Yedeklerin",
  "Updates, backups, look and tools": "Güncellemeler, yedekler, görünüm ve araçlar",
- "Automatic backup": "Otomatik yedekleme",
  "Backups to keep": "Saklanacak yedekler",
  "Delete what no backup uses": "Hiçbir yedeğin kullanmadığını sil",
  "Start": "Başlat",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Yeterli alan yok.",
  "The phone or Play Protect blocked it.": "Telefon veya Play Protect engelledi.",
  "The saved copy is damaged or incomplete.": "Kaydedilen kopya bozuk veya eksik.",
- "Android did not say why.": "Android nedenini belirtmedi."
+ "Android did not say why.": "Android nedenini belirtmedi.",
+ "Backup reminder": "Yedekleme hatırlatıcısı",
+ "A notification reminds you when a backup is due": "Yedekleme zamanı gelince bir bildirim hatırlatır",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Bildirimler olmadan OnlyBackup size hatırlatamaz. Uygulama ayarlarından izin verin.",
+ "Time to back up your phone": "Telefonunuzu yedekleme zamanı",
+ "Tap to make a backup": "Yedek almak için dokunun"
 }

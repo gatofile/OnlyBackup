@@ -145,7 +145,6 @@
  "%s freed": "%s frigjort",
  "Android could not install this app": "Android kunne ikke installere denne appen",
  "Wait until the backup is finished": "Vent til kopien er ferdig",
- "Runs while the phone charges, after your first backup": "Kjører mens telefonen lader, etter din første kopi",
  "Not allowed": "Ikke tillatt",
  "Delete this backup?": "Slette denne kopien?",
  "This cannot be undone.": "Dette kan ikke angres.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android spør om hver app. En app fra en annen type telefon kan la være å installeres; hent den da i butikken.",
  "Your backups": "Sikkerhetskopiene dine",
  "Updates, backups, look and tools": "Oppdateringer, kopier, utseende og verktøy",
- "Automatic backup": "Automatisk sikkerhetskopi",
  "Backups to keep": "Kopier som beholdes",
  "Delete what no backup uses": "Slett det ingen kopi bruker",
  "Start": "Start",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Det er ikke nok plass.",
  "The phone or Play Protect blocked it.": "Telefonen eller Play Protect blokkerte den.",
  "The saved copy is damaged or incomplete.": "Den lagrede kopien er skadet eller ufullstendig.",
- "Android did not say why.": "Android sa ikke hvorfor."
+ "Android did not say why.": "Android sa ikke hvorfor.",
+ "Backup reminder": "Påminnelse om sikkerhetskopi",
+ "A notification reminds you when a backup is due": "Et varsel minner deg på når det er tid for en kopi",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Uten varsler kan ikke OnlyBackup minne deg på det. Tillat dem i appinnstillingene.",
+ "Time to back up your phone": "På tide å sikkerhetskopiere telefonen",
+ "Tap to make a backup": "Trykk for å lage en kopi"
 }

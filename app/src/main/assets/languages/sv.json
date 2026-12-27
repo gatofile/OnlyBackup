@@ -145,7 +145,6 @@
  "%s freed": "%s frigjort",
  "Android could not install this app": "Android kunde inte installera den här appen",
  "Wait until the backup is finished": "Vänta tills kopian är klar",
- "Runs while the phone charges, after your first backup": "Körs under laddning, efter din första kopia",
  "Not allowed": "Inte tillåtet",
  "Delete this backup?": "Ta bort den här kopian?",
  "This cannot be undone.": "Det går inte att ångra.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android frågar om varje app. En app från en annan sorts telefon kanske inte kan installeras; hämta den då från butiken.",
  "Your backups": "Dina säkerhetskopior",
  "Updates, backups, look and tools": "Uppdateringar, säkerhetskopior, utseende och verktyg",
- "Automatic backup": "Automatisk säkerhetskopiering",
  "Backups to keep": "Kopior att behålla",
  "Delete what no backup uses": "Ta bort det ingen kopia använder",
  "Start": "Starta",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Det finns inte tillräckligt med utrymme.",
  "The phone or Play Protect blocked it.": "Telefonen eller Play Protect blockerade den.",
  "The saved copy is damaged or incomplete.": "Den sparade kopian är skadad eller ofullständig.",
- "Android did not say why.": "Android sa inte varför."
+ "Android did not say why.": "Android sa inte varför.",
+ "Backup reminder": "Påminnelse om säkerhetskopia",
+ "A notification reminds you when a backup is due": "En avisering påminner dig när det är dags för en kopia",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Utan aviseringar kan OnlyBackup inte påminna dig. Tillåt dem i appinställningarna.",
+ "Time to back up your phone": "Dags att säkerhetskopiera telefonen",
+ "Tap to make a backup": "Tryck för att göra en kopia"
 }

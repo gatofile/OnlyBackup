@@ -113,6 +113,7 @@ final class Backups {
             try (Writer out = Store.writer(new File(folder, Store.DONE))) { out.write("1"); }
             finished = true;
             job.id = id;
+            Reminder.done(context);
             store.prune(Choices.keep(context));
         } finally {
             if (!finished) { Store.delete(folder); store.clean(); }

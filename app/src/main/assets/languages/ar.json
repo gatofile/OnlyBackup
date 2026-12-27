@@ -145,7 +145,6 @@
  "%s freed": "تم تحرير %s",
  "Android could not install this app": "تعذّر على Android تثبيت هذا التطبيق",
  "Wait until the backup is finished": "انتظر حتى تنتهي النسخة",
- "Runs while the phone charges, after your first backup": "تعمل أثناء الشحن، بعد أول نسخة",
  "Not allowed": "غير مسموح",
  "Delete this backup?": "حذف هذه النسخة؟",
  "This cannot be undone.": "لا يمكن التراجع عن هذا.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "يسأل Android عن كل تطبيق. قد لا يُثبَّت تطبيق من نوع هاتف مختلف؛ احصل عليه من متجره حينها.",
  "Your backups": "نسخك الاحتياطية",
  "Updates, backups, look and tools": "التحديثات والنسخ والمظهر والأدوات",
- "Automatic backup": "النسخ التلقائي",
  "Backups to keep": "النسخ المحتفظ بها",
  "Delete what no backup uses": "حذف ما لا تستخدمه أي نسخة",
  "Start": "ابدأ",
@@ -222,5 +220,10 @@
  "There is not enough space.": "لا توجد مساحة كافية.",
  "The phone or Play Protect blocked it.": "حظره الهاتف أو Play Protect.",
  "The saved copy is damaged or incomplete.": "النسخة المحفوظة تالفة أو غير مكتملة.",
- "Android did not say why.": "لم يذكر Android السبب."
+ "Android did not say why.": "لم يذكر Android السبب.",
+ "Backup reminder": "تذكير بالنسخ الاحتياطي",
+ "A notification reminds you when a backup is due": "سيذكرك إشعار عندما يحين موعد النسخ الاحتياطي",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "بدون الإشعارات لا يستطيع OnlyBackup تذكيرك. اسمح بها في إعدادات التطبيق.",
+ "Time to back up your phone": "حان وقت نسخ هاتفك احتياطيًا",
+ "Tap to make a backup": "اضغط لإنشاء نسخة احتياطية"
 }

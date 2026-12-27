@@ -145,7 +145,6 @@
  "%s freed": "Звільнено %s",
  "Android could not install this app": "Android не зміг установити цей застосунок",
  "Wait until the backup is finished": "Зачекайте, доки копіювання завершиться",
- "Runs while the phone charges, after your first backup": "Виконується під час заряджання, після першої копії",
  "Not allowed": "Не дозволено",
  "Delete this backup?": "Видалити цю копію?",
  "This cannot be undone.": "Це не можна скасувати.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android питає про кожен застосунок. Застосунок з іншого типу телефона може не встановитися; тоді завантажте його з крамниці.",
  "Your backups": "Ваші копії",
  "Updates, backups, look and tools": "Оновлення, копії, вигляд та інструменти",
- "Automatic backup": "Автоматичне копіювання",
  "Backups to keep": "Скільки копій зберігати",
  "Delete what no backup uses": "Видалити те, що не потрібне жодній копії",
  "Start": "Почати",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Недостатньо місця.",
  "The phone or Play Protect blocked it.": "Телефон або Play Protect заблокував його.",
  "The saved copy is damaged or incomplete.": "Збережена копія пошкоджена або неповна.",
- "Android did not say why.": "Android не повідомив причину."
+ "Android did not say why.": "Android не повідомив причину.",
+ "Backup reminder": "Нагадування про копію",
+ "A notification reminds you when a backup is due": "Сповіщення нагадає, коли час зробити копію",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Без сповіщень OnlyBackup не зможе нагадувати. Дозвольте їх у налаштуваннях застосунку.",
+ "Time to back up your phone": "Час зробити копію телефона",
+ "Tap to make a backup": "Торкніться, щоб зробити копію"
 }

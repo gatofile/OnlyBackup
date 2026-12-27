@@ -145,7 +145,6 @@
  "%s freed": "%s vapautettu",
  "Android could not install this app": "Android ei voinut asentaa tätä sovellusta",
  "Wait until the backup is finished": "Odota, että varmuuskopio valmistuu",
- "Runs while the phone charges, after your first backup": "Toimii latauksen aikana, ensimmäisen kopion jälkeen",
  "Not allowed": "Ei sallittu",
  "Delete this backup?": "Poistetaanko tämä kopio?",
  "This cannot be undone.": "Tätä ei voi kumota.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android kysyy jokaisesta sovelluksesta. Erityyppisen puhelimen sovellus ei ehkä asennu; hae se silloin kaupasta.",
  "Your backups": "Varmuuskopiosi",
  "Updates, backups, look and tools": "Päivitykset, varmuuskopiot, ulkoasu ja työkalut",
- "Automatic backup": "Automaattinen varmuuskopiointi",
  "Backups to keep": "Säilytettävät kopiot",
  "Delete what no backup uses": "Poista, mitä mikään kopio ei käytä",
  "Start": "Aloita",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Tilaa ei ole tarpeeksi.",
  "The phone or Play Protect blocked it.": "Puhelin tai Play Protect esti sen.",
  "The saved copy is damaged or incomplete.": "Tallennettu kopio on vioittunut tai vajaa.",
- "Android did not say why.": "Android ei kertonut syytä."
+ "Android did not say why.": "Android ei kertonut syytä.",
+ "Backup reminder": "Varmuuskopiomuistutus",
+ "A notification reminds you when a backup is due": "Ilmoitus muistuttaa, kun on aika tehdä varmuuskopio",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Ilman ilmoituksia OnlyBackup ei voi muistuttaa sinua. Salli ne sovelluksen asetuksissa.",
+ "Time to back up your phone": "On aika varmuuskopioida puhelin",
+ "Tap to make a backup": "Tee varmuuskopio napauttamalla"
 }

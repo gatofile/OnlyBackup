@@ -145,7 +145,6 @@
  "%s freed": "%s felszabadítva",
  "Android could not install this app": "Az Android nem tudta telepíteni ezt az alkalmazást",
  "Wait until the backup is finished": "Várd meg a mentés végét",
- "Runs while the phone charges, after your first backup": "Töltés közben fut, az első mentés után",
  "Not allowed": "Nincs engedélyezve",
  "Delete this backup?": "Törlöd ezt a mentést?",
  "This cannot be undone.": "Ez nem vonható vissza.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Az Android minden alkalmazásnál rákérdez. Más típusú telefonról származó alkalmazás lehet, hogy nem települ; akkor töltsd le az áruházból.",
  "Your backups": "Mentéseid",
  "Updates, backups, look and tools": "Frissítések, mentések, megjelenés és eszközök",
- "Automatic backup": "Automatikus mentés",
  "Backups to keep": "Megtartott mentések",
  "Delete what no backup uses": "Törlés, amit egy mentés sem használ",
  "Start": "Indítás",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Nincs elég hely.",
  "The phone or Play Protect blocked it.": "A telefon vagy a Play Protect letiltotta.",
  "The saved copy is damaged or incomplete.": "A mentett példány sérült vagy hiányos.",
- "Android did not say why.": "Az Android nem mondta meg, miért."
+ "Android did not say why.": "Az Android nem mondta meg, miért.",
+ "Backup reminder": "Mentési emlékeztető",
+ "A notification reminds you when a backup is due": "Értesítés emlékeztet, ha ideje menteni",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Értesítések nélkül az OnlyBackup nem tud emlékeztetni. Engedélyezd őket az alkalmazás beállításaiban.",
+ "Time to back up your phone": "Ideje menteni a telefonodat",
+ "Tap to make a backup": "Koppints a mentéshez"
 }

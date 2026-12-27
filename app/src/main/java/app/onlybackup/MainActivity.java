@@ -991,7 +991,7 @@ public final class MainActivity extends Activity {
             messages.setChecked(BuildConfig.MESSAGES);
             leave.apply(() -> goesBack(changeEdition(), () -> moreSettings(back, 0))).run();
         });
-        list.entry(R.drawable.ic_settings_refresh, "Automatic backup", Choices.SCHEDULES[Choices.schedule(this)], "onlybackup-schedule",
+        list.entry(R.drawable.ic_settings_refresh, "Backup reminder", Choices.SCHEDULES[Choices.schedule(this)], "onlybackup-schedule",
             open.apply(this::scheduleSettings));
         int keep = Choices.keep(this);
         list.entry(R.drawable.ic_settings_storage, "Backups to keep", keep == 0 ? "All" : String.valueOf(keep), "onlybackup-keep",
@@ -1044,11 +1044,26 @@ public final class MainActivity extends Activity {
     private AlertDialog scheduleSettings() {
         String[] names = new String[Choices.SCHEDULES.length];
         for (int i = 0; i < names.length; i++) names[i] = Texts.t(Choices.SCHEDULES[i]);
-        return choose("Automatic backup", names, Choices.schedule(this), which -> {
-            Choices.saved(this).edit().putInt("schedule", which).apply();
-            AutoBackup.schedule(this);
-            if (which > 0) toast("Runs while the phone charges, after your first backup");
+        return choose("Backup reminder", names, Choices.schedule(this), which -> {
+            Choices.saved(this).edit().putInt("schedule", which).remove("remindSince").remove("reminded").apply();
+            Reminder.schedule(this);
+            if (which > 0) allowNotifications();
         });
+    }
+
+    /** A reminder that cannot be shown is no use, so Android is asked here. */
+    private void allowNotifications() {
+        Runnable then = () -> {
+            if (getSystemService(android.app.NotificationManager.class).areNotificationsEnabled())
+                toast("A notification reminds you when a backup is due");
+            else new AppDialog.Builder(this).setTitle("Not allowed")
+                .setMessage("Without notifications OnlyBackup cannot remind you. Allow them in the app settings.")
+                .setPositiveButton("App settings", (d, w) -> appSettings())
+                .setNegativeButton("Close", null).show();
+        };
+        if (Build.VERSION.SDK_INT >= 33 && !granted(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}))
+            ask(new String[]{Manifest.permission.POST_NOTIFICATIONS}, then);
+        else then.run();
     }
 
     private AlertDialog keepSettings() {
@@ -1128,7 +1143,7 @@ public final class MainActivity extends Activity {
                 edit.apply();
                 Theme.load(this);
                 Texts.load(this);
-                AutoBackup.schedule(this);
+                Reminder.schedule(this);
                 useThemeInWindow();
                 showHome();
                 toast("All settings are back to their defaults");

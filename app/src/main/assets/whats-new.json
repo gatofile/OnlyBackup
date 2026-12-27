@@ -1,5 +1,12 @@
 [
  {
+  "tag_name": "v1.0.20261227.009",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-27T17:41:11Z",
+  "body": "• \"Automatic backup\" is now \"Backup reminder\": a notification tells you when it is time to back up, and tapping it opens the backup\n• Choose Every day or Every week under More settings. It is off until you choose\n• OnlyBackup no longer makes backups by itself"
+ },
+ {
   "tag_name": "v1.0.20261227.008",
   "draft": false,
   "prerelease": false,

@@ -145,7 +145,6 @@
  "%s freed": "Ελευθερώθηκαν %s",
  "Android could not install this app": "Το Android δεν μπόρεσε να εγκαταστήσει αυτή την εφαρμογή",
  "Wait until the backup is finished": "Περιμένετε να τελειώσει το αντίγραφο",
- "Runs while the phone charges, after your first backup": "Εκτελείται κατά τη φόρτιση, μετά το πρώτο αντίγραφο",
  "Not allowed": "Δεν επιτρέπεται",
  "Delete this backup?": "Διαγραφή αυτού του αντιγράφου;",
  "This cannot be undone.": "Αυτό δεν αναιρείται.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Το Android ρωτά για κάθε εφαρμογή. Εφαρμογή από άλλο τύπο τηλεφώνου ίσως δεν εγκαθίσταται· πάρτε την τότε από το κατάστημα.",
  "Your backups": "Τα αντίγραφά σας",
  "Updates, backups, look and tools": "Ενημερώσεις, αντίγραφα, εμφάνιση και εργαλεία",
- "Automatic backup": "Αυτόματο αντίγραφο",
  "Backups to keep": "Αντίγραφα που κρατούνται",
  "Delete what no backup uses": "Διαγραφή όσων δεν χρησιμοποιεί κανένα αντίγραφο",
  "Start": "Έναρξη",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Δεν υπάρχει αρκετός χώρος.",
  "The phone or Play Protect blocked it.": "Το τηλέφωνο ή το Play Protect την απέκλεισε.",
  "The saved copy is damaged or incomplete.": "Το αποθηκευμένο αντίγραφο είναι κατεστραμμένο ή ελλιπές.",
- "Android did not say why.": "Το Android δεν είπε γιατί."
+ "Android did not say why.": "Το Android δεν είπε γιατί.",
+ "Backup reminder": "Υπενθύμιση αντιγράφου",
+ "A notification reminds you when a backup is due": "Μια ειδοποίηση σας θυμίζει πότε είναι ώρα για αντίγραφο",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Χωρίς ειδοποιήσεις το OnlyBackup δεν μπορεί να σας το θυμίσει. Επιτρέψτε τις στις ρυθμίσεις της εφαρμογής.",
+ "Time to back up your phone": "Ώρα για αντίγραφο του τηλεφώνου σας",
+ "Tap to make a backup": "Πατήστε για να δημιουργήσετε αντίγραφο"
 }

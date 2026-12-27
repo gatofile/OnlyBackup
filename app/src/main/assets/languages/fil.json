@@ -145,7 +145,6 @@
  "%s freed": "%s ang nabakante",
  "Android could not install this app": "Hindi ma-install ng Android ang app na ito",
  "Wait until the backup is finished": "Hintaying matapos ang backup",
- "Runs while the phone charges, after your first backup": "Tumatakbo habang nagcha-charge, pagkatapos ng unang backup",
  "Not allowed": "Hindi pinayagan",
  "Delete this backup?": "Burahin ang backup na ito?",
  "This cannot be undone.": "Hindi na ito mababawi.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Nagtatanong ang Android sa bawat app. Baka hindi ma-install ang app mula sa ibang uri ng telepono; kunin ito sa store.",
  "Your backups": "Mga backup mo",
  "Updates, backups, look and tools": "Mga update, backup, itsura at tool",
- "Automatic backup": "Awtomatikong backup",
  "Backups to keep": "Mga backup na itatago",
  "Delete what no backup uses": "Burahin ang hindi ginagamit ng anumang backup",
  "Start": "Simulan",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Kulang ang espasyo.",
  "The phone or Play Protect blocked it.": "Hinarang ito ng telepono o ng Play Protect.",
  "The saved copy is damaged or incomplete.": "Sira o kulang ang naka-save na kopya.",
- "Android did not say why.": "Hindi sinabi ng Android kung bakit."
+ "Android did not say why.": "Hindi sinabi ng Android kung bakit.",
+ "Backup reminder": "Paalala sa backup",
+ "A notification reminds you when a backup is due": "Ipapaalala ng notipikasyon kapag oras na para mag-backup",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Kung walang notipikasyon, hindi ka mapapaalalahanan ng OnlyBackup. Payagan ang mga ito sa mga setting ng app.",
+ "Time to back up your phone": "Oras na para i-backup ang telepono mo",
+ "Tap to make a backup": "I-tap para gumawa ng backup"
 }

@@ -145,7 +145,6 @@
  "%s freed": "Освобождено %s",
  "Android could not install this app": "Android не смог установить это приложение",
  "Wait until the backup is finished": "Дождитесь окончания копирования",
- "Runs while the phone charges, after your first backup": "Выполняется во время зарядки, после первой копии",
  "Not allowed": "Не разрешено",
  "Delete this backup?": "Удалить эту копию?",
  "This cannot be undone.": "Это действие нельзя отменить.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android спрашивает о каждом приложении. Приложение с другого типа телефона может не установиться; тогда скачайте его из магазина.",
  "Your backups": "Ваши копии",
  "Updates, backups, look and tools": "Обновления, копии, вид и инструменты",
- "Automatic backup": "Автоматическое копирование",
  "Backups to keep": "Сколько копий хранить",
  "Delete what no backup uses": "Удалить то, что не нужно ни одной копии",
  "Start": "Начать",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Недостаточно места.",
  "The phone or Play Protect blocked it.": "Телефон или Play Защита заблокировали его.",
  "The saved copy is damaged or incomplete.": "Сохранённая копия повреждена или неполна.",
- "Android did not say why.": "Android не сообщил причину."
+ "Android did not say why.": "Android не сообщил причину.",
+ "Backup reminder": "Напоминание о копии",
+ "A notification reminds you when a backup is due": "Уведомление напомнит, когда пора сделать копию",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Без уведомлений OnlyBackup не сможет напоминать. Разрешите их в настройках приложения.",
+ "Time to back up your phone": "Пора сделать копию телефона",
+ "Tap to make a backup": "Нажмите, чтобы сделать копию"
 }

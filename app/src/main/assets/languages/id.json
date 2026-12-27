@@ -145,7 +145,6 @@
  "%s freed": "%s dikosongkan",
  "Android could not install this app": "Android tidak bisa memasang aplikasi ini",
  "Wait until the backup is finished": "Tunggu sampai cadangan selesai",
- "Runs while the phone charges, after your first backup": "Berjalan saat ponsel diisi daya, setelah cadangan pertama",
  "Not allowed": "Tidak diizinkan",
  "Delete this backup?": "Hapus cadangan ini?",
  "This cannot be undone.": "Ini tidak bisa dibatalkan.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android menanyakan tiap aplikasi. Aplikasi dari jenis ponsel lain mungkin tidak bisa dipasang; ambil dari tokonya.",
  "Your backups": "Cadangan Anda",
  "Updates, backups, look and tools": "Pembaruan, cadangan, tampilan, dan alat",
- "Automatic backup": "Cadangan otomatis",
  "Backups to keep": "Cadangan yang disimpan",
  "Delete what no backup uses": "Hapus yang tidak dipakai cadangan mana pun",
  "Start": "Mulai",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Ruang tidak cukup.",
  "The phone or Play Protect blocked it.": "Ponsel atau Play Protect memblokirnya.",
  "The saved copy is damaged or incomplete.": "Salinan yang disimpan rusak atau tidak lengkap.",
- "Android did not say why.": "Android tidak menyebutkan alasannya."
+ "Android did not say why.": "Android tidak menyebutkan alasannya.",
+ "Backup reminder": "Pengingat cadangan",
+ "A notification reminds you when a backup is due": "Notifikasi mengingatkan Anda saat waktunya mencadangkan",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Tanpa notifikasi, OnlyBackup tidak bisa mengingatkan Anda. Izinkan di setelan aplikasi.",
+ "Time to back up your phone": "Saatnya mencadangkan ponsel Anda",
+ "Tap to make a backup": "Ketuk untuk membuat cadangan"
 }

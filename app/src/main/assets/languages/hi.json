@@ -145,7 +145,6 @@
  "%s freed": "%s खाली हुआ",
  "Android could not install this app": "Android यह ऐप इंस्टॉल नहीं कर सका",
  "Wait until the backup is finished": "बैकअप पूरा होने तक रुकें",
- "Runs while the phone charges, after your first backup": "फ़ोन चार्ज होते समय चलता है, पहले बैकअप के बाद",
  "Not allowed": "अनुमति नहीं",
  "Delete this backup?": "यह बैकअप मिटाएँ?",
  "This cannot be undone.": "इसे पलटा नहीं जा सकता।",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android हर ऐप के लिए पूछता है। दूसरे तरह के फ़ोन का ऐप शायद इंस्टॉल न हो; तब उसे स्टोर से लें।",
  "Your backups": "आपके बैकअप",
  "Updates, backups, look and tools": "अपडेट, बैकअप, रूप और टूल",
- "Automatic backup": "अपने-आप बैकअप",
  "Backups to keep": "कितने बैकअप रखें",
  "Delete what no backup uses": "जो किसी बैकअप के काम का नहीं, उसे मिटाएँ",
  "Start": "शुरू करें",
@@ -222,5 +220,10 @@
  "There is not enough space.": "पर्याप्त जगह नहीं है।",
  "The phone or Play Protect blocked it.": "फ़ोन या Play Protect ने इसे रोका।",
  "The saved copy is damaged or incomplete.": "सहेजी गई प्रति खराब या अधूरी है।",
- "Android did not say why.": "Android ने कारण नहीं बताया।"
+ "Android did not say why.": "Android ने कारण नहीं बताया।",
+ "Backup reminder": "बैकअप रिमाइंडर",
+ "A notification reminds you when a backup is due": "बैकअप का समय होने पर सूचना आपको याद दिलाएगी",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "सूचनाओं के बिना OnlyBackup आपको याद नहीं दिला सकता। ऐप सेटिंग में उनकी अनुमति दें।",
+ "Time to back up your phone": "अपने फ़ोन का बैकअप लेने का समय",
+ "Tap to make a backup": "बैकअप लेने के लिए दबाएँ"
 }

@@ -145,7 +145,6 @@
  "%s freed": "%s libertados",
  "Android could not install this app": "O Android não conseguiu instalar esta app",
  "Wait until the backup is finished": "Espera que a cópia termine",
- "Runs while the phone charges, after your first backup": "Corre enquanto o telemóvel carrega, depois da primeira cópia",
  "Not allowed": "Não permitido",
  "Delete this backup?": "Apagar esta cópia?",
  "This cannot be undone.": "Não é possível anular.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "O Android pergunta por cada app. Uma app de outro tipo de telemóvel pode não instalar; nesse caso, obtém-na na loja.",
  "Your backups": "As tuas cópias",
  "Updates, backups, look and tools": "Atualizações, cópias, aspeto e ferramentas",
- "Automatic backup": "Cópia automática",
  "Backups to keep": "Cópias a manter",
  "Delete what no backup uses": "Apagar o que nenhuma cópia usa",
  "Start": "Começar",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Não há espaço suficiente.",
  "The phone or Play Protect blocked it.": "O telemóvel ou o Play Protect bloqueou-a.",
  "The saved copy is damaged or incomplete.": "A cópia guardada está danificada ou incompleta.",
- "Android did not say why.": "O Android não disse porquê."
+ "Android did not say why.": "O Android não disse porquê.",
+ "Backup reminder": "Lembrete de cópia",
+ "A notification reminds you when a backup is due": "Uma notificação lembra-te quando for altura de fazer uma cópia",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Sem notificações o OnlyBackup não te pode lembrar. Permite-as nas definições da app.",
+ "Time to back up your phone": "Está na hora de fazer uma cópia do telemóvel",
+ "Tap to make a backup": "Toca para fazer uma cópia"
 }

@@ -145,7 +145,6 @@
  "%s freed": "%s vrijgemaakt",
  "Android could not install this app": "Android kon deze app niet installeren",
  "Wait until the backup is finished": "Wacht tot de back-up klaar is",
- "Runs while the phone charges, after your first backup": "Draait tijdens het opladen, na je eerste back-up",
  "Not allowed": "Niet toegestaan",
  "Delete this backup?": "Deze back-up verwijderen?",
  "This cannot be undone.": "Dit kan niet ongedaan worden gemaakt.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android vraagt het per app. Een app van een ander type telefoon installeert misschien niet; haal die dan uit de winkel.",
  "Your backups": "Je back-ups",
  "Updates, backups, look and tools": "Updates, back-ups, uiterlijk en hulpmiddelen",
- "Automatic backup": "Automatische back-up",
  "Backups to keep": "Te bewaren back-ups",
  "Delete what no backup uses": "Verwijderen wat geen back-up gebruikt",
  "Start": "Starten",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Er is niet genoeg ruimte.",
  "The phone or Play Protect blocked it.": "De telefoon of Play Protect heeft hem geblokkeerd.",
  "The saved copy is damaged or incomplete.": "De opgeslagen kopie is beschadigd of onvolledig.",
- "Android did not say why.": "Android zei niet waarom."
+ "Android did not say why.": "Android zei niet waarom.",
+ "Backup reminder": "Back-upherinnering",
+ "A notification reminds you when a backup is due": "Een melding herinnert je eraan wanneer het tijd is voor een back-up",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Zonder meldingen kan OnlyBackup je niet herinneren. Sta ze toe in de app-instellingen.",
+ "Time to back up your phone": "Tijd om een back-up van je telefoon te maken",
+ "Tap to make a backup": "Tik om een back-up te maken"
 }

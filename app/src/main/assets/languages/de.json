@@ -145,7 +145,6 @@
  "%s freed": "%s freigegeben",
  "Android could not install this app": "Android konnte diese App nicht installieren",
  "Wait until the backup is finished": "Warte, bis die Sicherung fertig ist",
- "Runs while the phone charges, after your first backup": "Läuft beim Laden, nach deiner ersten Sicherung",
  "Not allowed": "Nicht erlaubt",
  "Delete this backup?": "Diese Sicherung löschen?",
  "This cannot be undone.": "Das kann nicht rückgängig gemacht werden.",
@@ -174,7 +173,6 @@
  "Android asks about each app. An app from a different kind of phone may not install; get it from its store then.": "Android fragt bei jeder App. Eine App von einem anderen Telefontyp lässt sich vielleicht nicht installieren; hole sie dann aus ihrem Store.",
  "Your backups": "Deine Sicherungen",
  "Updates, backups, look and tools": "Updates, Sicherungen, Aussehen und Werkzeuge",
- "Automatic backup": "Automatische Sicherung",
  "Backups to keep": "Sicherungen behalten",
  "Delete what no backup uses": "Löschen, was keine Sicherung nutzt",
  "Start": "Starten",
@@ -222,5 +220,10 @@
  "There is not enough space.": "Nicht genug Speicherplatz.",
  "The phone or Play Protect blocked it.": "Das Handy oder Play Protect hat sie blockiert.",
  "The saved copy is damaged or incomplete.": "Die gesicherte Kopie ist beschädigt oder unvollständig.",
- "Android did not say why.": "Android hat keinen Grund genannt."
+ "Android did not say why.": "Android hat keinen Grund genannt.",
+ "Backup reminder": "Sicherungserinnerung",
+ "A notification reminds you when a backup is due": "Eine Benachrichtigung erinnert dich, wenn eine Sicherung fällig ist",
+ "Without notifications OnlyBackup cannot remind you. Allow them in the app settings.": "Ohne Benachrichtigungen kann OnlyBackup dich nicht erinnern. Erlaube sie in den App-Einstellungen.",
+ "Time to back up your phone": "Zeit, dein Handy zu sichern",
+ "Tap to make a backup": "Tippen, um zu sichern"
 }
