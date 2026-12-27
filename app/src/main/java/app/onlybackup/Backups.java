@@ -73,7 +73,6 @@ final class Backups {
                     switch (kind) {
                         case CONTACTS -> Contacts.backup(context, store, folder, job);
                         case CALLS -> Calls.backup(context, folder, job);
-                        case MESSAGES -> Messages.backup(context, store, folder, job);
                         case CALENDAR -> Calendars.backup(context, folder, job);
                         case APPS -> Apps.backup(context, store, folder, job);
                         case SETTINGS -> PhoneSettings.backup(context, store, folder, job);
@@ -162,7 +161,6 @@ final class Backups {
                 switch (kind) {
                     case CONTACTS -> Contacts.restore(context, store, folder, job);
                     case CALLS -> Calls.restore(context, folder, job);
-                    case MESSAGES -> Messages.restore(context, store, folder, job);
                     case CALENDAR -> Calendars.restore(context, folder, job);
                     case SETTINGS -> PhoneSettings.restore(context, store, folder, job);
                     // Apps are installed one by one from their own list, as Android asks about each.

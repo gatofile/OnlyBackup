@@ -1,0 +1,2 @@
+• Text message backup is removed, so Google Play Protect no longer blocks installing OnlyBackup
+• Messages in backups made with the first version cannot be restored with this one; the rest of those backups can be

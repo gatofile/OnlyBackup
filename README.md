@@ -10,7 +10,6 @@ nothing uploaded.
 - Photos, videos, music, documents and all other files in the phone's storage, also WhatsApp's media and its own local backups
 - Contacts with their photos
 - Call history
-- SMS and MMS
 - Calendar events and reminders
 - The installed apps (their APK files)
 - Wallpapers, ringtone and notification sounds, brightness and screen timeout
@@ -18,8 +17,10 @@ nothing uploaded.
 ## What Android does not allow
 
 Without root no app can read what is inside other apps (logins, game progress, chats kept inside the app), Wi-Fi
-passwords, or the phone's alarms. Restoring messages needs OnlyBackup to be the default SMS app for a moment.
+passwords, or the phone's alarms.
 Android asks before it installs each restored app.
+
+Text messages are left out on purpose: Google Play Protect refuses to install a downloaded app that can read them.
 
 ## Where the backups are
 
