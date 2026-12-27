@@ -20,7 +20,7 @@ import java.util.*;
 
 /**
  * A real backup and restore on a real Android: puts things on the phone, saves them, removes them, puts them
- * back and looks. scripts/device-test.sh gives the permissions first.
+ * back and looks. scripts/device-test.sh gives the permissions first and makes the app the default SMS app.
  */
 public final class SmokeInstrumentation extends Instrumentation {
     private Context app;
@@ -109,8 +109,25 @@ public final class SmokeInstrumentation extends Instrumentation {
         reminder.put("event_id", eventId); reminder.put("minutes", 15); reminder.put("method", 1);
         resolver.insert(CalendarContract.Reminders.CONTENT_URI, reminder);
 
+        ContentValues sms = new ContentValues();
+        sms.put("address", "+351910000001"); sms.put("body", "hello from smoke"); sms.put("date", 1_700_000_100_000L);
+        sms.put("type", 1); sms.put("read", 1);
+        check(resolver.insert(Uri.parse("content://sms"), sms) != null, "the test could not add an SMS");
+
+        ContentValues mms = new ContentValues();
+        mms.put("date", 1_700_000_200L); mms.put("msg_box", 1); mms.put("m_type", 132); mms.put("read", 1);
+        mms.put("ct_t", "application/vnd.wap.multipart.related");
+        long mmsId = ContentUris.parseId(resolver.insert(Uri.parse("content://mms"), mms));
+        ContentValues part = new ContentValues();
+        part.put("ct", "image/png"); part.put("cl", "smoke.png");
+        Uri added = resolver.insert(Uri.parse("content://mms/" + mmsId + "/part"), part);
+        try (OutputStream out = resolver.openOutputStream(added)) { out.write(png.toByteArray()); }
+        ContentValues from = new ContentValues();
+        from.put("address", "+351910000001"); from.put("type", 137); from.put("charset", 106);
+        resolver.insert(Uri.parse("content://mms/" + mmsId + "/addr"), from);
+
         Job backup = run(false, null);
-        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.CALENDAR, Kind.SETTINGS})
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.MESSAGES, Kind.CALENDAR, Kind.SETTINGS})
             check(of(backup, kind) > 0, "nothing saved for " + kind);
         check(Backups.list().size() == 1, "one backup listed");
 
@@ -126,6 +143,8 @@ public final class SmokeInstrumentation extends Instrumentation {
         resolver.delete(ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), null, null);
         resolver.delete(CallLog.Calls.CONTENT_URI, null, null);
         resolver.delete(calendars, "account_name=?", new String[]{"smoke"});
+        resolver.delete(Uri.parse("content://sms"), null, null);
+        resolver.delete(Uri.parse("content://mms"), null, null);
 
         Job restore = run(true, backup.id);
         check(new String(Files.readAllBytes(file("DCIM/Camera/smoke.jpg").toPath()), StandardCharsets.UTF_8).equals("a picture"), "photo");
@@ -136,10 +155,18 @@ public final class SmokeInstrumentation extends Instrumentation {
         check(count(ContactsContract.Data.CONTENT_URI, "mimetype='" + Photo.CONTENT_ITEM_TYPE + "' AND data15 IS NOT NULL") == 1, "contact photo");
         check(count(CallLog.Calls.CONTENT_URI, "duration=42") == 1, "call");
         check(count(CalendarContract.Events.CONTENT_URI, "title='Smoke party' AND deleted=0") == 1, "event");
+        check(count(Uri.parse("content://sms"), "body='hello from smoke'") == 1, "sms");
+        check(count(Uri.parse("content://mms"), null) == 1, "mms");
+        try (Cursor cursor = resolver.query(Uri.parse("content://mms/part"), new String[]{"_id"}, "ct='image/png'", null, null)) {
+            check(cursor.moveToFirst(), "mms picture");
+            try (InputStream in = resolver.openInputStream(Uri.parse("content://mms/part/" + cursor.getLong(0)))) {
+                check(Store.copy(in, null, Store.NEVER).equals(Store.copy(new ByteArrayInputStream(png.toByteArray()), null, Store.NEVER)), "mms picture contents");
+            }
+        }
 
         // Restoring again must not double anything.
         Job again = run(true, backup.id);
-        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.CALENDAR})
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.MESSAGES, Kind.CALENDAR})
             check(of(again, kind) == 0, "restored twice: " + kind + " " + of(again, kind));
     }
 

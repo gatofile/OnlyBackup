@@ -1,5 +1,12 @@
 [
  {
+  "tag_name": "v1.0.20261227.003b",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-27T09:43:31Z",
+  "body": "• Text message backup is back: SMS and MMS are backed up and restored again\n• Google Play Protect may block installing this version, because the app can read messages"
+ },
+ {
   "tag_name": "v1.0.20261227.002b",
   "draft": false,
   "prerelease": true,

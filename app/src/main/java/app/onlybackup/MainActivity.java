@@ -3,6 +3,7 @@ package app.onlybackup;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.role.RoleManager;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -13,6 +14,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
+import android.provider.Telephony;
 import android.text.format.Formatter;
 import android.view.Gravity;
 import android.view.View;
@@ -25,7 +27,7 @@ import java.util.*;
 public final class MainActivity extends Activity {
     static final String KOFI = "https://ko-fi.com/gatofile";
     static final String GITHUB = "https://github.com/gatofile/OnlyBackup", PROJECTS = "https://github.com/gatofile";
-    private static final int ASK_PERMISSIONS = 1;
+    private static final int ASK_PERMISSIONS = 1, ASK_SMS_ROLE = 2;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private BackupApp app;
@@ -34,7 +36,7 @@ public final class MainActivity extends Activity {
     private ScrollView scroll;
     private AlertDialog settingsDialog, moreDialog;
     /** What goes on once Android has answered. */
-    private Runnable afterPermissions;
+    private Runnable afterPermissions, afterRole;
     private String[] asked;
     private boolean backupWaitsForStorage;
     private boolean seen;
@@ -215,7 +217,7 @@ public final class MainActivity extends Activity {
             for (Kind kind : refused) names.append("\n• ").append(Texts.t(kind.title));
             new AppDialog.Builder(this).setTitle("Not allowed")
                 .setMessage(Texts.t("Android did not allow these:") + names + "\n\n" +
-                    Texts.t("If Android does not ask any more, open the app settings. For the call history you may first have to tap the three dots there and allow restricted settings."))
+                    Texts.t("If Android does not ask any more, open the app settings. For messages and calls you may first have to tap the three dots there and allow restricted settings."))
                 .setPositiveButton("Continue without", (d, w) -> then.accept(allowed))
                 .setNeutralButton("App settings", (d, w) -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + getPackageName()))))
@@ -239,6 +241,15 @@ public final class MainActivity extends Activity {
         shown = job;
         boolean busy = BackupApp.busy();
 
+        if (getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this)) && !busy) {
+            LinearLayout card = card();
+            card.addView(title("Choose your messaging app again"));
+            card.addView(text("OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app."));
+            card.addView(button("Choose messaging app", true, () -> {
+                try { startActivity(new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)); }
+                catch (ActivityNotFoundException missing) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
+            }), wide(12));
+        }
         if (job != null) {
             if (job.finished) result(job);
             else running(job);
@@ -465,10 +476,40 @@ public final class MainActivity extends Activity {
     private void chooseRestore(Backups.Info info) {
         if (BackupApp.busy()) { toast("Wait until the backup is finished"); return; }
         chooseKinds("Restore", new ArrayList<>(info.counts().keySet()), info.counts(), "Restore", kinds ->
-            withPermissions(kinds, true, allowed -> withSettingsAccess(allowed, last -> {
+            withPermissions(kinds, true, allowed -> withSmsRole(allowed, ready -> withSettingsAccess(ready, last -> {
                 if (last.equals(List.of(Kind.APPS))) showApps(info.id());
                 else start(new Job(true, last, info.id()));
-            })));
+            }))));
+    }
+
+    /** Android lets only the default SMS app write messages, so OnlyBackup is that for a moment. */
+    private void withSmsRole(List<Kind> kinds, java.util.function.Consumer<List<Kind>> then) {
+        if (!kinds.contains(Kind.MESSAGES) || getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this))) { then.accept(kinds); return; }
+        List<Kind> without = new ArrayList<>(kinds);
+        without.remove(Kind.MESSAGES);
+        new AppDialog.Builder(this).setTitle("Restoring messages")
+            .setMessage("Android only lets the default SMS app restore messages. Make OnlyBackup the default, and choose your usual app again as soon as it is done. Picture messages that arrive in between are lost.")
+            .setPositiveButton("Continue", (d, w) -> {
+                afterRole = () -> then.accept(getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this)) ? kinds : without);
+                Intent request = null;
+                if (Build.VERSION.SDK_INT >= 29) {
+                    RoleManager roles = getSystemService(RoleManager.class);
+                    if (roles.isRoleAvailable(RoleManager.ROLE_SMS)) request = roles.createRequestRoleIntent(RoleManager.ROLE_SMS);
+                }
+                if (request == null) request = new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
+                    .putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, getPackageName());
+                try { startActivityForResult(request, ASK_SMS_ROLE); }
+                catch (ActivityNotFoundException missing) { afterRole = null; then.accept(without); }
+            })
+            .setNeutralButton("Skip messages", (d, w) -> then.accept(without))
+            .setNegativeButton("Cancel", null).show();
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        if (request != ASK_SMS_ROLE || afterRole == null) return;
+        Runnable then = afterRole;
+        afterRole = null;
+        ui.post(then);
     }
 
     private void withSettingsAccess(List<Kind> kinds, java.util.function.Consumer<List<Kind>> then) {

@@ -10,6 +10,7 @@ enum Kind {
     FILES("Documents and other files", "Everything else in the phone's storage", R.drawable.ic_kind_files),
     CONTACTS("Contacts", "Names, numbers, e-mails and contact photos", R.drawable.ic_kind_contacts, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS),
     CALLS("Call history", "Who called, when and for how long", R.drawable.ic_kind_calls, Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG),
+    MESSAGES("Text messages", "SMS and MMS, with their pictures", R.drawable.ic_kind_messages, Manifest.permission.READ_SMS, Manifest.permission.READ_SMS),
     CALENDAR("Calendar", "Events and reminders", R.drawable.ic_kind_calendar, Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR),
     APPS("Apps", "The installed apps, not what is inside them", R.drawable.ic_kind_apps),
     SETTINGS("Phone settings", "Wallpapers, sounds, brightness and screen timeout", R.drawable.ic_kind_settings);

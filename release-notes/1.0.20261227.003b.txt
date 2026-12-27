@@ -1,0 +1,2 @@
+• Text message backup is back: SMS and MMS are backed up and restored again
+• Google Play Protect may block installing this version, because the app can read messages
