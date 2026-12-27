@@ -10,6 +10,8 @@ pictures() {
     done
 }
 
+# The emulator's own launcher sometimes hangs, and its "isn't responding" box would cover what is looked at.
+adb shell settings put global hide_error_dialogs 1
 adb install -g "$1"
 adb install -g "$3"
 adb shell appops set --uid app.onlybackup MANAGE_EXTERNAL_STORAGE allow
