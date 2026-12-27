@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_MMS" />
     <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
+    <!-- Without it Android 15 does not count OnlyBackup as the default SMS app, even when it was chosen. -->
+    <uses-permission android:name="android.permission.READ_CELL_BROADCASTS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
