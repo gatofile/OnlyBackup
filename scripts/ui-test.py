@@ -110,6 +110,8 @@ adb("install", apk)
 # Messages that were received and sent, as the phone's messaging app keeps them.
 shell("appops set --uid com.android.shell WRITE_SMS allow")
 shell("content delete --uri content://sms")
+# Picture messages of the tests before this one.
+shell("content delete --uri content://mms")
 for address, body, kind in (("+351910000001", "smoke received", 1), ("+351910000001", "smoke sent", 2), ("+351910000003", "smoke other", 1)):
     shell(f"content insert --uri content://sms --bind address:s:{address} --bind 'body:s:{body}' --bind type:i:{kind} --bind read:i:1 --bind date:l:1700000100000")
 seeded = messages()
