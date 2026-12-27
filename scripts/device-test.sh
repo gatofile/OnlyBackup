@@ -31,7 +31,7 @@ done
 # Who has the messages. Android 11 has no "get-role-holders".
 holder() {
     adb shell dumpsys role | tr -d '\r' |
-        awk '/name=android.app.role.SMS$/ { found = 1; next } found && /holders=/ { sub(/.*holders=/, ""); print; exit } found && /name=/ { exit }'
+        awk '/name=android.app.role.SMS$/ { found = 1; next } /name=/ { found = 0 } found && /holders=/ { sub(/.*holders=/, ""); print; found = 0 }'
 }
 usual=$(holder)
 adb shell cmd role add-role-holder android.app.role.SMS app.onlybackup
