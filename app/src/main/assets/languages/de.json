@@ -156,12 +156,10 @@
  "Continue": "Weiter",
  "Allow": "Erlauben",
  "Wallpaper only": "Nur Hintergrund",
- "Choose messaging app": "Nachrichten-App wählen",
  "Allow access": "Zugriff erlauben",
  "Back up now": "Jetzt sichern",
  "Install apps": "Apps installieren",
  "Install all missing": "Alle fehlenden installieren",
- "Choose your messaging app again": "Wähle wieder deine Nachrichten-App",
  "Access to your files": "Zugriff auf deine Dateien",
  "Back up this phone": "Dieses Telefon sichern",
  "Restoring": "Wiederherstellung läuft",
@@ -170,7 +168,6 @@
  "Backup finished": "Sicherung fertig",
  "Restore stopped": "Wiederherstellung angehalten",
  "Backup stopped": "Sicherung angehalten",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup ist noch die Standard-SMS-App. Neue MMS gehen verloren, bis du deine gewohnte App wählst.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Die Sicherung ist ein Ordner im Telefonspeicher. Erlaube den Dateizugriff, damit OnlyBackup ihn schreiben und deine Sicherungen finden kann.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Sicherungen bleiben auf diesem Telefon im Ordner OnlyBackup. Ein Zurücksetzen auf Werkseinstellungen löscht sie: Kopiere den Ordner vorher auf einen Computer oder eine Speicherkarte und lege ihn zum Wiederherstellen zurück.",
  "Everything in the backup is on this phone already.": "Alles aus der Sicherung ist schon auf diesem Telefon.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Nachrichtensicherung entfernen?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup lädt die Version ohne Nachrichten, und Android installiert sie über diese.\n\nNachrichten werden nicht mehr gesichert. Sicherungen mit Nachrichten werden gelöscht, sobald neuere sie ersetzen.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Diese Sicherung enthält Nachrichten. Um sie wiederherzustellen, aktiviere unter Weitere Einstellungen die Nachrichtensicherung.",
- "Getting the other version…": "Die andere Version wird geladen…"
+ "Getting the other version…": "Die andere Version wird geladen…",
+ "Switch back": "Zurückwechseln",
+ "Switch back to %s": "Zurück zu %s",
+ "Switch your messaging app back": "Nachrichten-App zurückwechseln",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup ist noch die Standard-SMS-App. Neue Bildnachrichten gehen verloren, bis du zurückwechselst.",
+ "%s is your messaging app again": "%s ist wieder deine Nachrichten-App"
 }

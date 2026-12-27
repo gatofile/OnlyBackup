@@ -156,12 +156,10 @@
  "Continue": "Продовжити",
  "Allow": "Дозволити",
  "Wallpaper only": "Лише шпалери",
- "Choose messaging app": "Вибрати застосунок повідомлень",
  "Allow access": "Дозволити доступ",
  "Back up now": "Створити копію",
  "Install apps": "Установити застосунки",
  "Install all missing": "Установити всі відсутні",
- "Choose your messaging app again": "Знову виберіть застосунок повідомлень",
  "Access to your files": "Доступ до файлів",
  "Back up this phone": "Копія цього телефона",
  "Restoring": "Відновлення",
@@ -170,7 +168,6 @@
  "Backup finished": "Копія готова",
  "Restore stopped": "Відновлення зупинено",
  "Backup stopped": "Копіювання зупинено",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup досі типовий SMS-застосунок. Нові MMS пропадають, доки ви не виберете звичний застосунок.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Резервна копія — це папка в пам’яті телефона. Дозвольте доступ до файлів, щоб OnlyBackup міг записати її та знайти ваші копії.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Копії залишаються на цьому телефоні, у папці OnlyBackup. Скидання до заводських налаштувань їх зітре: спершу перенесіть папку на комп’ютер або карту пам’яті, а для відновлення поверніть.",
  "Everything in the backup is on this phone already.": "Усе з копії вже є на телефоні.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Прибрати копії повідомлень?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup завантажить версію без повідомлень, і Android встановить її поверх цієї.\n\nПовідомлення більше не зберігаються. Копії з повідомленнями видаляються, коли їх замінюють новіші.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "У цій копії є повідомлення. Щоб відновити їх, увімкніть копії повідомлень у розділі «Більше налаштувань».",
- "Getting the other version…": "Отримання іншої версії…"
+ "Getting the other version…": "Отримання іншої версії…",
+ "Switch back": "Повернути",
+ "Switch back to %s": "Повернути %s",
+ "Switch your messaging app back": "Поверніть застосунок повідомлень",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup досі типовий застосунок SMS. Нові повідомлення з картинками губляться, доки ви не повернете попередній.",
+ "%s is your messaging app again": "%s знову ваш застосунок повідомлень"
 }

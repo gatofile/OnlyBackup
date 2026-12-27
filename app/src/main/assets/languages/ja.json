@@ -156,12 +156,10 @@
  "Continue": "続行",
  "Allow": "許可",
  "Wallpaper only": "壁紙のみ",
- "Choose messaging app": "メッセージアプリを選ぶ",
  "Allow access": "アクセスを許可",
  "Back up now": "今すぐバックアップ",
  "Install apps": "アプリをインストール",
  "Install all missing": "不足分をすべてインストール",
- "Choose your messaging app again": "メッセージアプリを選び直してください",
  "Access to your files": "ファイルへのアクセス",
  "Back up this phone": "この端末をバックアップ",
  "Restoring": "復元中",
@@ -170,7 +168,6 @@
  "Backup finished": "バックアップが完了しました",
  "Restore stopped": "復元が中断されました",
  "Backup stopped": "バックアップが中断されました",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackupが既定のSMSアプリのままです。普段のアプリを選ぶまで、新しいMMSは失われます。",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "バックアップは端末のストレージ内のフォルダです。OnlyBackupが書き込み、見つけられるように、ファイルへのアクセスを許可してください。",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "バックアップはこの端末のOnlyBackupフォルダに保管されます。初期化すると消えるため、先にフォルダをパソコンやメモリーカードにコピーし、復元時に戻してください。",
  "Everything in the backup is on this phone already.": "バックアップの内容はすべてこの端末にあります。",
@@ -204,5 +201,10 @@
  "Remove message backups?": "メッセージのバックアップを削除しますか？",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup がメッセージなし版をダウンロードし、Android がこの版の上にインストールします。\n\nメッセージはバックアップされなくなります。メッセージを含むバックアップは、新しいバックアップに置き換わる際に削除されます。",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "このバックアップにはメッセージがあります。復元するには、詳細設定でメッセージのバックアップをオンにしてください。",
- "Getting the other version…": "別の版を取得しています…"
+ "Getting the other version…": "別の版を取得しています…",
+ "Switch back": "元に戻す",
+ "Switch back to %s": "%sに戻す",
+ "Switch your messaging app back": "メッセージアプリを元に戻してください",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup がまだ既定の SMS アプリです。元に戻すまで、新しい画像メッセージは失われます。",
+ "%s is your messaging app again": "%sがメッセージアプリに戻りました"
 }

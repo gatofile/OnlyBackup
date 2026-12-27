@@ -156,12 +156,10 @@
  "Continue": "Continuer",
  "Allow": "Autoriser",
  "Wallpaper only": "Fond d’écran seul",
- "Choose messaging app": "Choisir l’appli de messages",
  "Allow access": "Autoriser l’accès",
  "Back up now": "Sauvegarder maintenant",
  "Install apps": "Installer les applis",
  "Install all missing": "Installer celles qui manquent",
- "Choose your messaging app again": "Choisissez à nouveau votre appli de messages",
  "Access to your files": "Accès à vos fichiers",
  "Back up this phone": "Sauvegarder ce téléphone",
  "Restoring": "Restauration",
@@ -170,7 +168,6 @@
  "Backup finished": "Sauvegarde terminée",
  "Restore stopped": "Restauration arrêtée",
  "Backup stopped": "Sauvegarde arrêtée",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup est toujours l’appli SMS par défaut. Les nouveaux MMS sont perdus tant que vous ne choisissez pas votre appli habituelle.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "La sauvegarde est un dossier dans le stockage du téléphone. Autorisez l’accès aux fichiers pour qu’OnlyBackup puisse l’écrire et retrouver vos sauvegardes.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Les sauvegardes restent sur ce téléphone, dans le dossier OnlyBackup. Une réinitialisation d’usine les efface : copiez d’abord ce dossier sur un ordinateur ou une carte mémoire, et remettez-le pour restaurer.",
  "Everything in the backup is on this phone already.": "Tout le contenu de la sauvegarde est déjà sur ce téléphone.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Retirer la sauvegarde des messages ?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup télécharge sa version sans messages et Android l’installe par-dessus celle-ci.\n\nLes messages ne sont plus sauvegardés. Les sauvegardes avec messages sont supprimées à mesure que de plus récentes les remplacent.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Cette sauvegarde contient des messages. Pour les restaurer, activez la sauvegarde des messages dans Plus de réglages.",
- "Getting the other version…": "Récupération de l’autre version…"
+ "Getting the other version…": "Récupération de l’autre version…",
+ "Switch back": "Revenir",
+ "Switch back to %s": "Revenir à %s",
+ "Switch your messaging app back": "Rétablissez votre appli de messages",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup est encore l’appli SMS par défaut. Les nouveaux messages avec images sont perdus tant que vous ne revenez pas en arrière.",
+ "%s is your messaging app again": "%s est de nouveau votre appli de messages"
 }

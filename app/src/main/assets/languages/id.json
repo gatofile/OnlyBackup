@@ -156,12 +156,10 @@
  "Continue": "Lanjutkan",
  "Allow": "Izinkan",
  "Wallpaper only": "Wallpaper saja",
- "Choose messaging app": "Pilih aplikasi pesan",
  "Allow access": "Izinkan akses",
  "Back up now": "Cadangkan sekarang",
  "Install apps": "Pasang aplikasi",
  "Install all missing": "Pasang semua yang belum ada",
- "Choose your messaging app again": "Pilih lagi aplikasi pesan Anda",
  "Access to your files": "Akses ke file Anda",
  "Back up this phone": "Cadangkan ponsel ini",
  "Restoring": "Memulihkan",
@@ -170,7 +168,6 @@
  "Backup finished": "Pencadangan selesai",
  "Restore stopped": "Pemulihan berhenti",
  "Backup stopped": "Pencadangan berhenti",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup masih menjadi aplikasi SMS default. MMS baru akan hilang sampai Anda memilih aplikasi biasa Anda.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Cadangan adalah folder di penyimpanan ponsel. Izinkan akses file agar OnlyBackup bisa menulisnya dan menemukan cadangan Anda.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Cadangan tetap di ponsel ini, di folder OnlyBackup. Reset pabrik akan menghapusnya: salin dulu folder itu ke komputer atau kartu memori, dan kembalikan untuk memulihkan.",
  "Everything in the backup is on this phone already.": "Semua isi cadangan sudah ada di ponsel ini.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Hapus cadangan pesan?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup mengunduh versi tanpa pesan dan Android memasangnya di atas versi ini.\n\nPesan tidak lagi dicadangkan. Cadangan berisi pesan akan dihapus saat digantikan cadangan yang lebih baru.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Cadangan ini berisi pesan. Untuk memulihkannya, aktifkan cadangan pesan di Setelan lainnya.",
- "Getting the other version…": "Mengambil versi lainnya…"
+ "Getting the other version…": "Mengambil versi lainnya…",
+ "Switch back": "Kembalikan",
+ "Switch back to %s": "Kembali ke %s",
+ "Switch your messaging app back": "Kembalikan aplikasi pesan Anda",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup masih menjadi aplikasi SMS default. Pesan gambar baru akan hilang sampai Anda mengembalikannya.",
+ "%s is your messaging app again": "%s kembali menjadi aplikasi pesan Anda"
 }

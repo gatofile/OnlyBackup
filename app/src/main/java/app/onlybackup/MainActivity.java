@@ -364,14 +364,13 @@ public final class MainActivity extends Activity {
         shown = job;
         boolean busy = BackupApp.busy();
 
-        if (getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this)) && !busy) {
+        if (Blocked.allowed(this) && !busy) {
             LinearLayout card = card();
-            card.addView(title("Choose your messaging app again"));
-            card.addView(text("OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app."));
-            card.addView(button("Choose messaging app", true, () -> {
-                try { startActivity(new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)); }
-                catch (ActivityNotFoundException missing) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
-            }), wide(12));
+            card.addView(title("Switch your messaging app back"));
+            card.addView(text("OnlyBackup is still the default SMS app. New picture messages are lost until you switch back."));
+            Button back = button("Switch back", true, this::switchBack);
+            back.setText(switchBackWords());
+            card.addView(back, wide(12));
         }
         if (job != null) {
             if (job.finished) result(job);
@@ -409,6 +408,55 @@ public final class MainActivity extends Activity {
         page.addView(folder, wide(12));
         scroll.post(() -> scroll.scrollTo(0, place));
         if (busy && seen) ui.post(watch);
+        offerSwitchBack();
+    }
+
+    /** Once after the work that needed it: a pop-up to give the messages back. */
+    private void offerSwitchBack() {
+        if (!seen || BackupApp.busy() || !Choices.saved(this).getBoolean("giveBack", false) || !Blocked.allowed(this)) return;
+        Choices.saved(this).edit().remove("giveBack").apply();
+        AlertDialog dialog = new AppDialog.Builder(this).setTitle("Switch your messaging app back")
+            .setMessage("OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.")
+            .setPositiveButton("Switch back", (d, w) -> switchBack())
+            .setNegativeButton("Later", null).show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText(switchBackWords());
+    }
+
+    private String switchBackWords() {
+        String before = Choices.saved(this).getString("smsBefore", null);
+        return before == null ? Texts.t("Switch back") : Texts.t("Switch back to %s", SmsDefault.name(this, before));
+    }
+
+    private void switchBack() {
+        String before = Choices.saved(this).getString("smsBefore", null);
+        if (Build.VERSION.SDK_INT >= 29) {
+            SmsDefault.canTake(this, false);
+            switchedBack(before, 20);
+        } else if (before != null) {
+            // Older Android asks "change to this app?" itself.
+            startActivity(new Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
+                .putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, before));
+        } else chooseMessagingApp();
+    }
+
+    /** Android takes a moment. If it gives the messages to nobody or to another app, its settings open. */
+    private void switchedBack(String before, int tries) {
+        if (isDestroyed()) return;
+        String now = Telephony.Sms.getDefaultSmsPackage(this);
+        if (!getPackageName().equals(now) && now != null) {
+            Toast.makeText(this, Texts.t("%s is your messaging app again", SmsDefault.name(this, now)), Toast.LENGTH_LONG).show();
+            showHome();
+            if (before != null && !before.equals(now)) chooseMessagingApp();
+        } else if (tries > 0) ui.postDelayed(() -> switchedBack(before, tries - 1), 500);
+        else {
+            SmsDefault.canTake(this, true);
+            chooseMessagingApp();
+        }
+    }
+
+    private void chooseMessagingApp() {
+        try { startActivity(new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)); }
+        catch (ActivityNotFoundException missing) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
     }
 
     /** Android's own file manager, at the folder of the backups. */
@@ -594,6 +642,7 @@ public final class MainActivity extends Activity {
 
     private void start(Job job) {
         if (job.kinds.isEmpty() || !BackupApp.begin(job)) return;
+        if (Blocked.allowed(this)) Choices.saved(this).edit().putBoolean("giveBack", true).apply();
         try { startForegroundService(new Intent(this, BackupService.class)); }
         catch (RuntimeException refused) {
             EventLog.w("OnlyBackup", "Cannot start", refused);
@@ -651,6 +700,8 @@ public final class MainActivity extends Activity {
             .setMessage("Android only lets the default SMS app restore messages, and read or restore blocked numbers. Make OnlyBackup the default, and choose your usual app again as soon as it is done. Picture messages that arrive in between are lost.")
             .setPositiveButton("Continue", (d, w) -> {
                 afterRole = () -> then.accept(Blocked.allowed(this) ? kinds : without);
+                Choices.saved(this).edit().putString("smsBefore", Telephony.Sms.getDefaultSmsPackage(this)).apply();
+                SmsDefault.canTake(this, true);
                 Intent request = null;
                 if (Build.VERSION.SDK_INT >= 29) {
                     RoleManager roles = getSystemService(RoleManager.class);

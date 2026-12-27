@@ -156,12 +156,10 @@
  "Continue": "ต่อไป",
  "Allow": "อนุญาต",
  "Wallpaper only": "เฉพาะวอลเปเปอร์",
- "Choose messaging app": "เลือกแอปข้อความ",
  "Allow access": "อนุญาตการเข้าถึง",
  "Back up now": "สำรองตอนนี้",
  "Install apps": "ติดตั้งแอป",
  "Install all missing": "ติดตั้งทั้งหมดที่ขาด",
- "Choose your messaging app again": "เลือกแอปข้อความของคุณอีกครั้ง",
  "Access to your files": "การเข้าถึงไฟล์ของคุณ",
  "Back up this phone": "สำรองโทรศัพท์เครื่องนี้",
  "Restoring": "กำลังกู้คืน",
@@ -170,7 +168,6 @@
  "Backup finished": "สำรองเสร็จแล้ว",
  "Restore stopped": "การกู้คืนหยุดลง",
  "Backup stopped": "การสำรองหยุดลง",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup ยังเป็นแอป SMS เริ่มต้น MMS ใหม่จะหายจนกว่าคุณจะเลือกแอปเดิม",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "ข้อมูลสำรองคือโฟลเดอร์ในที่เก็บข้อมูลของโทรศัพท์ อนุญาตการเข้าถึงไฟล์เพื่อให้ OnlyBackup เขียนและค้นหาข้อมูลสำรองได้",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "ข้อมูลสำรองอยู่ในโทรศัพท์เครื่องนี้ ในโฟลเดอร์ OnlyBackup การรีเซ็ตเป็นค่าโรงงานจะลบทิ้ง: คัดลอกโฟลเดอร์ไปคอมพิวเตอร์หรือการ์ดหน่วยความจำก่อน แล้วนำกลับมาเพื่อกู้คืน",
  "Everything in the backup is on this phone already.": "ทุกอย่างในข้อมูลสำรองมีอยู่ในโทรศัพท์แล้ว",
@@ -204,5 +201,10 @@
  "Remove message backups?": "นำการสำรองข้อความออกไหม",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup จะดาวน์โหลดรุ่นที่ไม่มีข้อความ แล้ว Android จะติดตั้งทับรุ่นนี้\n\nจะไม่สำรองข้อความอีก ข้อมูลสำรองที่มีข้อความจะถูกลบเมื่อมีชุดใหม่มาแทน",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "ข้อมูลสำรองนี้มีข้อความ หากต้องการกู้คืน ให้เปิดสำรองข้อความในการตั้งค่าเพิ่มเติม",
- "Getting the other version…": "กำลังดาวน์โหลดอีกรุ่น…"
+ "Getting the other version…": "กำลังดาวน์โหลดอีกรุ่น…",
+ "Switch back": "สลับกลับ",
+ "Switch back to %s": "สลับกลับไปที่ %s",
+ "Switch your messaging app back": "สลับแอปข้อความกลับ",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup ยังเป็นแอป SMS เริ่มต้น ข้อความรูปภาพใหม่จะหายจนกว่าจะสลับกลับ",
+ "%s is your messaging app again": "%s กลับมาเป็นแอปข้อความของคุณแล้ว"
 }

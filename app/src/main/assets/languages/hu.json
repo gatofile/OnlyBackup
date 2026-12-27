@@ -156,12 +156,10 @@
  "Continue": "Tovább",
  "Allow": "Engedélyezés",
  "Wallpaper only": "Csak a háttérkép",
- "Choose messaging app": "Üzenetkezelő választása",
  "Allow access": "Hozzáférés engedélyezése",
  "Back up now": "Mentés most",
  "Install apps": "Alkalmazások telepítése",
  "Install all missing": "Hiányzók telepítése",
- "Choose your messaging app again": "Válaszd vissza az üzenetkezelődet",
  "Access to your files": "Hozzáférés a fájljaidhoz",
  "Back up this phone": "A telefon mentése",
  "Restoring": "Visszaállítás",
@@ -170,7 +168,6 @@
  "Backup finished": "A mentés kész",
  "Restore stopped": "A visszaállítás leállt",
  "Backup stopped": "A mentés leállt",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "Még az OnlyBackup az alapértelmezett SMS-alkalmazás. Az új MMS-ek elvesznek, amíg ki nem választod a megszokott alkalmazásod.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "A mentés egy mappa a telefon tárhelyén. Engedélyezd a fájlelérést, hogy az OnlyBackup megírhassa és megtalálja a mentéseidet.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "A mentések ezen a telefonon maradnak, az OnlyBackup mappában. A gyári visszaállítás törli őket: előbb másold a mappát számítógépre vagy memóriakártyára, és a visszaállításhoz tedd vissza.",
  "Everything in the backup is on this phone already.": "A mentés teljes tartalma már a telefonon van.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Eltávolítod az üzenetek mentését?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "Az OnlyBackup letölti az üzenetek nélküli változatot, és az Android erre telepíti.\n\nAz üzenetek többé nem kerülnek mentésre. Az üzeneteket tartalmazó mentések törlődnek, ahogy újabbak váltják fel őket.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Ebben a mentésben üzenetek vannak. Visszaállításukhoz kapcsold be az üzenetek mentését a További beállításokban.",
- "Getting the other version…": "A másik változat letöltése…"
+ "Getting the other version…": "A másik változat letöltése…",
+ "Switch back": "Visszaváltás",
+ "Switch back to %s": "Vissza erre: %s",
+ "Switch your messaging app back": "Állítsd vissza az üzenetküldőt",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "Még az OnlyBackup az alapértelmezett SMS-alkalmazás. Az új képes üzenetek elvesznek, amíg vissza nem váltasz.",
+ "%s is your messaging app again": "Újra a(z) %s az üzenetküldőd"
 }

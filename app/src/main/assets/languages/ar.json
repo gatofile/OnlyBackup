@@ -156,12 +156,10 @@
  "Continue": "متابعة",
  "Allow": "سماح",
  "Wallpaper only": "الخلفية فقط",
- "Choose messaging app": "اختيار تطبيق الرسائل",
  "Allow access": "السماح بالوصول",
  "Back up now": "انسخ الآن",
  "Install apps": "تثبيت التطبيقات",
  "Install all missing": "تثبيت كل الناقص",
- "Choose your messaging app again": "اختر تطبيق الرسائل من جديد",
  "Access to your files": "الوصول إلى ملفاتك",
  "Back up this phone": "نسخ هذا الهاتف",
  "Restoring": "جارٍ الاستعادة",
@@ -170,7 +168,6 @@
  "Backup finished": "اكتملت النسخة",
  "Restore stopped": "توقفت الاستعادة",
  "Backup stopped": "توقف النسخ",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "ما زال OnlyBackup تطبيق الرسائل الافتراضي. تضيع رسائل MMS الجديدة حتى تختار تطبيقك المعتاد.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "النسخة الاحتياطية مجلد في ذاكرة الهاتف. اسمح بالوصول إلى الملفات ليتمكن OnlyBackup من كتابتها والعثور على نسخك.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "تبقى النسخ على هذا الهاتف في مجلد OnlyBackup. إعادة ضبط المصنع تمحوها: انسخ المجلد أولاً إلى حاسوب أو بطاقة ذاكرة، ثم أعده للاستعادة.",
  "Everything in the backup is on this phone already.": "كل ما في النسخة موجود على الهاتف بالفعل.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "إزالة نسخ الرسائل؟",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "ينزّل OnlyBackup الإصدار الخالي من الرسائل ويثبّته Android فوق هذا الإصدار.\n\nلن تُنسخ الرسائل بعد الآن. تُحذف النسخ التي تحتوي على رسائل عندما تحل محلها نسخ أحدث.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "تحتوي هذه النسخة على رسائل. لاستعادتها، فعّل نسخ الرسائل احتياطيًا في المزيد من الإعدادات.",
- "Getting the other version…": "جارٍ جلب الإصدار الآخر…"
+ "Getting the other version…": "جارٍ جلب الإصدار الآخر…",
+ "Switch back": "التبديل مجددًا",
+ "Switch back to %s": "العودة إلى %s",
+ "Switch your messaging app back": "أعد تطبيق الرسائل",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "ما زال OnlyBackup تطبيق الرسائل الافتراضي. تضيع رسائل الصور الجديدة حتى تعيده.",
+ "%s is your messaging app again": "أصبح %s تطبيق الرسائل من جديد"
 }

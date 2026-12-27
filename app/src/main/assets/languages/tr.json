@@ -156,12 +156,10 @@
  "Continue": "Devam",
  "Allow": "İzin ver",
  "Wallpaper only": "Yalnızca duvar kağıdı",
- "Choose messaging app": "Mesaj uygulaması seç",
  "Allow access": "Erişime izin ver",
  "Back up now": "Şimdi yedekle",
  "Install apps": "Uygulamaları yükle",
  "Install all missing": "Eksiklerin tümünü yükle",
- "Choose your messaging app again": "Mesaj uygulamanı yeniden seç",
  "Access to your files": "Dosyalarına erişim",
  "Back up this phone": "Bu telefonu yedekle",
  "Restoring": "Geri yükleniyor",
@@ -170,7 +168,6 @@
  "Backup finished": "Yedekleme bitti",
  "Restore stopped": "Geri yükleme durdu",
  "Backup stopped": "Yedekleme durdu",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup hâlâ varsayılan SMS uygulaması. Her zamanki uygulamanı seçene kadar yeni MMS'ler kaybolur.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Yedek, telefon depolamasında bir klasördür. OnlyBackup'ın onu yazıp yedeklerini bulabilmesi için dosya erişimine izin ver.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Yedekler bu telefonda, OnlyBackup klasöründe kalır. Fabrika ayarlarına sıfırlama onları siler: önce klasörü bilgisayara veya hafıza kartına kopyala, geri yüklemek için yerine koy.",
  "Everything in the backup is on this phone already.": "Yedekteki her şey zaten bu telefonda.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Mesaj yedekleri kaldırılsın mı?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup mesajsız sürümü indirir ve Android bunun üzerine kurar.\n\nMesajlar artık yedeklenmez. Mesaj içeren yedekler, yenileri yerlerini aldıkça silinir.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Bu yedekte mesajlar var. Geri yüklemek için Diğer ayarlar'da mesaj yedeklerini açın.",
- "Getting the other version…": "Diğer sürüm alınıyor…"
+ "Getting the other version…": "Diğer sürüm alınıyor…",
+ "Switch back": "Geri dön",
+ "Switch back to %s": "%s uygulamasına dön",
+ "Switch your messaging app back": "Mesaj uygulamanızı geri alın",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup hâlâ varsayılan SMS uygulaması. Geri dönene kadar yeni resimli mesajlar kaybolur.",
+ "%s is your messaging app again": "%s yeniden mesaj uygulamanız"
 }

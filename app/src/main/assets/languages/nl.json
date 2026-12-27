@@ -156,12 +156,10 @@
  "Continue": "Doorgaan",
  "Allow": "Toestaan",
  "Wallpaper only": "Alleen achtergrond",
- "Choose messaging app": "Berichten-app kiezen",
  "Allow access": "Toegang toestaan",
  "Back up now": "Nu back-up maken",
  "Install apps": "Apps installeren",
  "Install all missing": "Alle ontbrekende installeren",
- "Choose your messaging app again": "Kies je berichten-app opnieuw",
  "Access to your files": "Toegang tot je bestanden",
  "Back up this phone": "Back-up van deze telefoon",
  "Restoring": "Bezig met terugzetten",
@@ -170,7 +168,6 @@
  "Backup finished": "Back-up voltooid",
  "Restore stopped": "Terugzetten gestopt",
  "Backup stopped": "Back-up gestopt",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup is nog de standaard-sms-app. Nieuwe mms-berichten gaan verloren tot je je gewone app kiest.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "De back-up is een map in de telefoonopslag. Sta toegang tot bestanden toe zodat OnlyBackup die kan schrijven en je back-ups kan vinden.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Back-ups blijven op deze telefoon, in de map OnlyBackup. Fabrieksinstellingen herstellen wist ze: kopieer die map eerst naar een computer of geheugenkaart en zet hem terug om te herstellen.",
  "Everything in the backup is on this phone already.": "Alles uit de back-up staat al op deze telefoon.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Berichtenback-ups verwijderen?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup downloadt de versie zonder berichten en Android installeert die over deze heen.\n\nBerichten worden niet meer bewaard. Back-ups met berichten worden verwijderd zodra nieuwere ze vervangen.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Deze back-up bevat berichten. Zet Berichtenback-ups aan bij Meer instellingen om ze terug te zetten.",
- "Getting the other version…": "De andere versie wordt opgehaald…"
+ "Getting the other version…": "De andere versie wordt opgehaald…",
+ "Switch back": "Terugzetten",
+ "Switch back to %s": "Terug naar %s",
+ "Switch your messaging app back": "Zet je berichtenapp terug",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup is nog de standaard sms-app. Nieuwe fotoberichten gaan verloren tot je terugschakelt.",
+ "%s is your messaging app again": "%s is weer je berichtenapp"
 }

@@ -156,12 +156,10 @@
  "Continue": "המשך",
  "Allow": "אישור",
  "Wallpaper only": "טפט בלבד",
- "Choose messaging app": "בחירת אפליקציית הודעות",
  "Allow access": "לאפשר גישה",
  "Back up now": "גיבוי עכשיו",
  "Install apps": "התקנת אפליקציות",
  "Install all missing": "התקנת כל החסרות",
- "Choose your messaging app again": "בחרו שוב את אפליקציית ההודעות",
  "Access to your files": "גישה לקבצים שלכם",
  "Back up this phone": "גיבוי הטלפון הזה",
  "Restoring": "משחזר",
@@ -170,7 +168,6 @@
  "Backup finished": "הגיבוי הסתיים",
  "Restore stopped": "השחזור נעצר",
  "Backup stopped": "הגיבוי נעצר",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup עדיין אפליקציית ה-SMS שמוגדרת כברירת מחדל. הודעות MMS חדשות אובדות עד שתבחרו באפליקציה הרגילה.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "הגיבוי הוא תיקייה באחסון הטלפון. אפשרו גישה לקבצים כדי ש-OnlyBackup יוכל לכתוב אותה ולמצוא את הגיבויים.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "הגיבויים נשארים בטלפון הזה, בתיקייה OnlyBackup. איפוס להגדרות יצרן מוחק אותם: העתיקו קודם את התיקייה למחשב או לכרטיס זיכרון, והחזירו אותה כדי לשחזר.",
  "Everything in the backup is on this phone already.": "כל מה שבגיבוי כבר נמצא בטלפון.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "להסיר את גיבוי ההודעות?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup מורידה את הגרסה ללא הודעות ו-Android מתקין אותה מעל הגרסה הזו.\n\nהודעות לא יגובו עוד. גיבויים עם הודעות נמחקים כשגיבויים חדשים מחליפים אותם.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "בגיבוי הזה יש הודעות. כדי לשחזר אותן, הפעילו את גיבוי ההודעות בהגדרות נוספות.",
- "Getting the other version…": "מתקבלת הגרסה האחרת…"
+ "Getting the other version…": "מתקבלת הגרסה האחרת…",
+ "Switch back": "החלפה חזרה",
+ "Switch back to %s": "חזרה אל %s",
+ "Switch your messaging app back": "החזירו את אפליקציית ההודעות",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup עדיין אפליקציית ה-SMS שמוגדרת כברירת מחדל. הודעות תמונה חדשות אובדות עד שתחליפו חזרה.",
+ "%s is your messaging app again": "%s היא שוב אפליקציית ההודעות שלך"
 }

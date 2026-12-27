@@ -156,12 +156,10 @@
  "Continue": "Continuă",
  "Allow": "Permite",
  "Wallpaper only": "Doar fundalul",
- "Choose messaging app": "Alege aplicația de mesaje",
  "Allow access": "Permite accesul",
  "Back up now": "Fă o copie acum",
  "Install apps": "Instalează aplicațiile",
  "Install all missing": "Instalează tot ce lipsește",
- "Choose your messaging app again": "Alege din nou aplicația de mesaje",
  "Access to your files": "Acces la fișierele tale",
  "Back up this phone": "Copia acestui telefon",
  "Restoring": "Se restaurează",
@@ -170,7 +168,6 @@
  "Backup finished": "Copie terminată",
  "Restore stopped": "Restaurare oprită",
  "Backup stopped": "Copie oprită",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup este încă aplicația SMS implicită. MMS-urile noi se pierd până alegi aplicația obișnuită.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Copia este un dosar în memoria telefonului. Permite accesul la fișiere pentru ca OnlyBackup să o poată scrie și să-ți găsească copiile.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Copiile rămân pe acest telefon, în dosarul OnlyBackup. Revenirea la setările din fabrică le șterge: copiază mai întâi dosarul pe un computer sau card de memorie și pune-l la loc pentru restaurare.",
  "Everything in the backup is on this phone already.": "Tot ce e în copie este deja pe telefon.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Elimini copiile mesajelor?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup descarcă versiunea fără mesaje, iar Android o instalează peste aceasta.\n\nMesajele nu mai sunt salvate. Copiile cu mesaje sunt șterse pe măsură ce altele mai noi le înlocuiesc.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Această copie conține mesaje. Ca să le restaurezi, activează copiile mesajelor în Mai multe setări.",
- "Getting the other version…": "Se obține cealaltă versiune…"
+ "Getting the other version…": "Se obține cealaltă versiune…",
+ "Switch back": "Revino",
+ "Switch back to %s": "Revino la %s",
+ "Switch your messaging app back": "Revino la aplicația de mesaje",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup este încă aplicația SMS implicită. Mesajele noi cu imagini se pierd până revii.",
+ "%s is your messaging app again": "%s este din nou aplicația ta de mesaje"
 }

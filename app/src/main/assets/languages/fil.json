@@ -156,12 +156,10 @@
  "Continue": "Magpatuloy",
  "Allow": "Payagan",
  "Wallpaper only": "Wallpaper lang",
- "Choose messaging app": "Pumili ng messaging app",
  "Allow access": "Payagan ang access",
  "Back up now": "Mag-backup ngayon",
  "Install apps": "I-install ang mga app",
  "Install all missing": "I-install lahat ng kulang",
- "Choose your messaging app again": "Piliin ulit ang messaging app mo",
  "Access to your files": "Access sa mga file mo",
  "Back up this phone": "I-backup ang teleponong ito",
  "Restoring": "Ibinabalik",
@@ -170,7 +168,6 @@
  "Backup finished": "Tapos na ang backup",
  "Restore stopped": "Huminto ang pagbabalik",
  "Backup stopped": "Huminto ang backup",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "Ang OnlyBackup pa rin ang default na SMS app. Mawawala ang mga bagong MMS hanggang piliin mo ang dati mong app.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Ang backup ay isang folder sa storage ng telepono. Payagan ang access sa mga file para maisulat ito ng OnlyBackup at mahanap ang mga backup mo.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Nananatili ang mga backup sa teleponong ito, sa folder na OnlyBackup. Binubura ito ng factory reset: kopyahin muna ang folder sa computer o memory card, at ibalik para mag-restore.",
  "Everything in the backup is on this phone already.": "Nasa teleponong ito na ang lahat ng nasa backup.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Alisin ang backup ng mga mensahe?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "Ida-download ng OnlyBackup ang bersyong walang mensahe at ii-install ito ng Android sa ibabaw nito.\n\nHindi na iba-backup ang mga mensahe. Buburahin ang mga backup na may mensahe kapag pinalitan na ng mas bago.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "May mga mensahe ang backup na ito. Para maibalik ang mga ito, i-on ang backup ng mga mensahe sa Higit pang setting.",
- "Getting the other version…": "Kinukuha ang isa pang bersyon…"
+ "Getting the other version…": "Kinukuha ang isa pang bersyon…",
+ "Switch back": "Ibalik",
+ "Switch back to %s": "Bumalik sa %s",
+ "Switch your messaging app back": "Ibalik ang app sa mensahe",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "Ang OnlyBackup pa rin ang default na SMS app. Mawawala ang mga bagong picture message hangga't hindi mo ibinabalik.",
+ "%s is your messaging app again": "Ang %s na ulit ang app mo sa mensahe"
 }

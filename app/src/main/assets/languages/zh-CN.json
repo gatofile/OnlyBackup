@@ -156,12 +156,10 @@
  "Continue": "继续",
  "Allow": "允许",
  "Wallpaper only": "仅壁纸",
- "Choose messaging app": "选择短信应用",
  "Allow access": "允许访问",
  "Back up now": "立即备份",
  "Install apps": "安装应用",
  "Install all missing": "安装全部缺少的应用",
- "Choose your messaging app again": "请重新选择短信应用",
  "Access to your files": "访问您的文件",
  "Back up this phone": "备份这部手机",
  "Restoring": "正在恢复",
@@ -170,7 +168,6 @@
  "Backup finished": "备份完成",
  "Restore stopped": "恢复已停止",
  "Backup stopped": "备份已停止",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup 仍是默认短信应用。在您换回常用应用前，新彩信会丢失。",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "备份是手机存储中的一个文件夹。请允许访问文件，以便 OnlyBackup 写入并找到备份。",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "备份保存在本机的 OnlyBackup 文件夹中。恢复出厂设置会将其清除：请先将该文件夹复制到电脑或存储卡，恢复时再放回。",
  "Everything in the backup is on this phone already.": "备份中的内容手机上都已存在。",
@@ -204,5 +201,10 @@
  "Remove message backups?": "移除短信备份？",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup 会下载不含短信功能的版本，Android 将它覆盖安装到当前版本上。\n\n短信将不再备份。含短信的备份会在被新备份替换时删除。",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "此备份含有短信。要恢复它们，请在“更多设置”中开启短信备份。",
- "Getting the other version…": "正在获取另一个版本…"
+ "Getting the other version…": "正在获取另一个版本…",
+ "Switch back": "切换回去",
+ "Switch back to %s": "切换回 %s",
+ "Switch your messaging app back": "请换回您的短信应用",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup 仍是默认短信应用。换回之前，新的彩信会丢失。",
+ "%s is your messaging app again": "%s 已重新成为您的短信应用"
 }

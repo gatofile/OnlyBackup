@@ -156,12 +156,10 @@
  "Continue": "Continuar",
  "Allow": "Permitir",
  "Wallpaper only": "Só o fundo",
- "Choose messaging app": "Escolher app de mensagens",
  "Allow access": "Permitir acesso",
  "Back up now": "Fazer cópia agora",
  "Install apps": "Instalar apps",
  "Install all missing": "Instalar todas as que faltam",
- "Choose your messaging app again": "Escolhe outra vez a app de mensagens",
  "Access to your files": "Acesso aos ficheiros",
  "Back up this phone": "Cópia de segurança deste telemóvel",
  "Restoring": "A restaurar",
@@ -170,7 +168,6 @@
  "Backup finished": "Cópia concluída",
  "Restore stopped": "Restauro interrompido",
  "Backup stopped": "Cópia interrompida",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "O OnlyBackup continua a ser a app de SMS predefinida. As novas mensagens com imagens perdem-se até escolheres a tua app habitual.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "A cópia de segurança é uma pasta no armazenamento do telemóvel. Permite o acesso aos ficheiros para o OnlyBackup a poder escrever e encontrar as tuas cópias.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "As cópias ficam neste telemóvel, na pasta OnlyBackup. Uma reposição de fábrica apaga-as: copia primeiro a pasta para um computador ou cartão de memória, e volta a colocá-la para restaurar.",
  "Everything in the backup is on this phone already.": "Tudo o que está na cópia já está neste telemóvel.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Remover a cópia de mensagens?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "O OnlyBackup transfere a versão sem mensagens e o Android instala-a por cima desta.\n\nAs mensagens deixam de ser guardadas. As cópias com mensagens são apagadas à medida que outras mais recentes as substituem.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Esta cópia tem mensagens. Para as repor, liga a cópia de mensagens em Mais definições.",
- "Getting the other version…": "A obter a outra versão…"
+ "Getting the other version…": "A obter a outra versão…",
+ "Switch back": "Voltar a mudar",
+ "Switch back to %s": "Voltar para %s",
+ "Switch your messaging app back": "Repõe a tua app de mensagens",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "O OnlyBackup continua a ser a app de SMS predefinida. As novas mensagens com imagens perdem-se até voltares a mudar.",
+ "%s is your messaging app again": "%s voltou a ser a tua app de mensagens"
 }

@@ -156,12 +156,10 @@
  "Continue": "Pokračovat",
  "Allow": "Povolit",
  "Wallpaper only": "Jen tapeta",
- "Choose messaging app": "Vybrat aplikaci na zprávy",
  "Allow access": "Povolit přístup",
  "Back up now": "Zálohovat hned",
  "Install apps": "Nainstalovat aplikace",
  "Install all missing": "Nainstalovat chybějící",
- "Choose your messaging app again": "Znovu vyberte aplikaci na zprávy",
  "Access to your files": "Přístup k souborům",
  "Back up this phone": "Záloha tohoto telefonu",
  "Restoring": "Obnovování",
@@ -170,7 +168,6 @@
  "Backup finished": "Záloha dokončena",
  "Restore stopped": "Obnovení přerušeno",
  "Backup stopped": "Záloha přerušena",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup je stále výchozí aplikací pro SMS. Nové MMS se ztrácejí, dokud nevyberete svou obvyklou aplikaci.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Záloha je složka v úložišti telefonu. Povolte přístup k souborům, aby ji OnlyBackup mohl zapsat a najít vaše zálohy.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Zálohy zůstávají v tomto telefonu ve složce OnlyBackup. Obnovení továrního nastavení je smaže: složku nejdřív zkopírujte do počítače nebo na paměťovou kartu a pro obnovení ji vraťte.",
  "Everything in the backup is on this phone already.": "Vše ze zálohy už v telefonu je.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Odebrat zálohy zpráv?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup stáhne verzi bez zpráv a Android ji nainstaluje přes tuto.\n\nZprávy se už nebudou zálohovat. Zálohy se zprávami se smažou, jakmile je nahradí novější.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Tato záloha obsahuje zprávy. Pro jejich obnovení zapněte v dalších nastaveních zálohy zpráv.",
- "Getting the other version…": "Stahuje se druhá verze…"
+ "Getting the other version…": "Stahuje se druhá verze…",
+ "Switch back": "Přepnout zpět",
+ "Switch back to %s": "Přepnout zpět na %s",
+ "Switch your messaging app back": "Vraťte aplikaci pro zprávy",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup je stále výchozí aplikací pro SMS. Nové obrázkové zprávy se ztrácejí, dokud nepřepnete zpět.",
+ "%s is your messaging app again": "%s je znovu vaše aplikace pro zprávy"
 }

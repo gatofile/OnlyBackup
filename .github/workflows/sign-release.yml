@@ -71,6 +71,9 @@ jobs:
           set -euo pipefail
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
           cd "$RUNNER_TEMP"
-          gh release upload "$TAG" OnlyBackup-[0-9]*.apk update.json update-messages.json --clobber
+          # The version with messages goes to its own branch, not onto the release page.
+          apk=$(basename "$(jq -r .apkUrl update-messages.json)")
+          gh api -X PUT "repos/$GH_REPO/contents/$apk" -f branch=message-version -f message="$apk" -F content=@<(base64 -w0 "$apk") > /dev/null
+          gh release upload "$TAG" "OnlyBackup-${TAG#v}.apk" update.json update-messages.json --clobber
           gh release delete-asset "$TAG" OnlyBackup-unsigned.apk --yes
           gh release delete-asset "$TAG" OnlyBackup-messages-unsigned.apk --yes

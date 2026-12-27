@@ -37,11 +37,13 @@ final class UpdateInfo {
 
     private static boolean trustedUrl(String repo, String name, String url) {
         if (url==null) return false;
+        // The version with messages is kept off the release page, on a branch of its own.
+        boolean apart=hasMessages(name);
         try {
             URI uri = new URI(url);
-            return "https".equals(uri.getScheme()) && "github.com".equalsIgnoreCase(uri.getHost()) &&
+            return "https".equals(uri.getScheme()) && (apart ? "raw.githubusercontent.com" : "github.com").equalsIgnoreCase(uri.getHost()) &&
                 uri.getPort()==-1 && uri.getUserInfo()==null && uri.getQuery()==null && uri.getFragment()==null &&
-                ("/gatofile/"+repo+"/releases/download/v"+tagName(name)+"/"+repo+"-"+name+".apk").equals(uri.getRawPath());
+                ("/gatofile/"+repo+(apart ? "/message-version/" : "/releases/download/v"+name+"/")+repo+"-"+name+".apk").equals(uri.getRawPath());
         } catch (java.net.URISyntaxException error) { return false; }
     }
 

@@ -156,12 +156,10 @@
  "Continue": "Jatka",
  "Allow": "Salli",
  "Wallpaper only": "Vain taustakuva",
- "Choose messaging app": "Valitse viestisovellus",
  "Allow access": "Salli käyttö",
  "Back up now": "Varmuuskopioi nyt",
  "Install apps": "Asenna sovellukset",
  "Install all missing": "Asenna kaikki puuttuvat",
- "Choose your messaging app again": "Valitse viestisovelluksesi uudelleen",
  "Access to your files": "Tiedostojesi käyttö",
  "Back up this phone": "Varmuuskopioi tämä puhelin",
  "Restoring": "Palautetaan",
@@ -170,7 +168,6 @@
  "Backup finished": "Varmuuskopio valmis",
  "Restore stopped": "Palautus keskeytyi",
  "Backup stopped": "Varmuuskopiointi keskeytyi",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup on yhä oletustekstiviestisovellus. Uudet multimediaviestit katoavat, kunnes valitset tavallisen sovelluksesi.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Varmuuskopio on kansio puhelimen muistissa. Salli tiedostojen käyttö, jotta OnlyBackup voi kirjoittaa sen ja löytää kopiosi.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Varmuuskopiot pysyvät tässä puhelimessa OnlyBackup-kansiossa. Tehdasasetusten palautus poistaa ne: kopioi kansio ensin tietokoneelle tai muistikortille ja pane se takaisin palauttaaksesi.",
  "Everything in the backup is on this phone already.": "Kaikki kopion sisältö on jo tässä puhelimessa.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Poistetaanko viestien varmuuskopiointi?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup lataa version ilman viestejä, ja Android asentaa sen tämän päälle.\n\nViestejä ei enää varmuuskopioida. Viestejä sisältävät kopiot poistetaan, kun uudemmat korvaavat ne.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Tässä varmuuskopiossa on viestejä. Palauta ne ottamalla viestien varmuuskopiot käyttöön Lisää asetuksia -kohdassa.",
- "Getting the other version…": "Haetaan toista versiota…"
+ "Getting the other version…": "Haetaan toista versiota…",
+ "Switch back": "Vaihda takaisin",
+ "Switch back to %s": "Vaihda takaisin: %s",
+ "Switch your messaging app back": "Vaihda viestisovellus takaisin",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup on yhä oletustekstiviestisovellus. Uudet kuvaviestit katoavat, kunnes vaihdat takaisin.",
+ "%s is your messaging app again": "%s on taas viestisovelluksesi"
 }

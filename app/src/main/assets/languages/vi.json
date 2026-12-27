@@ -156,12 +156,10 @@
  "Continue": "Tiếp tục",
  "Allow": "Cho phép",
  "Wallpaper only": "Chỉ hình nền",
- "Choose messaging app": "Chọn ứng dụng nhắn tin",
  "Allow access": "Cho phép truy cập",
  "Back up now": "Sao lưu ngay",
  "Install apps": "Cài ứng dụng",
  "Install all missing": "Cài tất cả mục còn thiếu",
- "Choose your messaging app again": "Chọn lại ứng dụng nhắn tin",
  "Access to your files": "Truy cập tệp của bạn",
  "Back up this phone": "Sao lưu điện thoại này",
  "Restoring": "Đang khôi phục",
@@ -170,7 +168,6 @@
  "Backup finished": "Sao lưu xong",
  "Restore stopped": "Khôi phục đã dừng",
  "Backup stopped": "Sao lưu đã dừng",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup vẫn là ứng dụng SMS mặc định. MMS mới sẽ bị mất cho đến khi bạn chọn lại ứng dụng thường dùng.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Bản sao lưu là một thư mục trong bộ nhớ điện thoại. Cho phép truy cập tệp để OnlyBackup ghi và tìm thấy các bản sao lưu.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Bản sao lưu nằm trên điện thoại này, trong thư mục OnlyBackup. Khôi phục cài đặt gốc sẽ xóa chúng: hãy chép thư mục sang máy tính hoặc thẻ nhớ trước, rồi chép lại để khôi phục.",
  "Everything in the backup is on this phone already.": "Mọi thứ trong bản sao lưu đã có trên điện thoại.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Bỏ sao lưu tin nhắn?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup tải bản không có tin nhắn và Android cài đè lên bản này.\n\nTin nhắn không còn được sao lưu. Các bản sao lưu có tin nhắn sẽ bị xóa khi bản mới hơn thay thế.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Bản sao lưu này có tin nhắn. Để khôi phục, hãy bật sao lưu tin nhắn trong Cài đặt khác.",
- "Getting the other version…": "Đang tải bản còn lại…"
+ "Getting the other version…": "Đang tải bản còn lại…",
+ "Switch back": "Chuyển lại",
+ "Switch back to %s": "Chuyển lại sang %s",
+ "Switch your messaging app back": "Đổi lại ứng dụng tin nhắn",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup vẫn là ứng dụng SMS mặc định. Tin nhắn hình ảnh mới sẽ mất cho đến khi bạn đổi lại.",
+ "%s is your messaging app again": "%s lại là ứng dụng tin nhắn của bạn"
 }

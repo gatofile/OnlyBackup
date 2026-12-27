@@ -156,12 +156,10 @@
  "Continue": "Fortsett",
  "Allow": "Tillat",
  "Wallpaper only": "Bare bakgrunn",
- "Choose messaging app": "Velg meldingsapp",
  "Allow access": "Gi tilgang",
  "Back up now": "Sikkerhetskopier nå",
  "Install apps": "Installer apper",
  "Install all missing": "Installer alle som mangler",
- "Choose your messaging app again": "Velg meldingsappen din igjen",
  "Access to your files": "Tilgang til filene dine",
  "Back up this phone": "Sikkerhetskopier denne telefonen",
  "Restoring": "Gjenoppretter",
@@ -170,7 +168,6 @@
  "Backup finished": "Sikkerhetskopien er ferdig",
  "Restore stopped": "Gjenopprettingen stoppet",
  "Backup stopped": "Sikkerhetskopieringen stoppet",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup er fortsatt standardappen for SMS. Nye MMS går tapt til du velger din vanlige app.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Sikkerhetskopien er en mappe i telefonens lagring. Gi tilgang til filer så OnlyBackup kan skrive den og finne kopiene dine.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Kopiene blir på denne telefonen, i mappen OnlyBackup. En fabrikktilbakestilling sletter dem: kopier først mappen til en datamaskin eller et minnekort, og legg den tilbake for å gjenopprette.",
  "Everything in the backup is on this phone already.": "Alt i kopien finnes allerede på telefonen.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Fjerne sikkerhetskopi av meldinger?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup laster ned versjonen uten meldinger, og Android installerer den over denne.\n\nMeldinger blir ikke lenger kopiert. Kopier med meldinger slettes etter hvert som nyere erstatter dem.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Denne kopien har meldinger. Slå på sikkerhetskopi av meldinger under Flere innstillinger for å gjenopprette dem.",
- "Getting the other version…": "Henter den andre versjonen…"
+ "Getting the other version…": "Henter den andre versjonen…",
+ "Switch back": "Bytt tilbake",
+ "Switch back to %s": "Bytt tilbake til %s",
+ "Switch your messaging app back": "Bytt tilbake meldingsappen",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup er fortsatt standard SMS-app. Nye bildemeldinger går tapt til du bytter tilbake.",
+ "%s is your messaging app again": "%s er meldingsappen din igjen"
 }

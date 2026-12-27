@@ -156,12 +156,10 @@
  "Continue": "Συνέχεια",
  "Allow": "Να επιτραπεί",
  "Wallpaper only": "Μόνο ταπετσαρία",
- "Choose messaging app": "Επιλογή εφαρμογής μηνυμάτων",
  "Allow access": "Να επιτραπεί η πρόσβαση",
  "Back up now": "Αντίγραφο τώρα",
  "Install apps": "Εγκατάσταση εφαρμογών",
  "Install all missing": "Εγκατάσταση όσων λείπουν",
- "Choose your messaging app again": "Διαλέξτε πάλι εφαρμογή μηνυμάτων",
  "Access to your files": "Πρόσβαση στα αρχεία σας",
  "Back up this phone": "Αντίγραφο αυτού του τηλεφώνου",
  "Restoring": "Γίνεται επαναφορά",
@@ -170,7 +168,6 @@
  "Backup finished": "Το αντίγραφο ολοκληρώθηκε",
  "Restore stopped": "Η επαναφορά διακόπηκε",
  "Backup stopped": "Το αντίγραφο διακόπηκε",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "Το OnlyBackup είναι ακόμα η προεπιλεγμένη εφαρμογή SMS. Τα νέα MMS χάνονται ώσπου να διαλέξετε τη συνηθισμένη σας εφαρμογή.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Το αντίγραφο είναι ένας φάκελος στον χώρο του τηλεφώνου. Επιτρέψτε την πρόσβαση στα αρχεία για να τον γράψει το OnlyBackup και να βρει τα αντίγραφά σας.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Τα αντίγραφα μένουν σε αυτό το τηλέφωνο, στον φάκελο OnlyBackup. Η επαναφορά εργοστασιακών ρυθμίσεων τα σβήνει: αντιγράψτε πρώτα τον φάκελο σε υπολογιστή ή κάρτα μνήμης και ξαναβάλτε τον για επαναφορά.",
  "Everything in the backup is on this phone already.": "Όλα όσα έχει το αντίγραφο υπάρχουν ήδη στο τηλέφωνο.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Αφαίρεση αντιγράφων μηνυμάτων;",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "Το OnlyBackup κατεβάζει την έκδοση χωρίς μηνύματα και το Android την εγκαθιστά πάνω από αυτήν.\n\nΤα μηνύματα δεν θα αποθηκεύονται πια. Τα αντίγραφα με μηνύματα διαγράφονται καθώς τα αντικαθιστούν νεότερα.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "Αυτό το αντίγραφο έχει μηνύματα. Για να τα επαναφέρετε, ενεργοποιήστε τα αντίγραφα μηνυμάτων στις Περισσότερες ρυθμίσεις.",
- "Getting the other version…": "Λήψη της άλλης έκδοσης…"
+ "Getting the other version…": "Λήψη της άλλης έκδοσης…",
+ "Switch back": "Επαναφορά",
+ "Switch back to %s": "Επιστροφή σε %s",
+ "Switch your messaging app back": "Επαναφέρετε την εφαρμογή μηνυμάτων",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "Το OnlyBackup είναι ακόμη η προεπιλεγμένη εφαρμογή SMS. Τα νέα μηνύματα με εικόνες χάνονται μέχρι να την αλλάξετε.",
+ "%s is your messaging app again": "Το %s είναι ξανά η εφαρμογή μηνυμάτων σας"
 }

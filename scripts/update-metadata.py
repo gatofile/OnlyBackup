@@ -41,7 +41,9 @@ if not args.check_only:
         "packageName": "app.onlybackup",
         "versionCode": int(match[1]),
         "versionName": match[2],
-        "apkUrl": f"https://github.com/gatofile/OnlyBackup/releases/download/{args.tag}/{args.apk.name}",
+        # The version with messages is kept off the release page, on a branch of its own.
+        "apkUrl": f"https://raw.githubusercontent.com/gatofile/OnlyBackup/message-version/{args.apk.name}"
+        if match[2] != version else f"https://github.com/gatofile/OnlyBackup/releases/download/{args.tag}/{args.apk.name}",
         "sha256": sha256,
     }
     if args.notes:

@@ -11,7 +11,7 @@ android {
         applicationId 'app.onlybackup'
         minSdk 26
         targetSdk 35
-        versionCode 5
+        versionCode 6
         testInstrumentationRunner 'app.onlybackup.SmokeInstrumentation'
     }
     // The same app twice: with and without text messages. Both have one version code, so each installs over the other.
@@ -19,12 +19,12 @@ android {
     productFlavors {
         plain {
             dimension 'edition'
-            versionName '1.0.20261227.005b'
+            versionName '1.0.20261227.006b'
             buildConfigField 'boolean', 'MESSAGES', 'false'
         }
         messages {
             dimension 'edition'
-            versionName '1.0.20261227.005Mb'
+            versionName '1.0.20261227.006Mb'
             buildConfigField 'boolean', 'MESSAGES', 'true'
         }
     }

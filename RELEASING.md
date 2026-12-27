@@ -1,7 +1,8 @@
 # Publishing OnlyBackup updates
 
 1. Increase `versionCode` and update both `versionName`s in `app/build.gradle`: the one with text messages has an `M` after
-   the number (`1.0.20261227.005b` and `1.0.20261227.005Mb`). Both go into one release, tagged without the `M`. Keep the
+   the number (`1.0.20261227.005b` and `1.0.20261227.005Mb`). Both are one release, tagged without the `M`. The one with
+   messages is not on the release page: the workflow puts it on the `message-version` branch, where the app gets it. Keep the
    app ID `app.onlybackup`.
   
 2. Write `release-notes/<version>.txt` (1 to 1500 characters) and run

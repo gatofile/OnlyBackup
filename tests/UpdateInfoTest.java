@@ -107,14 +107,18 @@ public final class UpdateInfoTest {
         reject(15,betaName,URL.replace(VERSION,"1.8.20261225.001c"),PKG);
         reject(15,"1.8.0b/../../evil",URL,PKG);
         // The message version is another APK in the same release, under the same tag.
-        String with="1.8.20261225.001Mb", tagged="/v"+betaName+"/OnlyBackup-"+with+".apk";
-        String withUrl="https://github.com/gatofile/OnlyBackup/releases/download"+tagged;
+        String with="1.8.20261225.001Mb";
+        String withUrl="https://raw.githubusercontent.com/gatofile/OnlyBackup/message-version/OnlyBackup-"+with+".apk";
         if (validate(14,15,with,withUrl,PKG)==null || !UpdateInfo.hasMessages(with) || UpdateInfo.hasMessages(betaName) ||
             !UpdateInfo.tagName(with).equals(betaName) || !UpdateInfo.editionName(betaName,true).equals(with) ||
             !UpdateInfo.editionName(with,false).equals(betaName) || !UpdateInfo.editionName(with,true).equals(with) ||
             !UpdateInfo.editionName("1.8.0",true).equals("1.8.0M") || !UpdateInfo.feedName(true).equals("update-messages.json"))
             throw new AssertionError("The message version is not found");
+        // Each version only from its own place, and only from this repository.
         reject(15,with,URL.replace(VERSION,with),PKG);
+        reject(15,with,withUrl.replace("gatofile","other-owner"),PKG);
+        reject(15,with,withUrl.replace("message-version","main"),PKG);
+        reject(15,betaName,withUrl.replace(with,betaName),PKG);
         checkResume();
         for (String invalid:new String[]{null, "", "a".repeat(63), "g".repeat(64)}) {
             cases++;

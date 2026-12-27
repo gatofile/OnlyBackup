@@ -19,7 +19,10 @@ OnlyBackup is an Android app (Java) that backs up a phone without root and resto
   never by themselves. What was refused is off in the backup, and switching it on asks.
 - There are two versions of the same app: `…b` without anything about messages, and `…Mb` with text messages and blocked
   numbers (Play Protect may block installing that one). The switch "Message backups" in the settings changes between them.
-  Both have the same version code, so that each installs over the other.
+  Both have the same version code, so that each installs over the other. Updates keep to the version that is installed.
+  The release page offers only the version without messages; the other one is on the `message-version` branch and is
+  meant to be got through the app's switch.
+- After a backup or restore that made OnlyBackup the default SMS app, a pop-up offers to switch back.
 - The signing key lives in GitHub's Actions secrets, so that GitHub can sign every update.
 
 ## Where things are

@@ -156,12 +156,10 @@
  "Continue": "Продолжить",
  "Allow": "Разрешить",
  "Wallpaper only": "Только обои",
- "Choose messaging app": "Выбрать приложение сообщений",
  "Allow access": "Разрешить доступ",
  "Back up now": "Создать копию",
  "Install apps": "Установить приложения",
  "Install all missing": "Установить все недостающие",
- "Choose your messaging app again": "Снова выберите приложение сообщений",
  "Access to your files": "Доступ к файлам",
  "Back up this phone": "Копия этого телефона",
  "Restoring": "Восстановление",
@@ -170,7 +168,6 @@
  "Backup finished": "Копия готова",
  "Restore stopped": "Восстановление остановлено",
  "Backup stopped": "Копирование остановлено",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup всё ещё SMS-приложение по умолчанию. Новые MMS пропадают, пока вы не выберете обычное приложение.",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "Резервная копия — это папка в памяти телефона. Разрешите доступ к файлам, чтобы OnlyBackup мог записать её и найти ваши копии.",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "Копии остаются на этом телефоне, в папке OnlyBackup. Сброс до заводских настроек их сотрёт: сначала перенесите папку на компьютер или карту памяти, а для восстановления верните.",
  "Everything in the backup is on this phone already.": "Всё из копии уже есть на телефоне.",
@@ -204,5 +201,10 @@
  "Remove message backups?": "Убрать копии сообщений?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup скачает версию без сообщений, и Android установит её поверх этой.\n\nСообщения больше не сохраняются. Копии с сообщениями удаляются по мере замены более новыми.",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "В этой копии есть сообщения. Чтобы восстановить их, включите копии сообщений в разделе «Другие настройки».",
- "Getting the other version…": "Загружается другая версия…"
+ "Getting the other version…": "Загружается другая версия…",
+ "Switch back": "Вернуть",
+ "Switch back to %s": "Вернуть %s",
+ "Switch your messaging app back": "Верните приложение сообщений",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup всё ещё приложение SMS по умолчанию. Новые сообщения с картинками теряются, пока вы не вернёте прежнее.",
+ "%s is your messaging app again": "%s снова ваше приложение сообщений"
 }

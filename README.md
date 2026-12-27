@@ -25,7 +25,7 @@ Android asks before it installs each restored app.
 
 ## Two versions
 
-`OnlyBackup-<version>.apk` asks for nothing about messages. `OnlyBackup-<version>M….apk` also backs up text messages and
+The download on the release page asks for nothing about messages. The other version also backs up text messages and
 blocked numbers. Switch **More settings → Message backups** on or off and the app downloads the other one and Android
 installs it over the first; backups and settings stay. Google Play Protect may refuse to install a downloaded app that
 can read text messages, as the message version can.

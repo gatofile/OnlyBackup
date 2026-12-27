@@ -156,12 +156,10 @@
  "Continue": "जारी रखें",
  "Allow": "अनुमति दें",
  "Wallpaper only": "सिर्फ़ वॉलपेपर",
- "Choose messaging app": "मैसेज ऐप चुनें",
  "Allow access": "एक्सेस दें",
  "Back up now": "अभी बैकअप लें",
  "Install apps": "ऐप इंस्टॉल करें",
  "Install all missing": "सभी गायब ऐप इंस्टॉल करें",
- "Choose your messaging app again": "अपना मैसेज ऐप फिर चुनें",
  "Access to your files": "आपकी फ़ाइलों तक पहुँच",
  "Back up this phone": "इस फ़ोन का बैकअप",
  "Restoring": "वापस लाया जा रहा है",
@@ -170,7 +168,6 @@
  "Backup finished": "बैकअप पूरा हुआ",
  "Restore stopped": "वापस लाना रुक गया",
  "Backup stopped": "बैकअप रुक गया",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup अभी भी डिफ़ॉल्ट SMS ऐप है। अपना पुराना ऐप चुनने तक नए MMS खो जाते हैं।",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "बैकअप फ़ोन स्टोरेज में एक फ़ोल्डर है। फ़ाइलों तक पहुँच दें ताकि OnlyBackup उसे लिख सके और आपके बैकअप खोज सके।",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "बैकअप इसी फ़ोन पर OnlyBackup फ़ोल्डर में रहते हैं। फ़ैक्टरी रीसेट उन्हें मिटा देता है: पहले फ़ोल्डर कंप्यूटर या मेमोरी कार्ड में कॉपी करें, और वापस लाने के लिए उसे लौटाएँ।",
  "Everything in the backup is on this phone already.": "बैकअप की हर चीज़ पहले से इस फ़ोन पर है।",
@@ -204,5 +201,10 @@
  "Remove message backups?": "संदेश बैकअप हटाएँ?",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup बिना संदेश वाला संस्करण डाउनलोड करता है और Android उसे इसके ऊपर इंस्टॉल करता है।\n\nअब संदेशों का बैकअप नहीं होगा। संदेश वाले बैकअप, नए बैकअप आने पर हटा दिए जाते हैं।",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "इस बैकअप में संदेश हैं। उन्हें वापस लाने के लिए और सेटिंग में संदेश बैकअप चालू करें।",
- "Getting the other version…": "दूसरा संस्करण लाया जा रहा है…"
+ "Getting the other version…": "दूसरा संस्करण लाया जा रहा है…",
+ "Switch back": "वापस बदलें",
+ "Switch back to %s": "%s पर वापस जाएँ",
+ "Switch your messaging app back": "अपना संदेश ऐप वापस लाएँ",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup अब भी डिफ़ॉल्ट SMS ऐप है। वापस बदलने तक नए चित्र संदेश खो जाते हैं।",
+ "%s is your messaging app again": "%s फिर से आपका संदेश ऐप है"
 }

@@ -1,5 +1,12 @@
 [
  {
+  "tag_name": "v1.0.20261227.006b",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-27T10:41:21Z",
+  "body": "• After a backup or restore that needed OnlyBackup as your SMS app, a pop-up gives your messaging app back with one tap\n• Updates keep your choice: with Message backups on you get the message version, otherwise the normal one\n• The release page now has only the normal version; the message version comes through the switch in the app\n• Coming from 005Mb: switch Message backups off, update, and switch it on again"
+ },
+ {
   "tag_name": "v1.0.20261227.005b",
   "draft": false,
   "prerelease": true,

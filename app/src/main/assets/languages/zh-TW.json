@@ -156,12 +156,10 @@
  "Continue": "繼續",
  "Allow": "允許",
  "Wallpaper only": "僅桌布",
- "Choose messaging app": "選擇簡訊應用程式",
  "Allow access": "允許存取",
  "Back up now": "立即備份",
  "Install apps": "安裝應用程式",
  "Install all missing": "安裝所有缺少的應用程式",
- "Choose your messaging app again": "請重新選擇簡訊應用程式",
  "Access to your files": "存取您的檔案",
  "Back up this phone": "備份這支手機",
  "Restoring": "正在還原",
@@ -170,7 +168,6 @@
  "Backup finished": "備份完成",
  "Restore stopped": "還原已停止",
  "Backup stopped": "備份已停止",
- "OnlyBackup is still the default SMS app. New picture messages are lost until you choose your usual app.": "OnlyBackup 仍是預設簡訊應用程式。在您換回常用應用程式前，新的多媒體訊息會遺失。",
  "The backup is a folder in the phone's storage. Allow access to files so OnlyBackup can write it and find your backups.": "備份是手機儲存空間中的一個資料夾。請允許存取檔案，讓 OnlyBackup 寫入並找到備份。",
  "Backups stay on this phone, in the OnlyBackup folder. A factory reset erases them: copy that folder to a computer or memory card first, and put it back to restore.": "備份保存在這支手機的 OnlyBackup 資料夾中。恢復原廠設定會將其清除：請先將資料夾複製到電腦或記憶卡，還原時再放回。",
  "Everything in the backup is on this phone already.": "備份中的內容手機上都已經有了。",
@@ -204,5 +201,10 @@
  "Remove message backups?": "移除簡訊備份？",
  "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup 會下載不含簡訊功能的版本，由 Android 覆蓋安裝在目前版本上。\n\n簡訊將不再備份。含簡訊的備份會在被新備份取代時刪除。",
  "This backup has messages. To restore them, switch on Message backups in More settings.": "這份備份含有簡訊。如要還原，請在「更多設定」中開啟簡訊備份。",
- "Getting the other version…": "正在取得另一個版本…"
+ "Getting the other version…": "正在取得另一個版本…",
+ "Switch back": "切換回去",
+ "Switch back to %s": "切換回 %s",
+ "Switch your messaging app back": "請換回您的簡訊應用程式",
+ "OnlyBackup is still the default SMS app. New picture messages are lost until you switch back.": "OnlyBackup 仍是預設簡訊應用程式。換回之前，新的多媒體訊息會遺失。",
+ "%s is your messaging app again": "%s 已重新成為您的簡訊應用程式"
 }
