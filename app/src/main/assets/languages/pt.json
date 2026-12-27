@@ -192,5 +192,17 @@
  "A sound could not be read": "Não foi possível ler um som",
  "Sounds and settings need the permission to change system settings": "Os sons e as definições precisam da permissão para alterar as definições do sistema",
  "A setting could not be restored": "Não foi possível restaurar uma definição",
- "Your backups and settings stay after the update.": "As tuas cópias e definições mantêm-se após a atualização."
+ "Your backups and settings stay after the update.": "As tuas cópias e definições mantêm-se após a atualização.",
+ "Set up": "Configurar",
+ "Not now": "Agora não",
+ "A backup of your phone that stays on your phone.": "Uma cópia de segurança do telemóvel que fica no telemóvel.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "A configuração demora um instante: o Android pergunta o que o OnlyBackup pode guardar. Podes recusar o que quiseres.",
+ "Message backups": "Cópia de mensagens",
+ "SMS, MMS and blocked numbers": "SMS, MMS e números bloqueados",
+ "Add message backups?": "Adicionar a cópia de mensagens?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "O OnlyBackup transfere a versão com mensagens e o Android instala-a por cima desta. As tuas cópias e definições mantêm-se.\n\nO Google Play Protect pode bloqueá-la, porque consegue ler mensagens.",
+ "Remove message backups?": "Remover a cópia de mensagens?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "O OnlyBackup transfere a versão sem mensagens e o Android instala-a por cima desta.\n\nAs mensagens deixam de ser guardadas. As cópias com mensagens são apagadas à medida que outras mais recentes as substituem.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Esta cópia tem mensagens. Para as repor, liga a cópia de mensagens em Mais definições.",
+ "Getting the other version…": "A obter a outra versão…"
 }

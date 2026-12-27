@@ -192,5 +192,17 @@
  "A sound could not be read": "No se pudo leer un sonido",
  "Sounds and settings need the permission to change system settings": "Los sonidos y ajustes necesitan el permiso para cambiar ajustes del sistema",
  "A setting could not be restored": "No se pudo restaurar un ajuste",
- "Your backups and settings stay after the update.": "Tus copias y ajustes se conservan tras la actualización."
+ "Your backups and settings stay after the update.": "Tus copias y ajustes se conservan tras la actualización.",
+ "Set up": "Configurar",
+ "Not now": "Ahora no",
+ "A backup of your phone that stays on your phone.": "Una copia de seguridad de tu teléfono que se queda en tu teléfono.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Configurarlo lleva un momento: Android pregunta qué puede guardar OnlyBackup. Puedes decir que no a cualquier cosa.",
+ "Message backups": "Copia de mensajes",
+ "SMS, MMS and blocked numbers": "SMS, MMS y números bloqueados",
+ "Add message backups?": "¿Añadir la copia de mensajes?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup descarga su versión con mensajes y Android la instala sobre esta. Tus copias y ajustes se mantienen.\n\nGoogle Play Protect puede bloquearla porque puede leer mensajes.",
+ "Remove message backups?": "¿Quitar la copia de mensajes?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup descarga su versión sin mensajes y Android la instala sobre esta.\n\nLos mensajes dejan de guardarse. Las copias con mensajes se borran a medida que otras más nuevas las sustituyen.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Esta copia tiene mensajes. Para restaurarlos, activa la copia de mensajes en Más ajustes.",
+ "Getting the other version…": "Obteniendo la otra versión…"
 }

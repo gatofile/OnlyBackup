@@ -192,5 +192,17 @@
  "A sound could not be read": "Ääntä ei voitu lukea",
  "Sounds and settings need the permission to change system settings": "Äänet ja asetukset vaativat luvan muuttaa järjestelmäasetuksia",
  "A setting could not be restored": "Asetusta ei voitu palauttaa",
- "Your backups and settings stay after the update.": "Varmuuskopiot ja asetukset säilyvät päivityksen jälkeen."
+ "Your backups and settings stay after the update.": "Varmuuskopiot ja asetukset säilyvät päivityksen jälkeen.",
+ "Set up": "Ota käyttöön",
+ "Not now": "Ei nyt",
+ "A backup of your phone that stays on your phone.": "Puhelimesi varmuuskopio, joka pysyy puhelimessasi.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Käyttöönotto vie hetken: Android kysyy, mitä OnlyBackup saa tallentaa. Voit kieltäytyä mistä tahansa.",
+ "Message backups": "Viestien varmuuskopiot",
+ "SMS, MMS and blocked numbers": "Tekstiviestit, multimediaviestit ja estetyt numerot",
+ "Add message backups?": "Lisätäänkö viestien varmuuskopiointi?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup lataa viestiversionsa, ja Android asentaa sen tämän päälle. Varmuuskopiot ja asetukset säilyvät.\n\nGoogle Play Protect voi estää sen, koska se voi lukea viestejä.",
+ "Remove message backups?": "Poistetaanko viestien varmuuskopiointi?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup lataa version ilman viestejä, ja Android asentaa sen tämän päälle.\n\nViestejä ei enää varmuuskopioida. Viestejä sisältävät kopiot poistetaan, kun uudemmat korvaavat ne.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Tässä varmuuskopiossa on viestejä. Palauta ne ottamalla viestien varmuuskopiot käyttöön Lisää asetuksia -kohdassa.",
+ "Getting the other version…": "Haetaan toista versiota…"
 }

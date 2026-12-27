@@ -192,5 +192,17 @@
  "A sound could not be read": "Não foi possível ler um som",
  "Sounds and settings need the permission to change system settings": "Os sons e as configurações precisam da permissão para alterar as configurações do sistema",
  "A setting could not be restored": "Não foi possível restaurar uma definição",
- "Your backups and settings stay after the update.": "Seus backups e configurações continuam após a atualização."
+ "Your backups and settings stay after the update.": "Seus backups e configurações continuam após a atualização.",
+ "Set up": "Configurar",
+ "Not now": "Agora não",
+ "A backup of your phone that stays on your phone.": "Um backup do celular que fica no celular.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "A configuração leva um instante: o Android pergunta o que o OnlyBackup pode salvar. Você pode recusar o que quiser.",
+ "Message backups": "Backup de mensagens",
+ "SMS, MMS and blocked numbers": "SMS, MMS e números bloqueados",
+ "Add message backups?": "Adicionar o backup de mensagens?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "O OnlyBackup baixa a versão com mensagens e o Android a instala sobre esta. Seus backups e configurações continuam.\n\nO Google Play Protect pode bloqueá-la, porque ela consegue ler mensagens.",
+ "Remove message backups?": "Remover o backup de mensagens?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "O OnlyBackup baixa a versão sem mensagens e o Android a instala sobre esta.\n\nAs mensagens deixam de ser salvas. Os backups com mensagens são apagados à medida que outros mais novos os substituem.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Este backup tem mensagens. Para restaurá-las, ative o backup de mensagens em Mais configurações.",
+ "Getting the other version…": "Obtendo a outra versão…"
 }

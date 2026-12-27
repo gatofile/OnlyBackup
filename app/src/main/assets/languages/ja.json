@@ -192,5 +192,17 @@
  "A sound could not be read": "サウンドを読み取れませんでした",
  "Sounds and settings need the permission to change system settings": "サウンドと設定にはシステム設定を変更する権限が必要です",
  "A setting could not be restored": "設定を復元できませんでした",
- "Your backups and settings stay after the update.": "更新後もバックアップと設定は残ります。"
+ "Your backups and settings stay after the update.": "更新後もバックアップと設定は残ります。",
+ "Set up": "設定する",
+ "Not now": "後で",
+ "A backup of your phone that stays on your phone.": "スマホの中に残る、スマホのバックアップです。",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "設定はすぐ終わります。OnlyBackup が保存できるものを Android が確認します。どれも拒否できます。",
+ "Message backups": "メッセージのバックアップ",
+ "SMS, MMS and blocked numbers": "SMS、MMS、ブロックした番号",
+ "Add message backups?": "メッセージのバックアップを追加しますか？",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup がメッセージ版をダウンロードし、Android がこの版の上にインストールします。バックアップと設定は残ります。\n\nメッセージを読めるため、Google Play プロテクトがブロックする場合があります。",
+ "Remove message backups?": "メッセージのバックアップを削除しますか？",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup がメッセージなし版をダウンロードし、Android がこの版の上にインストールします。\n\nメッセージはバックアップされなくなります。メッセージを含むバックアップは、新しいバックアップに置き換わる際に削除されます。",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "このバックアップにはメッセージがあります。復元するには、詳細設定でメッセージのバックアップをオンにしてください。",
+ "Getting the other version…": "別の版を取得しています…"
 }

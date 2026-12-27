@@ -192,5 +192,17 @@
  "A sound could not be read": "Sebuah suara tidak bisa dibaca",
  "Sounds and settings need the permission to change system settings": "Suara dan setelan memerlukan izin untuk mengubah setelan sistem",
  "A setting could not be restored": "Sebuah setelan tidak bisa dipulihkan",
- "Your backups and settings stay after the update.": "Cadangan dan setelan Anda tetap ada setelah pembaruan."
+ "Your backups and settings stay after the update.": "Cadangan dan setelan Anda tetap ada setelah pembaruan.",
+ "Set up": "Siapkan",
+ "Not now": "Nanti saja",
+ "A backup of your phone that stays on your phone.": "Cadangan ponsel Anda yang tetap ada di ponsel Anda.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Penyiapan hanya sebentar: Android akan menanyakan apa yang boleh disimpan OnlyBackup. Anda boleh menolak apa pun.",
+ "Message backups": "Cadangan pesan",
+ "SMS, MMS and blocked numbers": "SMS, MMS, dan nomor yang diblokir",
+ "Add message backups?": "Tambahkan cadangan pesan?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup mengunduh versi pesannya dan Android memasangnya di atas versi ini. Cadangan dan setelan Anda tetap ada.\n\nGoogle Play Protect mungkin memblokirnya karena dapat membaca pesan.",
+ "Remove message backups?": "Hapus cadangan pesan?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup mengunduh versi tanpa pesan dan Android memasangnya di atas versi ini.\n\nPesan tidak lagi dicadangkan. Cadangan berisi pesan akan dihapus saat digantikan cadangan yang lebih baru.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Cadangan ini berisi pesan. Untuk memulihkannya, aktifkan cadangan pesan di Setelan lainnya.",
+ "Getting the other version…": "Mengambil versi lainnya…"
 }

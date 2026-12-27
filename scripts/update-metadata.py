@@ -28,17 +28,19 @@ match = re.search(
     re.MULTILINE,
 )
 version = args.tag[1:]
-if not match or match[2] != version or not 1 <= int(match[1]) <= 2147483647:
+# The version with text messages has an M after its number and is in the same release.
+messages = re.sub(r"^([0-9.]+)", r"\1M", version)
+if not match or match[2] not in (version, messages) or not 1 <= int(match[1]) <= 2147483647:
     parser.error("The APK must use app.onlybackup, match the tag, and have a valid version code.")
 if not args.check_only:
-    if args.apk.name != f"OnlyBackup-{version}.apk":
+    if args.apk.name != f"OnlyBackup-{match[2]}.apk":
         parser.error("The signed APK filename must match its release version.")
     with args.apk.open("rb") as stream:
         sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
     feed = {
         "packageName": "app.onlybackup",
         "versionCode": int(match[1]),
-        "versionName": version,
+        "versionName": match[2],
         "apkUrl": f"https://github.com/gatofile/OnlyBackup/releases/download/{args.tag}/{args.apk.name}",
         "sha256": sha256,
     }

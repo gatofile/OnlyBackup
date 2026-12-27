@@ -192,5 +192,17 @@
  "A sound could not be read": "May tunog na hindi mabasa",
  "Sounds and settings need the permission to change system settings": "Kailangan ng pahintulot na baguhin ang setting ng system para sa tunog at mga setting",
  "A setting could not be restored": "May setting na hindi naibalik",
- "Your backups and settings stay after the update.": "Mananatili ang mga backup at setting mo pagkatapos ng update."
+ "Your backups and settings stay after the update.": "Mananatili ang mga backup at setting mo pagkatapos ng update.",
+ "Set up": "I-set up",
+ "Not now": "Huwag muna",
+ "A backup of your phone that stays on your phone.": "Backup ng iyong telepono na nananatili sa iyong telepono.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Sandali lang ang pag-set up: tatanungin ng Android kung ano ang puwedeng i-save ng OnlyBackup. Puwede kang tumanggi sa alinman.",
+ "Message backups": "Backup ng mga mensahe",
+ "SMS, MMS and blocked numbers": "SMS, MMS at mga naka-block na numero",
+ "Add message backups?": "Idagdag ang backup ng mga mensahe?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "Ida-download ng OnlyBackup ang bersyong may mensahe at ii-install ito ng Android sa ibabaw nito. Mananatili ang iyong mga backup at setting.\n\nMaaari itong harangan ng Google Play Protect dahil nakakabasa ito ng mga mensahe.",
+ "Remove message backups?": "Alisin ang backup ng mga mensahe?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "Ida-download ng OnlyBackup ang bersyong walang mensahe at ii-install ito ng Android sa ibabaw nito.\n\nHindi na iba-backup ang mga mensahe. Buburahin ang mga backup na may mensahe kapag pinalitan na ng mas bago.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "May mga mensahe ang backup na ito. Para maibalik ang mga ito, i-on ang backup ng mga mensahe sa Higit pang setting.",
+ "Getting the other version…": "Kinukuha ang isa pang bersyon…"
 }

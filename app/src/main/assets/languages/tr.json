@@ -192,5 +192,17 @@
  "A sound could not be read": "Bir ses okunamadı",
  "Sounds and settings need the permission to change system settings": "Sesler ve ayarlar için sistem ayarlarını değiştirme izni gerekir",
  "A setting could not be restored": "Bir ayar geri yüklenemedi",
- "Your backups and settings stay after the update.": "Yedeklerin ve ayarların güncellemeden sonra kalır."
+ "Your backups and settings stay after the update.": "Yedeklerin ve ayarların güncellemeden sonra kalır.",
+ "Set up": "Kur",
+ "Not now": "Şimdi değil",
+ "A backup of your phone that stays on your phone.": "Telefonunuzda kalan bir telefon yedeği.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Kurulum kısa sürer: Android, OnlyBackup'ın neleri kaydedebileceğini sorar. Herhangi birini reddedebilirsiniz.",
+ "Message backups": "Mesaj yedekleri",
+ "SMS, MMS and blocked numbers": "SMS, MMS ve engellenen numaralar",
+ "Add message backups?": "Mesaj yedekleri eklensin mi?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup mesajlı sürümünü indirir ve Android bunun üzerine kurar. Yedekleriniz ve ayarlarınız kalır.\n\nMesajları okuyabildiği için Google Play Protect engelleyebilir.",
+ "Remove message backups?": "Mesaj yedekleri kaldırılsın mı?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup mesajsız sürümü indirir ve Android bunun üzerine kurar.\n\nMesajlar artık yedeklenmez. Mesaj içeren yedekler, yenileri yerlerini aldıkça silinir.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Bu yedekte mesajlar var. Geri yüklemek için Diğer ayarlar'da mesaj yedeklerini açın.",
+ "Getting the other version…": "Diğer sürüm alınıyor…"
 }

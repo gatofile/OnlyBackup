@@ -192,5 +192,17 @@
  "A sound could not be read": "Nie udało się odczytać dźwięku",
  "Sounds and settings need the permission to change system settings": "Dźwięki i ustawienia wymagają zgody na zmianę ustawień systemu",
  "A setting could not be restored": "Nie udało się przywrócić ustawienia",
- "Your backups and settings stay after the update.": "Kopie i ustawienia zostaną po aktualizacji."
+ "Your backups and settings stay after the update.": "Kopie i ustawienia zostaną po aktualizacji.",
+ "Set up": "Skonfiguruj",
+ "Not now": "Nie teraz",
+ "A backup of your phone that stays on your phone.": "Kopia zapasowa telefonu, która zostaje w telefonie.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Konfiguracja zajmie chwilę: Android zapyta, co OnlyBackup może zapisywać. Możesz odmówić wszystkiego.",
+ "Message backups": "Kopie wiadomości",
+ "SMS, MMS and blocked numbers": "SMS, MMS i zablokowane numery",
+ "Add message backups?": "Dodać kopie wiadomości?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup pobierze wersję z wiadomościami, a Android zainstaluje ją na tej. Kopie i ustawienia zostaną.\n\nGoogle Play Protect może ją zablokować, bo potrafi czytać wiadomości.",
+ "Remove message backups?": "Usunąć kopie wiadomości?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup pobierze wersję bez wiadomości, a Android zainstaluje ją na tej.\n\nWiadomości nie będą już zapisywane. Kopie z wiadomościami są usuwane, gdy zastępują je nowsze.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Ta kopia zawiera wiadomości. Aby je przywrócić, włącz kopie wiadomości w sekcji Więcej ustawień.",
+ "Getting the other version…": "Pobieranie drugiej wersji…"
 }

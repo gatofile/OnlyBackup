@@ -192,5 +192,17 @@
  "A sound could not be read": "Un sunet nu a putut fi citit",
  "Sounds and settings need the permission to change system settings": "Sunetele și setările cer permisiunea de a modifica setările sistemului",
  "A setting could not be restored": "O setare nu a putut fi restaurată",
- "Your backups and settings stay after the update.": "Copiile și setările tale rămân după actualizare."
+ "Your backups and settings stay after the update.": "Copiile și setările tale rămân după actualizare.",
+ "Set up": "Configurează",
+ "Not now": "Nu acum",
+ "A backup of your phone that stays on your phone.": "O copie de rezervă a telefonului care rămâne pe telefon.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Configurarea durează puțin: Android întreabă ce poate salva OnlyBackup. Poți refuza orice.",
+ "Message backups": "Copii ale mesajelor",
+ "SMS, MMS and blocked numbers": "SMS, MMS și numere blocate",
+ "Add message backups?": "Adaugi copiile mesajelor?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup descarcă versiunea cu mesaje, iar Android o instalează peste aceasta. Copiile și setările rămân.\n\nGoogle Play Protect o poate bloca, deoarece poate citi mesajele.",
+ "Remove message backups?": "Elimini copiile mesajelor?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup descarcă versiunea fără mesaje, iar Android o instalează peste aceasta.\n\nMesajele nu mai sunt salvate. Copiile cu mesaje sunt șterse pe măsură ce altele mai noi le înlocuiesc.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Această copie conține mesaje. Ca să le restaurezi, activează copiile mesajelor în Mai multe setări.",
+ "Getting the other version…": "Se obține cealaltă versiune…"
 }

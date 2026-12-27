@@ -15,7 +15,7 @@ final class Choices {
 
     static List<Kind> kinds(Context context) {
         List<Kind> kinds = new ArrayList<>();
-        for (Kind kind : Kind.values()) if (included(context, kind)) kinds.add(kind);
+        for (Kind kind : Kind.offered()) if (included(context, kind)) kinds.add(kind);
         return kinds;
     }
 

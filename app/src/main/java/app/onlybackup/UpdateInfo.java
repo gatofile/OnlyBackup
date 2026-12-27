@@ -12,8 +12,17 @@ final class UpdateInfo {
     }
 
     static boolean validVersionName(String name) {
-        return name != null && name.matches("[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:b[0-9]*)?(?:[-+][0-9A-Za-z.-]+)?");
+        return name != null && name.matches("[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?M?(?:b[0-9]*)?(?:[-+][0-9A-Za-z.-]+)?");
     }
+
+    // The version with text messages has an M after its number, and is in the same release as the one without.
+    static boolean hasMessages(String name) { return name.matches("[0-9.]+M.*"); }
+    static String tagName(String name) { return name.replaceFirst("^([0-9.]+)M", "$1"); }
+    static String editionName(String name, boolean messages) {
+        return messages ? tagName(name).replaceFirst("^([0-9.]+)", "$1M") : tagName(name);
+    }
+    /** The file of a release that describes this edition's APK. */
+    static String feedName(boolean messages) { return messages ? "update-messages.json" : "update.json"; }
 
     UpdateInfo asPrerelease() { return new UpdateInfo(versionCode,versionName,apkUrl,sha256,true,notes); }
 
@@ -32,7 +41,7 @@ final class UpdateInfo {
             URI uri = new URI(url);
             return "https".equals(uri.getScheme()) && "github.com".equalsIgnoreCase(uri.getHost()) &&
                 uri.getPort()==-1 && uri.getUserInfo()==null && uri.getQuery()==null && uri.getFragment()==null &&
-                ("/gatofile/"+repo+"/releases/download/v"+name+"/"+repo+"-"+name+".apk").equals(uri.getRawPath());
+                ("/gatofile/"+repo+"/releases/download/v"+tagName(name)+"/"+repo+"-"+name+".apk").equals(uri.getRawPath());
         } catch (java.net.URISyntaxException error) { return false; }
     }
 

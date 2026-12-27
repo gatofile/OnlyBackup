@@ -112,22 +112,30 @@ public final class MainActivity extends Activity {
         else registerReceiver(installed, results);
         updates.prepare();
         showHome();
-        if (state == null) {
-            if (!Choices.saved(this).getBoolean("setup", false)) setUp();
-            else shortcut(getIntent());
+        if (state == null && !welcoming()) {
+            shortcut(getIntent());
+            askForMessages();
         }
     }
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        shortcut(intent);
+        if (!welcoming()) shortcut(intent);
     }
 
-    /** The first opening: asks for everything at once, so that no backup has to stop for it. */
-    private void setUp() {
+    /** Until "Set up" or "Not now" is tapped at the first opening. */
+    private boolean welcoming() { return !Choices.saved(this).getBoolean("setup", false); }
+
+    private void welcomed() {
         Choices.saved(this).edit().putBoolean("setup", true).apply();
+        showHome();
+    }
+
+    /** Asks for everything at once, so that no backup has to stop for it. */
+    private void setUp() {
+        welcomed();
         LinkedHashSet<String> needed = new LinkedHashSet<>();
-        for (Kind kind : Kind.values()) Collections.addAll(needed, kind.permissions(true));
+        for (Kind kind : Kind.offered()) Collections.addAll(needed, kind.permissions(true));
         if (Build.VERSION.SDK_INT >= 33) {
             needed.add(Manifest.permission.POST_NOTIFICATIONS);
             needed.add(Manifest.permission.READ_MEDIA_IMAGES);
@@ -147,6 +155,54 @@ public final class MainActivity extends Activity {
         };
         if (needed.isEmpty()) files.run();
         else ask(needed.toArray(new String[0]), files);
+    }
+
+    /** Right after the change to the message version: that was asked for, so Android may ask now. */
+    private void askForMessages() {
+        if (!BuildConfig.MESSAGES || !Choices.saved(this).getBoolean("askMessages", false)) return;
+        Choices.saved(this).edit().remove("askMessages").apply();
+        String[] needed = Kind.MESSAGES.permissions(false);
+        if (!granted(this, needed)) ask(needed, () -> {
+            if (!granted(this, needed)) notAllowed(List.of(Kind.MESSAGES));
+        });
+    }
+
+    private void welcome() {
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setGravity(Gravity.CENTER);
+        content.setPadding(dp(8), dp(24), dp(8), dp(8));
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.loading_logo);
+        content.addView(logo, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        TextView name = title("OnlyBackup");
+        name.setText("OnlyBackup");
+        name.setTextSize(30);
+        name.setGravity(Gravity.CENTER);
+        content.addView(name, wide(20));
+        TextView what = text("A backup of your phone that stays on your phone.");
+        what.setTextSize(17);
+        what.setGravity(Gravity.CENTER);
+        content.addView(what, wide(8));
+        page.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        TextView note = text("Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.");
+        note.setTextColor(0xffaeb9c4);
+        note.setTextSize(14);
+        note.setGravity(Gravity.CENTER);
+        page.addView(note, wide(16));
+        Button start = button("Set up", true, this::setUp);
+        start.setTag("onlybackup-setup");
+        page.addView(start, wide(16));
+        Button later = button("Not now", false, this::welcomed);
+        later.setTag("onlybackup-later");
+        page.addView(later, wide(8));
+        if (app.animations()) {
+            content.setAlpha(0);
+            content.setTranslationY(dp(24));
+            content.animate().alpha(1).translationY(0).setDuration(500)
+                .setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, R.anim.arrive));
+        }
     }
 
     /** Whether Android allows what backing up this kind needs. */
@@ -199,7 +255,8 @@ public final class MainActivity extends Activity {
         super.onResume();
         seen = true;
         updates.resume();
-        ui.post(() -> updates.finishStartup(true));
+        // Nothing pops up over the welcome screen.
+        ui.post(() -> updates.finishStartup(!welcoming()));
         loadBackups();
         showHome();
         if (backupWaitsForStorage && hasStorage(this)) { backupWaitsForStorage = false; chooseBackup(); }
@@ -301,6 +358,7 @@ public final class MainActivity extends Activity {
         int place = scroll.getScrollY();
         page.removeAllViews();
         scroll.setBackgroundColor(Theme.page);
+        if (welcoming()) { welcome(); return; }
         header();
         Job job = BackupApp.job;
         shown = job;
@@ -501,9 +559,9 @@ public final class MainActivity extends Activity {
     private void chooseBackup() {
         if (BackupApp.busy()) return;
         if (!hasStorage(this)) { backupWaitsForStorage = true; askStorage(); return; }
-        chooseKinds("Back up now", Arrays.asList(Kind.values()), null, "Start", kinds -> {
+        chooseKinds("Back up now", Kind.offered(), null, "Start", kinds -> {
             // What is not allowed shows as off, and keeps what was chosen for when it is.
-            for (Kind kind : Kind.values()) if (available(kind)) Choices.include(this, kind, kinds.contains(kind));
+            for (Kind kind : Kind.offered()) if (available(kind)) Choices.include(this, kind, kinds.contains(kind));
             withPermissions(kinds, false, allowed -> withSmsRole(allowed, false, ready -> start(new Job(false, ready, null))));
         });
     }
@@ -552,6 +610,8 @@ public final class MainActivity extends Activity {
         StringBuilder holds = new StringBuilder(info.device()).append(" · ").append(Formatter.formatShortFileSize(this, info.bytes())).append('\n');
         for (Map.Entry<Kind, Integer> one : info.counts().entrySet())
             holds.append('\n').append(Texts.t(one.getKey().title)).append(": ").append(one.getValue());
+        if (!Kind.offered().containsAll(info.counts().keySet()))
+            holds.append("\n\n").append(Texts.t("This backup has messages. To restore them, switch on Message backups in More settings."));
         new AppDialog.Builder(this).setTitle(date(info.time())).setMessage(holds)
             .setPositiveButton("Restore", (d, w) -> chooseRestore(info))
             .setNeutralButton("Delete", (d, w) -> confirmDelete(info))
@@ -571,7 +631,9 @@ public final class MainActivity extends Activity {
 
     private void chooseRestore(Backups.Info info) {
         if (BackupApp.busy()) { toast("Wait until the backup is finished"); return; }
-        chooseKinds("Restore", new ArrayList<>(info.counts().keySet()), info.counts(), "Restore", kinds ->
+        List<Kind> held = new ArrayList<>(info.counts().keySet());
+        held.retainAll(Kind.offered());
+        chooseKinds("Restore", held, info.counts(), "Restore", kinds ->
             withPermissions(kinds, true, allowed -> withSmsRole(allowed, true, ready -> withSettingsAccess(ready, last -> {
                 if (last.equals(List.of(Kind.APPS))) showApps(info.id());
                 else start(new Job(true, last, info.id()));
@@ -777,6 +839,14 @@ public final class MainActivity extends Activity {
         betas.setOnCheckedChangeListener((b, on) -> updates.setBetaUpdates(on));
 
         list.group("Backups");
+        Switch messages = list.toggle(R.drawable.ic_kind_messages, "Message backups", "SMS, MMS and blocked numbers",
+            "onlybackup-messages", BuildConfig.MESSAGES);
+        messages.setOnCheckedChangeListener((b, on) -> {
+            if (on == BuildConfig.MESSAGES) return;
+            // It shows what is installed, so it stays as it is until the other version is.
+            messages.setChecked(BuildConfig.MESSAGES);
+            leave.apply(() -> goesBack(changeEdition(), () -> moreSettings(back, 0))).run();
+        });
         list.entry(R.drawable.ic_settings_refresh, "Automatic backup", Choices.SCHEDULES[Choices.schedule(this)], "onlybackup-schedule",
             open.apply(this::scheduleSettings));
         int keep = Choices.keep(this);
@@ -891,6 +961,18 @@ public final class MainActivity extends Activity {
         }).start();
     }
 
+    private AlertDialog changeEdition() {
+        boolean add = !BuildConfig.MESSAGES;
+        return new AppDialog.Builder(this).setTitle(add ? "Add message backups?" : "Remove message backups?")
+            .setMessage(add ? "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages."
+                : "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.")
+            .setPositiveButton("Continue", (d, w) -> {
+                Choices.saved(this).edit().putBoolean("askMessages", add).apply();
+                updates.changeEdition();
+            })
+            .setNegativeButton("Cancel", null).show();
+    }
+
     private AlertDialog confirmDefaults() {
         return new AppDialog.Builder(this).setTitle("Restore all defaults?")
             .setMessage("All settings of OnlyBackup go back to how they were when it was installed. Your backups stay.")
@@ -898,7 +980,7 @@ public final class MainActivity extends Activity {
                 ((AlertDialog)d).setOnDismissListener(null);
                 SharedPreferences.Editor edit = Choices.saved(this).edit();
                 for (String name : Choices.saved(this).getAll().keySet())
-                    if (!name.startsWith("betaUpdates") && !name.startsWith("updateOffer")) edit.remove(name);
+                    if (!name.equals("setup") && !name.startsWith("betaUpdates") && !name.startsWith("updateOffer")) edit.remove(name);
                 edit.apply();
                 Theme.load(this);
                 Texts.load(this);
@@ -964,7 +1046,7 @@ public final class MainActivity extends Activity {
         java.util.concurrent.atomic.AtomicReference<List<ReleaseNotes>> releases = new java.util.concurrent.atomic.AtomicReference<>(saved);
         boolean betas = updates.betaUpdatesEnabled();
         String installed = installedVersion();
-        boolean[] beta = {saved.stream().anyMatch(release -> release.beta() && release.version().equals(installed))};
+        boolean[] beta = {saved.stream().anyMatch(release -> release.beta() && release.version().equals(UpdateInfo.tagName(installed)))};
         if (betas || beta[0]) {
             LinearLayout tabs = new LinearLayout(this);
             tabs.setPadding(dp(20), dp(4), dp(20), dp(8));
@@ -1003,7 +1085,7 @@ public final class MainActivity extends Activity {
         String installed = installedVersion();
         for (ReleaseNotes release : ReleaseNotes.only(releases, betas)) {
             TextView name = title(release.version());
-            name.setText(release.version() + (release.version().equals(installed) ? " · " + Texts.t("Installed") : ""));
+            name.setText(release.version() + (release.version().equals(UpdateInfo.tagName(installed)) ? " · " + Texts.t("Installed") : ""));
             content.addView(name, wide(0));
             if (!release.date().isEmpty()) {
                 TextView date = text("");

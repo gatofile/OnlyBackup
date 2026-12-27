@@ -192,5 +192,17 @@
  "A sound could not be read": "Zvuk se nepodařilo přečíst",
  "Sounds and settings need the permission to change system settings": "Zvuky a nastavení vyžadují oprávnění měnit nastavení systému",
  "A setting could not be restored": "Nastavení se nepodařilo obnovit",
- "Your backups and settings stay after the update.": "Zálohy a nastavení po aktualizaci zůstanou."
+ "Your backups and settings stay after the update.": "Zálohy a nastavení po aktualizaci zůstanou.",
+ "Set up": "Nastavit",
+ "Not now": "Teď ne",
+ "A backup of your phone that stays on your phone.": "Záloha telefonu, která zůstane v telefonu.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Nastavení chvilku trvá: Android se zeptá, co smí OnlyBackup ukládat. Cokoli můžete odmítnout.",
+ "Message backups": "Zálohy zpráv",
+ "SMS, MMS and blocked numbers": "SMS, MMS a blokovaná čísla",
+ "Add message backups?": "Přidat zálohy zpráv?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup stáhne verzi se zprávami a Android ji nainstaluje přes tuto. Zálohy a nastavení zůstanou.\n\nGoogle Play Protect ji může zablokovat, protože umí číst zprávy.",
+ "Remove message backups?": "Odebrat zálohy zpráv?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup stáhne verzi bez zpráv a Android ji nainstaluje přes tuto.\n\nZprávy se už nebudou zálohovat. Zálohy se zprávami se smažou, jakmile je nahradí novější.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Tato záloha obsahuje zprávy. Pro jejich obnovení zapněte v dalších nastaveních zálohy zpráv.",
+ "Getting the other version…": "Stahuje se druhá verze…"
 }

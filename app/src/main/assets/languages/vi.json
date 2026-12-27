@@ -192,5 +192,17 @@
  "A sound could not be read": "Không đọc được một âm thanh",
  "Sounds and settings need the permission to change system settings": "Âm thanh và cài đặt cần quyền sửa cài đặt hệ thống",
  "A setting could not be restored": "Một cài đặt không khôi phục được",
- "Your backups and settings stay after the update.": "Bản sao lưu và cài đặt của bạn vẫn còn sau khi cập nhật."
+ "Your backups and settings stay after the update.": "Bản sao lưu và cài đặt của bạn vẫn còn sau khi cập nhật.",
+ "Set up": "Thiết lập",
+ "Not now": "Để sau",
+ "A backup of your phone that stays on your phone.": "Bản sao lưu điện thoại được giữ ngay trên điện thoại của bạn.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Thiết lập chỉ mất một lát: Android sẽ hỏi OnlyBackup được lưu những gì. Bạn có thể từ chối bất kỳ mục nào.",
+ "Message backups": "Sao lưu tin nhắn",
+ "SMS, MMS and blocked numbers": "SMS, MMS và số bị chặn",
+ "Add message backups?": "Thêm sao lưu tin nhắn?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup tải bản có tin nhắn và Android cài đè lên bản này. Bản sao lưu và cài đặt của bạn được giữ nguyên.\n\nGoogle Play Protect có thể chặn vì bản này đọc được tin nhắn.",
+ "Remove message backups?": "Bỏ sao lưu tin nhắn?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup tải bản không có tin nhắn và Android cài đè lên bản này.\n\nTin nhắn không còn được sao lưu. Các bản sao lưu có tin nhắn sẽ bị xóa khi bản mới hơn thay thế.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Bản sao lưu này có tin nhắn. Để khôi phục, hãy bật sao lưu tin nhắn trong Cài đặt khác.",
+ "Getting the other version…": "Đang tải bản còn lại…"
 }

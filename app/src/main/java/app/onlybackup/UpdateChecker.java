@@ -52,7 +52,7 @@ final class UpdateChecker {
     UpdateChecker(Activity activity) {
         this.activity=activity;
         preferences=activity.getSharedPreferences("onlybackup", Context.MODE_PRIVATE);
-        FEED = "https://github.com/gatofile/"+REPO+"/releases/latest/download/update.json";
+        FEED = "https://github.com/gatofile/"+REPO+"/releases/latest/download/"+UpdateInfo.feedName(BuildConfig.MESSAGES);
     }
     void prepare() {
         if (automaticUpdatesEnabled()) check(false);
@@ -95,12 +95,13 @@ final class UpdateChecker {
     /** A newer version that is known and not installed yet, or null. */
     UpdateInfo waiting() {
         if (!automaticUpdatesEnabled()) return null;
-        if (allowed(ready)) return ready;
+        if (allowed(ready) && !otherEdition(ready)) return ready;
         boolean beta=betaUpdatesEnabled();
         UpdateInfo release=completed!=null && completed.beta()==beta && !completed.failed()
             ? completed.release() : cachedOffer(beta);
         return allowed(release) ? release : null;
     }
+    private static boolean otherEdition(UpdateInfo release) { return UpdateInfo.hasMessages(release.versionName)!=BuildConfig.MESSAGES; }
     private void showWaiting() { if (activity instanceof MainActivity) ((MainActivity)activity).updateWaiting(); }
     boolean betaUpdatesEnabled() { return preferences.getBoolean(BETA_PREF,false); }
     private boolean allowed(UpdateInfo release) { return release!=null && (!release.prerelease || betaUpdatesEnabled()); }
@@ -133,7 +134,7 @@ final class UpdateChecker {
     void check(boolean manual) {
         long now=SystemClock.elapsedRealtime();
         if (closed || (!manual && !automaticUpdatesEnabled())) return;
-        if (manual && allowed(ready) && apk(ready).isFile()) { readyDialog(); return; }
+        if (manual && allowed(ready) && !otherEdition(ready) && apk(ready).isFile()) { readyDialog(); return; }
         if (download!=null) {
             if (manual && foreground) showDownloadProgress();
             return;
@@ -163,6 +164,33 @@ final class UpdateChecker {
                 }
                 if (!manualRequested && !automaticUpdatesEnabled()) return;
                 acceptResult(result.release(),result.beta(),result.failed());
+            });
+        });
+    }
+
+    /** Downloads this same version with or without text messages, which Android then installs over this one. */
+    void changeEdition() {
+        if (download!=null) { showDownloadProgress(); return; }
+        final boolean messages=!BuildConfig.MESSAGES;
+        Toast.makeText(activity,Texts.t("Getting the other version…"),Toast.LENGTH_SHORT).show();
+        feeds.execute(() -> {
+            UpdateInfo found=null;
+            try {
+                PackageInfo installed=activity.getPackageManager().getPackageInfo(activity.getPackageName(),0);
+                long code=installedCode();
+                String name=UpdateInfo.editionName(installed.versionName,messages);
+                // "Newer than the one before" lets the same version code through.
+                found=readFeed("https://github.com/gatofile/"+REPO+"/releases/download/v"+UpdateInfo.tagName(name)+"/"+
+                    UpdateInfo.feedName(messages),code-1,name,false);
+                if (found!=null && found.versionCode!=code) found=null;
+            } catch (Exception error) { EventLog.w("OnlyBackup", "Cannot get the other version", error); }
+            UpdateInfo release=found;
+            ui.post(() -> {
+                if (closed || activity.isFinishing() || activity.isDestroyed()) return;
+                if (release!=null) { download(release); return; }
+                new AppDialog.Builder(activity).setTitle("Couldn’t download the update")
+                    .setMessage("Check your connection and free space, then try again.")
+                    .setPositiveButton("OK",null).show();
             });
         });
     }
@@ -203,14 +231,15 @@ final class UpdateChecker {
                     // A published version never changes, so what is not newer than this one is only read once.
                     java.util.Set<String> old=java.util.concurrent.ConcurrentHashMap.newKeySet();
                     if (preferences.getLong(OLD_BETAS_FOR,0)==code) old.addAll(preferences.getStringSet(OLD_BETAS,java.util.Set.of()));
-                    java.util.List<String> tags=BetaReleaseIndex.tags(fetch(BETA_INDEX,1024*1024));
+                    java.util.List<String> tags=BetaReleaseIndex.tags(fetch(BETA_INDEX,1024*1024),UpdateInfo.feedName(BuildConfig.MESSAGES));
                     old.retainAll(tags);
                     int known=old.size();
                     for (String tag:tags) {
                         if (old.contains(tag)) continue;
                         betas.add(feeds.submit(()->{
                             UpdateInfo beta=readFeed("https://github.com/gatofile/"+REPO+
-                                "/releases/download/"+tag+"/update.json",code,tag.substring(1),true);
+                                "/releases/download/"+tag+"/"+UpdateInfo.feedName(BuildConfig.MESSAGES),code,
+                                UpdateInfo.editionName(tag.substring(1),BuildConfig.MESSAGES),true);
                             if (beta==null) old.add(tag);
                             return beta;
                         }));
@@ -300,7 +329,7 @@ final class UpdateChecker {
             String name=activity.getPackageName();
             UpdateInfo release=UpdateInfo.validate(name,REPO,name,installedCode(),json.getLong("versionCode"),
                 json.getString("versionName"),json.getString("apkUrl"),json.getString("sha256"));
-            if(release==null)return null;
+            if(release==null || UpdateInfo.hasMessages(release.versionName)!=BuildConfig.MESSAGES)return null;
             release=release.withNotes(json.optString("notes"));
             return json.getBoolean("prerelease") ? release.asPrerelease() : release;
         } catch (Exception ignored) {return null;}

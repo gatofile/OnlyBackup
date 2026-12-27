@@ -192,5 +192,17 @@
  "A sound could not be read": "Ett ljud kunde inte läsas",
  "Sounds and settings need the permission to change system settings": "Ljud och inställningar kräver behörighet att ändra systeminställningar",
  "A setting could not be restored": "En inställning kunde inte återställas",
- "Your backups and settings stay after the update.": "Dina kopior och inställningar finns kvar efter uppdateringen."
+ "Your backups and settings stay after the update.": "Dina kopior och inställningar finns kvar efter uppdateringen.",
+ "Set up": "Konfigurera",
+ "Not now": "Inte nu",
+ "A backup of your phone that stays on your phone.": "En säkerhetskopia av telefonen som stannar i telefonen.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Det tar en liten stund: Android frågar vad OnlyBackup får spara. Du kan säga nej till vad som helst.",
+ "Message backups": "Säkerhetskopiera meddelanden",
+ "SMS, MMS and blocked numbers": "SMS, MMS och blockerade nummer",
+ "Add message backups?": "Lägga till säkerhetskopiering av meddelanden?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup hämtar sin meddelandeversion och Android installerar den över den här. Dina kopior och inställningar finns kvar.\n\nGoogle Play Protect kan blockera den eftersom den kan läsa meddelanden.",
+ "Remove message backups?": "Ta bort säkerhetskopiering av meddelanden?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup hämtar versionen utan meddelanden och Android installerar den över den här.\n\nMeddelanden sparas inte längre. Kopior med meddelanden tas bort när nyare ersätter dem.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Den här kopian har meddelanden. Slå på säkerhetskopiering av meddelanden under Fler inställningar för att återställa dem.",
+ "Getting the other version…": "Hämtar den andra versionen…"
 }

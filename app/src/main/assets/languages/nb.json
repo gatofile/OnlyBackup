@@ -192,5 +192,17 @@
  "A sound could not be read": "En lyd kunne ikke leses",
  "Sounds and settings need the permission to change system settings": "Lyder og innstillinger krever tillatelse til å endre systeminnstillinger",
  "A setting could not be restored": "En innstilling kunne ikke gjenopprettes",
- "Your backups and settings stay after the update.": "Kopiene og innstillingene dine blir etter oppdateringen."
+ "Your backups and settings stay after the update.": "Kopiene og innstillingene dine blir etter oppdateringen.",
+ "Set up": "Konfigurer",
+ "Not now": "Ikke nå",
+ "A backup of your phone that stays on your phone.": "En sikkerhetskopi av telefonen som blir på telefonen.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Oppsettet tar et øyeblikk: Android spør hva OnlyBackup kan lagre. Du kan si nei til hva som helst.",
+ "Message backups": "Sikkerhetskopi av meldinger",
+ "SMS, MMS and blocked numbers": "SMS, MMS og blokkerte numre",
+ "Add message backups?": "Legge til sikkerhetskopi av meldinger?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup laster ned meldingsversjonen, og Android installerer den over denne. Kopiene og innstillingene dine blir.\n\nGoogle Play Protect kan blokkere den fordi den kan lese meldinger.",
+ "Remove message backups?": "Fjerne sikkerhetskopi av meldinger?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup laster ned versjonen uten meldinger, og Android installerer den over denne.\n\nMeldinger blir ikke lenger kopiert. Kopier med meldinger slettes etter hvert som nyere erstatter dem.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Denne kopien har meldinger. Slå på sikkerhetskopi av meldinger under Flere innstillinger for å gjenopprette dem.",
+ "Getting the other version…": "Henter den andre versjonen…"
 }

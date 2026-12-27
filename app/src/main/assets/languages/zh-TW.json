@@ -192,5 +192,17 @@
  "A sound could not be read": "有一個音效無法讀取",
  "Sounds and settings need the permission to change system settings": "音效和設定需要修改系統設定的權限",
  "A setting could not be restored": "有一項設定無法還原",
- "Your backups and settings stay after the update.": "更新後備份和設定仍會保留。"
+ "Your backups and settings stay after the update.": "更新後備份和設定仍會保留。",
+ "Set up": "開始設定",
+ "Not now": "暫時不要",
+ "A backup of your phone that stays on your phone.": "手機備份就留在手機裡。",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "設定只需片刻：Android 會詢問 OnlyBackup 可以儲存哪些內容。任何一項都可以拒絕。",
+ "Message backups": "簡訊備份",
+ "SMS, MMS and blocked numbers": "簡訊、多媒體訊息和封鎖的號碼",
+ "Add message backups?": "新增簡訊備份？",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup 會下載簡訊版本，由 Android 覆蓋安裝在目前版本上。備份和設定都會保留。\n\n由於它能讀取簡訊，Google Play 安全防護可能會封鎖。",
+ "Remove message backups?": "移除簡訊備份？",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup 會下載不含簡訊功能的版本，由 Android 覆蓋安裝在目前版本上。\n\n簡訊將不再備份。含簡訊的備份會在被新備份取代時刪除。",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "這份備份含有簡訊。如要還原，請在「更多設定」中開啟簡訊備份。",
+ "Getting the other version…": "正在取得另一個版本…"
 }

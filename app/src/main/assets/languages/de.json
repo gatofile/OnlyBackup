@@ -192,5 +192,17 @@
  "A sound could not be read": "Ein Ton konnte nicht gelesen werden",
  "Sounds and settings need the permission to change system settings": "Töne und Einstellungen brauchen die Berechtigung, Systemeinstellungen zu ändern",
  "A setting could not be restored": "Eine Einstellung konnte nicht wiederhergestellt werden",
- "Your backups and settings stay after the update.": "Deine Sicherungen und Einstellungen bleiben nach dem Update erhalten."
+ "Your backups and settings stay after the update.": "Deine Sicherungen und Einstellungen bleiben nach dem Update erhalten.",
+ "Set up": "Einrichten",
+ "Not now": "Nicht jetzt",
+ "A backup of your phone that stays on your phone.": "Eine Sicherung deines Handys, die auf deinem Handy bleibt.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Das Einrichten dauert kurz: Android fragt, was OnlyBackup sichern darf. Du kannst alles ablehnen.",
+ "Message backups": "Nachrichten sichern",
+ "SMS, MMS and blocked numbers": "SMS, MMS und blockierte Nummern",
+ "Add message backups?": "Nachrichtensicherung hinzufügen?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup lädt seine Nachrichtenversion, und Android installiert sie über diese. Deine Sicherungen und Einstellungen bleiben.\n\nGoogle Play Protect blockiert sie möglicherweise, weil sie Nachrichten lesen kann.",
+ "Remove message backups?": "Nachrichtensicherung entfernen?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup lädt die Version ohne Nachrichten, und Android installiert sie über diese.\n\nNachrichten werden nicht mehr gesichert. Sicherungen mit Nachrichten werden gelöscht, sobald neuere sie ersetzen.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Diese Sicherung enthält Nachrichten. Um sie wiederherzustellen, aktiviere unter Weitere Einstellungen die Nachrichtensicherung.",
+ "Getting the other version…": "Die andere Version wird geladen…"
 }

@@ -192,5 +192,17 @@
  "A sound could not be read": "En lyd kunne ikke læses",
  "Sounds and settings need the permission to change system settings": "Lyde og indstillinger kræver tilladelse til at ændre systemindstillinger",
  "A setting could not be restored": "En indstilling kunne ikke gendannes",
- "Your backups and settings stay after the update.": "Dine kopier og indstillinger bliver efter opdateringen."
+ "Your backups and settings stay after the update.": "Dine kopier og indstillinger bliver efter opdateringen.",
+ "Set up": "Konfigurer",
+ "Not now": "Ikke nu",
+ "A backup of your phone that stays on your phone.": "En sikkerhedskopi af din telefon, som bliver på din telefon.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Opsætningen tager et øjeblik: Android spørger, hvad OnlyBackup må gemme. Du kan sige nej til det hele eller noget af det.",
+ "Message backups": "Sikkerhedskopi af beskeder",
+ "SMS, MMS and blocked numbers": "SMS, MMS og blokerede numre",
+ "Add message backups?": "Tilføj sikkerhedskopi af beskeder?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup henter sin beskedversion, og Android installerer den oven på denne. Dine kopier og indstillinger bliver.\n\nGoogle Play Protect kan blokere den, fordi den kan læse beskeder.",
+ "Remove message backups?": "Fjern sikkerhedskopi af beskeder?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup henter versionen uden beskeder, og Android installerer den oven på denne.\n\nBeskeder bliver ikke længere kopieret. Kopier med beskeder slettes, efterhånden som nyere erstatter dem.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Denne kopi indeholder beskeder. Slå sikkerhedskopi af beskeder til under Flere indstillinger for at gendanne dem.",
+ "Getting the other version…": "Henter den anden version…"
 }

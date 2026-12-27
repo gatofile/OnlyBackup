@@ -192,5 +192,17 @@
  "A sound could not be read": "Ένας ήχος δεν διαβάστηκε",
  "Sounds and settings need the permission to change system settings": "Οι ήχοι και οι ρυθμίσεις χρειάζονται άδεια αλλαγής ρυθμίσεων συστήματος",
  "A setting could not be restored": "Μια ρύθμιση δεν επαναφέρθηκε",
- "Your backups and settings stay after the update.": "Τα αντίγραφα και οι ρυθμίσεις μένουν μετά την ενημέρωση."
+ "Your backups and settings stay after the update.": "Τα αντίγραφα και οι ρυθμίσεις μένουν μετά την ενημέρωση.",
+ "Set up": "Ρύθμιση",
+ "Not now": "Όχι τώρα",
+ "A backup of your phone that stays on your phone.": "Ένα αντίγραφο ασφαλείας του τηλεφώνου σας που μένει στο τηλέφωνό σας.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Η ρύθμιση θέλει λίγο: το Android ρωτά τι μπορεί να αποθηκεύει το OnlyBackup. Μπορείτε να αρνηθείτε ό,τι θέλετε.",
+ "Message backups": "Αντίγραφα μηνυμάτων",
+ "SMS, MMS and blocked numbers": "SMS, MMS και αποκλεισμένοι αριθμοί",
+ "Add message backups?": "Προσθήκη αντιγράφων μηνυμάτων;",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "Το OnlyBackup κατεβάζει την έκδοση με μηνύματα και το Android την εγκαθιστά πάνω από αυτήν. Τα αντίγραφα και οι ρυθμίσεις σας μένουν.\n\nΤο Google Play Protect ίσως την αποκλείσει, επειδή μπορεί να διαβάζει μηνύματα.",
+ "Remove message backups?": "Αφαίρεση αντιγράφων μηνυμάτων;",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "Το OnlyBackup κατεβάζει την έκδοση χωρίς μηνύματα και το Android την εγκαθιστά πάνω από αυτήν.\n\nΤα μηνύματα δεν θα αποθηκεύονται πια. Τα αντίγραφα με μηνύματα διαγράφονται καθώς τα αντικαθιστούν νεότερα.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Αυτό το αντίγραφο έχει μηνύματα. Για να τα επαναφέρετε, ενεργοποιήστε τα αντίγραφα μηνυμάτων στις Περισσότερες ρυθμίσεις.",
+ "Getting the other version…": "Λήψη της άλλης έκδοσης…"
 }

@@ -9,7 +9,7 @@ import java.util.List;
 /** Only discover public prereleases that actually publish updater metadata.
  * Asset URLs from the API are not trusted; the caller builds the repo URL. */
 final class BetaReleaseIndex {
-    static List<String> tags(String response) throws org.json.JSONException {
+    static List<String> tags(String response, String feed) throws org.json.JSONException {
         JSONArray releases = new JSONArray(response);
         LinkedHashSet<String> tags = new LinkedHashSet<>();
         for (int i=0; i<Math.min(releases.length(),30); i++) {
@@ -21,7 +21,7 @@ final class BetaReleaseIndex {
             if (assets==null) continue;
             for (int j=0; j<assets.length(); j++) {
                 JSONObject asset=assets.optJSONObject(j);
-                if (asset!=null && "update.json".equals(asset.optString("name")) &&
+                if (asset!=null && feed.equals(asset.optString("name")) &&
                     "uploaded".equals(asset.optString("state"))) { tags.add(tag); break; }
             }
         }

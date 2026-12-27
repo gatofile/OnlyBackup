@@ -192,5 +192,17 @@
  "A sound could not be read": "อ่านเสียงหนึ่งไม่ได้",
  "Sounds and settings need the permission to change system settings": "เสียงและการตั้งค่าต้องได้รับสิทธิ์แก้ไขการตั้งค่าระบบ",
  "A setting could not be restored": "กู้คืนการตั้งค่าหนึ่งไม่ได้",
- "Your backups and settings stay after the update.": "ข้อมูลสำรองและการตั้งค่าของคุณยังอยู่หลังอัปเดต"
+ "Your backups and settings stay after the update.": "ข้อมูลสำรองและการตั้งค่าของคุณยังอยู่หลังอัปเดต",
+ "Set up": "ตั้งค่า",
+ "Not now": "ไว้ทีหลัง",
+ "A backup of your phone that stays on your phone.": "ข้อมูลสำรองของโทรศัพท์ที่เก็บอยู่ในโทรศัพท์ของคุณ",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "ตั้งค่าใช้เวลาเพียงครู่เดียว Android จะถามว่า OnlyBackup บันทึกอะไรได้บ้าง คุณปฏิเสธข้อใดก็ได้",
+ "Message backups": "สำรองข้อความ",
+ "SMS, MMS and blocked numbers": "SMS, MMS และหมายเลขที่บล็อก",
+ "Add message backups?": "เพิ่มการสำรองข้อความไหม",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup จะดาวน์โหลดรุ่นที่สำรองข้อความ แล้ว Android จะติดตั้งทับรุ่นนี้ ข้อมูลสำรองและการตั้งค่ายังอยู่\n\nGoogle Play Protect อาจบล็อกเพราะรุ่นนี้อ่านข้อความได้",
+ "Remove message backups?": "นำการสำรองข้อความออกไหม",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup จะดาวน์โหลดรุ่นที่ไม่มีข้อความ แล้ว Android จะติดตั้งทับรุ่นนี้\n\nจะไม่สำรองข้อความอีก ข้อมูลสำรองที่มีข้อความจะถูกลบเมื่อมีชุดใหม่มาแทน",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "ข้อมูลสำรองนี้มีข้อความ หากต้องการกู้คืน ให้เปิดสำรองข้อความในการตั้งค่าเพิ่มเติม",
+ "Getting the other version…": "กำลังดาวน์โหลดอีกรุ่น…"
 }

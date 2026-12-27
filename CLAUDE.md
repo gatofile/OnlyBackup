@@ -15,14 +15,19 @@ OnlyBackup is an Android app (Java) that backs up a phone without root and resto
 - The look and settings are those of the other Only apps: black theme, accent colors, 32 languages, updates from GitHub. 14 dp for buttons, 24 dp for dialogs.
 - Beta updates are off by default.
 - Backups stay on the phone. Nothing is uploaded.
-- Android's permission questions come at the first opening. What was refused is off in the backup, and switching it on asks.
-- Text message backup is in, as the owner asked, although Play Protect may block installing an app that can read messages.
+- The first opening shows a calm welcome screen. Android's permission questions come only after "Set up" is tapped there,
+  never by themselves. What was refused is off in the backup, and switching it on asks.
+- There are two versions of the same app: `…b` without anything about messages, and `…Mb` with text messages and blocked
+  numbers (Play Protect may block installing that one). The switch "Message backups" in the settings changes between them.
+  Both have the same version code, so that each installs over the other.
 - The signing key lives in GitHub's Actions secrets, so that GitHub can sign every update.
 
 ## Where things are
 
 - `app/src/main/java/app/onlybackup/`: `MainActivity` (screen and settings), `Backups` (makes and restores), `Store` (the folder on the phone),
   one class for each kind of data (`Contacts`, `Calls`, `Blocked`, `Messages`, `Calendars`, `Apps`, `PhoneSettings`), `Update*` (updates from GitHub releases).
+- `app/src/messages/`: the manifest and the classes that only the message version has. `BuildConfig.MESSAGES` and
+  `Kind.offered()` say which one runs.
 - `app/src/main/assets/languages/`: every text of the app needs a translation in all of them. `tests/languages.cjs` checks it.
 
 ## The backup format

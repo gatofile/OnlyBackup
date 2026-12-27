@@ -192,5 +192,17 @@
  "A sound could not be read": "Не вдалося прочитати звук",
  "Sounds and settings need the permission to change system settings": "Для звуків і налаштувань потрібен дозвіл змінювати системні налаштування",
  "A setting could not be restored": "Не вдалося відновити налаштування",
- "Your backups and settings stay after the update.": "Копії та налаштування збережуться після оновлення."
+ "Your backups and settings stay after the update.": "Копії та налаштування збережуться після оновлення.",
+ "Set up": "Налаштувати",
+ "Not now": "Не зараз",
+ "A backup of your phone that stays on your phone.": "Резервна копія телефона, яка залишається на телефоні.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Налаштування займе мить: Android запитає, що може зберігати OnlyBackup. Можна відмовити в будь-чому.",
+ "Message backups": "Копії повідомлень",
+ "SMS, MMS and blocked numbers": "SMS, MMS і заблоковані номери",
+ "Add message backups?": "Додати копії повідомлень?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup завантажить версію з повідомленнями, і Android встановить її поверх цієї. Копії та налаштування залишаться.\n\nGoogle Play Protect може заблокувати її, бо вона може читати повідомлення.",
+ "Remove message backups?": "Прибрати копії повідомлень?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup завантажить версію без повідомлень, і Android встановить її поверх цієї.\n\nПовідомлення більше не зберігаються. Копії з повідомленнями видаляються, коли їх замінюють новіші.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "У цій копії є повідомлення. Щоб відновити їх, увімкніть копії повідомлень у розділі «Більше налаштувань».",
+ "Getting the other version…": "Отримання іншої версії…"
 }

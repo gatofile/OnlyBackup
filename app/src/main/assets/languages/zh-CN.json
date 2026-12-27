@@ -192,5 +192,17 @@
  "A sound could not be read": "有一个声音无法读取",
  "Sounds and settings need the permission to change system settings": "声音和设置需要修改系统设置的权限",
  "A setting could not be restored": "有一项设置无法恢复",
- "Your backups and settings stay after the update.": "更新后备份和设置仍会保留。"
+ "Your backups and settings stay after the update.": "更新后备份和设置仍会保留。",
+ "Set up": "开始设置",
+ "Not now": "暂不",
+ "A backup of your phone that stays on your phone.": "手机备份就留在手机里。",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "设置只需片刻：Android 会询问 OnlyBackup 可以保存哪些内容。任何一项都可以拒绝。",
+ "Message backups": "短信备份",
+ "SMS, MMS and blocked numbers": "短信、彩信和屏蔽号码",
+ "Add message backups?": "添加短信备份？",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup 会下载短信版本，Android 将它覆盖安装到当前版本上。备份和设置会保留。\n\n由于它能读取短信，Google Play 保护机制可能会拦截。",
+ "Remove message backups?": "移除短信备份？",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup 会下载不含短信功能的版本，Android 将它覆盖安装到当前版本上。\n\n短信将不再备份。含短信的备份会在被新备份替换时删除。",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "此备份含有短信。要恢复它们，请在“更多设置”中开启短信备份。",
+ "Getting the other version…": "正在获取另一个版本…"
 }

@@ -192,5 +192,17 @@
  "A sound could not be read": "לא ניתן היה לקרוא צליל",
  "Sounds and settings need the permission to change system settings": "לצלילים ולהגדרות נדרשת הרשאה לשנות את הגדרות המערכת",
  "A setting could not be restored": "לא ניתן היה לשחזר הגדרה",
- "Your backups and settings stay after the update.": "הגיבויים וההגדרות יישמרו אחרי העדכון."
+ "Your backups and settings stay after the update.": "הגיבויים וההגדרות יישמרו אחרי העדכון.",
+ "Set up": "הגדרה",
+ "Not now": "לא עכשיו",
+ "A backup of your phone that stays on your phone.": "גיבוי של הטלפון שנשאר בטלפון.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "ההגדרה אורכת רגע: Android שואל מה OnlyBackup רשאית לשמור. אפשר לסרב לכל דבר.",
+ "Message backups": "גיבוי הודעות",
+ "SMS, MMS and blocked numbers": "SMS,‏ MMS ומספרים חסומים",
+ "Add message backups?": "להוסיף גיבוי הודעות?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup מורידה את גרסת ההודעות ו-Android מתקין אותה מעל הגרסה הזו. הגיבויים וההגדרות נשארים.\n\nייתכן ש-Google Play Protect יחסום אותה, כי היא יכולה לקרוא הודעות.",
+ "Remove message backups?": "להסיר את גיבוי ההודעות?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup מורידה את הגרסה ללא הודעות ו-Android מתקין אותה מעל הגרסה הזו.\n\nהודעות לא יגובו עוד. גיבויים עם הודעות נמחקים כשגיבויים חדשים מחליפים אותם.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "בגיבוי הזה יש הודעות. כדי לשחזר אותן, הפעילו את גיבוי ההודעות בהגדרות נוספות.",
+ "Getting the other version…": "מתקבלת הגרסה האחרת…"
 }

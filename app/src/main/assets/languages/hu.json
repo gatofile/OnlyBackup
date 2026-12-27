@@ -192,5 +192,17 @@
  "A sound could not be read": "Egy hangot nem sikerült beolvasni",
  "Sounds and settings need the permission to change system settings": "A hangokhoz és beállításokhoz rendszerbeállítás-módosítási engedély kell",
  "A setting could not be restored": "Egy beállítást nem sikerült visszaállítani",
- "Your backups and settings stay after the update.": "A mentéseid és beállításaid a frissítés után is megmaradnak."
+ "Your backups and settings stay after the update.": "A mentéseid és beállításaid a frissítés után is megmaradnak.",
+ "Set up": "Beállítás",
+ "Not now": "Most nem",
+ "A backup of your phone that stays on your phone.": "A telefonod biztonsági mentése, amely a telefonodon marad.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "A beállítás egy pillanat: az Android megkérdezi, mit menthet az OnlyBackup. Bármit elutasíthatsz.",
+ "Message backups": "Üzenetek mentése",
+ "SMS, MMS and blocked numbers": "SMS, MMS és letiltott számok",
+ "Add message backups?": "Hozzáadod az üzenetek mentését?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "Az OnlyBackup letölti az üzenetes változatot, és az Android erre telepíti. A mentéseid és beállításaid megmaradnak.\n\nA Google Play Protect letilthatja, mert olvasni tudja az üzeneteket.",
+ "Remove message backups?": "Eltávolítod az üzenetek mentését?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "Az OnlyBackup letölti az üzenetek nélküli változatot, és az Android erre telepíti.\n\nAz üzenetek többé nem kerülnek mentésre. Az üzeneteket tartalmazó mentések törlődnek, ahogy újabbak váltják fel őket.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "Ebben a mentésben üzenetek vannak. Visszaállításukhoz kapcsold be az üzenetek mentését a További beállításokban.",
+ "Getting the other version…": "A másik változat letöltése…"
 }

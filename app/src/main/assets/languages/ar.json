@@ -192,5 +192,17 @@
  "A sound could not be read": "تعذّرت قراءة صوت",
  "Sounds and settings need the permission to change system settings": "تحتاج الأصوات والإعدادات إلى إذن تغيير إعدادات النظام",
  "A setting could not be restored": "تعذّرت استعادة إعداد",
- "Your backups and settings stay after the update.": "تبقى نسخك وإعداداتك بعد التحديث."
+ "Your backups and settings stay after the update.": "تبقى نسخك وإعداداتك بعد التحديث.",
+ "Set up": "إعداد",
+ "Not now": "ليس الآن",
+ "A backup of your phone that stays on your phone.": "نسخة احتياطية لهاتفك تبقى على هاتفك.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "الإعداد يستغرق لحظة: سيسألك Android عمّا يمكن لـ OnlyBackup حفظه. يمكنك رفض أي منها.",
+ "Message backups": "نسخ الرسائل احتياطيًا",
+ "SMS, MMS and blocked numbers": "الرسائل النصية وMMS والأرقام المحظورة",
+ "Add message backups?": "إضافة نسخ الرسائل؟",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "ينزّل OnlyBackup إصدار الرسائل ويثبّته Android فوق هذا الإصدار. تبقى نسخك وإعداداتك.\n\nقد يحظره Google Play Protect لأنه يستطيع قراءة الرسائل.",
+ "Remove message backups?": "إزالة نسخ الرسائل؟",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "ينزّل OnlyBackup الإصدار الخالي من الرسائل ويثبّته Android فوق هذا الإصدار.\n\nلن تُنسخ الرسائل بعد الآن. تُحذف النسخ التي تحتوي على رسائل عندما تحل محلها نسخ أحدث.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "تحتوي هذه النسخة على رسائل. لاستعادتها، فعّل نسخ الرسائل احتياطيًا في المزيد من الإعدادات.",
+ "Getting the other version…": "جارٍ جلب الإصدار الآخر…"
 }

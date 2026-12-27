@@ -15,7 +15,7 @@ final class ProblemReport {
 
     static String details(Context context, String version, boolean betas, String errors) {
         StringBuilder granted = new StringBuilder();
-        for (Kind kind : Kind.values()) for (String permission : kind.permissions(false))
+        for (Kind kind : Kind.offered()) for (String permission : kind.permissions(false))
             granted.append(' ').append(kind.name()).append('=').append(context.checkSelfPermission(permission) == 0 ? "yes" : "no");
         return "OnlyBackup " + version +
             "\nPhone: " + Build.MANUFACTURER + " " + Build.MODEL +

@@ -9,10 +9,10 @@ nothing uploaded.
 
 - Photos, videos, music, documents and all other files in the phone's storage, also WhatsApp's media and its own local backups
 - Contacts with their photos, groups, own ringtones and "send to voicemail"
-- Blocked numbers, if you choose them (OnlyBackup is the default SMS app for a moment)
+- Blocked numbers, in the version with messages, if you choose them (OnlyBackup is the default SMS app for a moment)
 - The files of an SD card, with the photos, music and documents
 - Call history
-- SMS and MMS
+- SMS and MMS, in the version with messages
 - Calendar events and reminders
 - The installed apps (their APK files)
 - Wallpapers, ringtone and notification sounds, brightness and screen timeout
@@ -23,7 +23,12 @@ Without root no app can read what is inside other apps (logins, game progress, c
 passwords, or the phone's alarms. Restoring messages needs OnlyBackup to be the default SMS app for a moment.
 Android asks before it installs each restored app.
 
-Google Play Protect may refuse to install a downloaded app that can read text messages, as OnlyBackup can.
+## Two versions
+
+`OnlyBackup-<version>.apk` asks for nothing about messages. `OnlyBackup-<version>M….apk` also backs up text messages and
+blocked numbers. Switch **More settings → Message backups** on or off and the app downloads the other one and Android
+installs it over the first; backups and settings stay. Google Play Protect may refuse to install a downloaded app that
+can read text messages, as the message version can.
 
 ## Where the backups are
 

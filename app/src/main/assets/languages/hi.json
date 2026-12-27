@@ -192,5 +192,17 @@
  "A sound could not be read": "एक आवाज़ पढ़ी नहीं जा सकी",
  "Sounds and settings need the permission to change system settings": "आवाज़ों और सेटिंग के लिए सिस्टम सेटिंग बदलने की अनुमति चाहिए",
  "A setting could not be restored": "एक सेटिंग वापस नहीं लाई जा सकी",
- "Your backups and settings stay after the update.": "अपडेट के बाद भी आपके बैकअप और सेटिंग रहेंगे।"
+ "Your backups and settings stay after the update.": "अपडेट के बाद भी आपके बैकअप और सेटिंग रहेंगे।",
+ "Set up": "सेट अप करें",
+ "Not now": "अभी नहीं",
+ "A backup of your phone that stays on your phone.": "आपके फ़ोन का बैकअप, जो आपके फ़ोन में ही रहता है।",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "सेट अप में थोड़ा समय लगता है: Android पूछेगा कि OnlyBackup क्या सेव कर सकता है। आप किसी को भी मना कर सकते हैं।",
+ "Message backups": "संदेश बैकअप",
+ "SMS, MMS and blocked numbers": "SMS, MMS और ब्लॉक किए गए नंबर",
+ "Add message backups?": "संदेश बैकअप जोड़ें?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup अपना संदेश वाला संस्करण डाउनलोड करता है और Android उसे इसके ऊपर इंस्टॉल करता है। आपके बैकअप और सेटिंग बने रहते हैं।\n\nGoogle Play Protect इसे रोक सकता है, क्योंकि यह संदेश पढ़ सकता है।",
+ "Remove message backups?": "संदेश बैकअप हटाएँ?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup बिना संदेश वाला संस्करण डाउनलोड करता है और Android उसे इसके ऊपर इंस्टॉल करता है।\n\nअब संदेशों का बैकअप नहीं होगा। संदेश वाले बैकअप, नए बैकअप आने पर हटा दिए जाते हैं।",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "इस बैकअप में संदेश हैं। उन्हें वापस लाने के लिए और सेटिंग में संदेश बैकअप चालू करें।",
+ "Getting the other version…": "दूसरा संस्करण लाया जा रहा है…"
 }

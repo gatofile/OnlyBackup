@@ -192,5 +192,17 @@
  "A sound could not be read": "Не удалось прочитать звук",
  "Sounds and settings need the permission to change system settings": "Для звуков и настроек нужно разрешение менять системные настройки",
  "A setting could not be restored": "Не удалось восстановить настройку",
- "Your backups and settings stay after the update.": "Копии и настройки сохранятся после обновления."
+ "Your backups and settings stay after the update.": "Копии и настройки сохранятся после обновления.",
+ "Set up": "Настроить",
+ "Not now": "Не сейчас",
+ "A backup of your phone that stays on your phone.": "Резервная копия телефона, которая остаётся на телефоне.",
+ "Setting up takes a moment: Android asks what OnlyBackup may save. You can say no to any of it.": "Настройка займёт немного времени: Android спросит, что может сохранять OnlyBackup. Можно отказать в любом пункте.",
+ "Message backups": "Копии сообщений",
+ "SMS, MMS and blocked numbers": "SMS, MMS и заблокированные номера",
+ "Add message backups?": "Добавить копии сообщений?",
+ "OnlyBackup downloads its message version and Android installs it over this one. Your backups and settings stay.\n\nGoogle Play Protect may block it, because it can read messages.": "OnlyBackup скачает версию с сообщениями, и Android установит её поверх этой. Копии и настройки сохранятся.\n\nGoogle Play Защита может её заблокировать, потому что она может читать сообщения.",
+ "Remove message backups?": "Убрать копии сообщений?",
+ "OnlyBackup downloads its version without messages and Android installs it over this one.\n\nMessages are no longer backed up. Backups with messages are deleted as newer backups replace them.": "OnlyBackup скачает версию без сообщений, и Android установит её поверх этой.\n\nСообщения больше не сохраняются. Копии с сообщениями удаляются по мере замены более новыми.",
+ "This backup has messages. To restore them, switch on Message backups in More settings.": "В этой копии есть сообщения. Чтобы восстановить их, включите копии сообщений в разделе «Другие настройки».",
+ "Getting the other version…": "Загружается другая версия…"
 }

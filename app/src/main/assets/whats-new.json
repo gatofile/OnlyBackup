@@ -1,5 +1,12 @@
 [
  {
+  "tag_name": "v1.0.20261227.005b",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-27T10:25:05Z",
+  "body": "• Two versions now: 005b has nothing to do with messages, 005Mb also backs up SMS, MMS and blocked numbers\n• Switch More settings → Message backups and the app changes to the other version by itself (Android asks you to install it)\n• New first screen: a calm welcome, and Android only asks its questions after you tap \"Set up\"\n• Coming from 004b: you get 005b. Switch Message backups on to keep backing up messages"
+ },
+ {
   "tag_name": "v1.0.20261227.004b",
   "draft": false,
   "prerelease": true,

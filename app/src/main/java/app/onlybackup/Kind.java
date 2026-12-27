@@ -2,6 +2,9 @@ package app.onlybackup;
 
 import android.Manifest;
 import android.os.Build;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** What can go into a backup. */
 enum Kind {
@@ -23,6 +26,13 @@ enum Kind {
     Kind(String title, String summary, int icon) { this(title, summary, icon, null, null); }
     Kind(String title, String summary, int icon, String read, String write) {
         this.title = title; this.summary = summary; this.icon = icon; this.read = read; this.write = write;
+    }
+
+    /** What this version of OnlyBackup can do: messages and blocked numbers need the message version. */
+    static List<Kind> offered() {
+        List<Kind> kinds = new ArrayList<>(Arrays.asList(values()));
+        if (!BuildConfig.MESSAGES) { kinds.remove(BLOCKED); kinds.remove(MESSAGES); }
+        return kinds;
     }
 
     boolean isFiles() { return ordinal() <= FILES.ordinal(); }

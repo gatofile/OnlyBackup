@@ -21,20 +21,25 @@ import java.util.*;
 /**
  * A real backup and restore on a real Android: puts things on the phone, saves them, removes them, puts them
  * back and looks. scripts/device-test.sh gives the permissions first and makes the app the default SMS app.
+ * With "-e screens true" it only looks at the first opening, as on the version without messages.
  */
 public final class SmokeInstrumentation extends Instrumentation {
     private Context app;
     private ContentResolver resolver;
+    private boolean screensOnly;
 
-    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments); start(); }
+    @Override public void onCreate(Bundle arguments) { super.onCreate(arguments); screensOnly = "true".equals(arguments.getString("screens")); start(); }
 
     @Override public void onStart() {
         Bundle result = new Bundle();
         try {
             app = getTargetContext();
             resolver = app.getContentResolver();
-            backupAndRestore();
-            screens();
+            if (screensOnly) firstOpening();
+            else {
+                backupAndRestore();
+                screens();
+            }
             result.putString("stream", "\nmemory card: " + (Backups.card(app) != null) + "\nPASS\n");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable failed) {
@@ -207,9 +212,26 @@ public final class SmokeInstrumentation extends Instrumentation {
         return total;
     }
 
+    /** The version without messages, opened for the first time: the welcome screen, and nothing asked before a tap. */
+    private void firstOpening() throws Exception {
+        check(!Kind.offered().contains(Kind.MESSAGES) && !Kind.offered().contains(Kind.BLOCKED), "messages offered");
+        String[] requested = app.getPackageManager().getPackageInfo(app.getPackageName(),
+            android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions;
+        for (String permission : requested) check(!permission.contains("SMS"), "asks for " + permission);
+        Activity activity = startActivitySync(new Intent(app, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        picture("welcome");
+        tap(activity, "onlybackup-later");
+        picture("plain-home");
+        tap(activity, "onlybackup-settings");
+        tap(activity, "onlybackup-more");
+        picture("plain-more");
+    }
+
     /** Pictures of the app, for a person to look at. */
     private void screens() throws Exception {
         Activity activity = startActivitySync(new Intent(app, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        // Unless "Not now" was tapped before the change to this version.
+        if (!Choices.saved(app).getBoolean("setup", false)) tap(activity, "onlybackup-later");
         picture("home");
         for (String[] step : new String[][]{{"onlybackup-settings", "settings"}, {"onlybackup-more", "more"}}) {
             tap(activity, step[0]);
