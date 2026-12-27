@@ -85,13 +85,36 @@ def rows(uri, where=""):
     return len(re.findall(r"^Row:", found, re.M))
 
 
-# What the tests before this one left on the phone, besides the messages added here.
+CONTACTS = "content://com.android.contacts/raw_contacts?caller_is_syncadapter=true"
+CALENDARS = "content://com.android.calendar/calendars?caller_is_syncadapter=true&account_name=uitest&account_type=LOCAL"
+# What is looked for, and how to delete it all as its owner could.
 OTHERS = {
-    "contacts": ("content://com.android.contacts/data", "data1='Ada Smoke'",
-                 "content://com.android.contacts/raw_contacts?caller_is_syncadapter=true"),
-    "calls": ("content://call_log/calls", "duration=42", "content://call_log/calls"),
-    "calendar": ("content://com.android.calendar/events", "title='Smoke party' AND deleted=0", "content://com.android.calendar/events"),
+    "contacts": ("content://com.android.contacts/data", "data1='Uitest Person'", CONTACTS),
+    "calls": ("content://call_log/calls", "duration=77", "content://call_log/calls"),
+    "calendar": ("content://com.android.calendar/events", "title='Uitest party' AND deleted=0", "content://com.android.calendar/events"),
 }
+
+
+def insert(uri, *values):
+    shell(f"content insert --uri '{uri}' " + " ".join(f"--bind '{value}'" for value in values))
+
+
+def last_id(uri):
+    return max(map(int, re.findall(r"_id=(\d+)", shell(f"content query --uri '{uri}' --projection _id"))))
+
+
+def add_others():
+    for _, _, everything in OTHERS.values():
+        shell(f"content delete --uri '{everything}'")
+    insert("content://com.android.contacts/raw_contacts", "account_name:n:", "account_type:n:")
+    raw = last_id("content://com.android.contacts/raw_contacts")
+    insert("content://com.android.contacts/data", f"raw_contact_id:i:{raw}",
+           "mimetype:s:vnd.android.cursor.item/name", "data1:s:Uitest Person")
+    insert("content://call_log/calls", "number:s:+351910000001", "type:i:1", "date:l:1700000000000", "duration:i:77")
+    insert(CALENDARS, "account_name:s:uitest", "account_type:s:LOCAL", "name:s:Uitest", "calendar_displayName:s:Uitest",
+           "calendar_access_level:i:700", "ownerAccount:s:uitest")
+    insert("content://com.android.calendar/events", f"calendar_id:i:{last_id('content://com.android.calendar/calendars')}",
+           "title:s:Uitest party", "dtstart:l:1800000000000", "dtend:l:1800000360000", "eventTimezone:s:UTC")
 
 
 def others():
@@ -136,6 +159,7 @@ seeded = messages()
 assert len(seeded) == 3, f"could not add messages: {seeded}"
 shell("mkdir -p /sdcard/DCIM/Camera && echo picture > /sdcard/DCIM/Camera/ui-smoke.jpg")
 
+add_others()
 before = others()
 print("on the phone:", before, flush=True)
 assert all(before.values()), f"nothing to lose and get back: {before}"
