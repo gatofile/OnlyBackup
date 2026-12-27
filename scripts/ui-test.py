@@ -277,7 +277,7 @@ assert all(after.values()), f"not restored: {after}"
 # And the messaging app shows them.
 shell(f"monkey -p {usual} -c android.intent.category.LAUNCHER 1")
 for _ in range(4):
-    tap("Use without an account|Use without account|Got it|Not now|Skip|No thanks|Done|OK", 4, optional=True)
+    tap("Use Messages without an account|Use without an account|Use without account|Got it|Not now|Skip|No thanks|Done|OK", 4, optional=True)
 shown = find(".*smoke (received|sent|other).*", 30)
 picture("messaging-app")
 assert shown, f"the messaging app does not show the restored messages: {words()}"
