@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s lại là ứng dụng tin nhắn của bạn",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Để khôi phục âm thanh, độ sáng và thời gian chờ màn hình, hãy cho phép OnlyBackup thay đổi cài đặt hệ thống. Việc khôi phục tiếp tục khi bạn quay lại.",
  "Not the default SMS app": "Không phải ứng dụng SMS mặc định",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Nếu không, không thể khôi phục tin nhắn, cũng không thể đọc hay khôi phục số bị chặn.\n\nVới ứng dụng tải về, Android có thể yêu cầu trước: mở cài đặt ứng dụng, chạm vào ba chấm, cho phép cài đặt bị hạn chế rồi thử lại."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Nếu không, không thể khôi phục tin nhắn, cũng không thể đọc hay khôi phục số bị chặn.\n\nVới ứng dụng tải về, Android có thể yêu cầu trước: mở cài đặt ứng dụng, chạm vào ba chấm, cho phép cài đặt bị hạn chế rồi thử lại.",
+ "Already on this phone, so not restored:": "Đã có trên điện thoại nên không khôi phục:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Nếu bạn đã xóa một số mục, có lẽ chúng vẫn nằm trong thùng rác của ứng dụng hiển thị chúng. Hãy khôi phục từ đó.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Ứng dụng chưa được cài: %s. Chạm vào Cài đặt ứng dụng; Android sẽ hỏi từng cái.",
+ "Nothing was restored.": "Không có gì được khôi phục.",
+ "A reminder could not be restored": "Không khôi phục được một lời nhắc",
+ "If Android greys that out, first allow restricted settings in the app settings": "Nếu mục đó bị mờ, trước hết hãy cho phép cài đặt bị hạn chế trong cài đặt ứng dụng",
+ "A sound is not on this phone; restore Music and audio too": "Một âm thanh không có trên điện thoại này; hãy khôi phục cả Nhạc và âm thanh",
+ "Not restored, as Android did not allow it": "Không khôi phục vì Android không cho phép",
+ "Not installed: allow OnlyBackup to install apps first": "Chưa cài: trước hết hãy cho phép OnlyBackup cài ứng dụng",
+ "It does not work on this kind of phone.": "Ứng dụng không chạy trên loại điện thoại này.",
+ "Another version of it, signed differently, is installed.": "Đã cài một phiên bản khác có chữ ký khác.",
+ "There is not enough space.": "Không đủ dung lượng.",
+ "The phone or Play Protect blocked it.": "Điện thoại hoặc Play Protect đã chặn.",
+ "The saved copy is damaged or incomplete.": "Bản đã lưu bị hỏng hoặc không đầy đủ.",
+ "Android did not say why.": "Android không cho biết lý do."
 }

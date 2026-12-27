@@ -12,6 +12,8 @@ final class Job implements Store.Cancel {
     /** Why it stopped as a whole, or null. */
     volatile String failure;
     final Map<Kind, Integer> counts = Collections.synchronizedMap(new EnumMap<>(Kind.class));
+    /** What a restore left alone because the phone has it. */
+    final Map<Kind, Integer> already = Collections.synchronizedMap(new EnumMap<>(Kind.class));
     final List<String> problems = Collections.synchronizedList(new ArrayList<>());
     volatile String id;
 
@@ -24,6 +26,8 @@ final class Job implements Store.Cancel {
     void start(String step, int total) { this.step = step; this.done = 0; this.total = total; }
 
     void count(Kind kind) { counts.merge(kind, 1, Integer::sum); }
+
+    void skip(Kind kind) { already.merge(kind, 1, Integer::sum); }
 
     /** One thing that did not work; the rest goes on. No names of files or people in the log. */
     void problem(Kind kind, String what, Exception error) {

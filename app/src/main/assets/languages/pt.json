@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s voltou a ser a tua app de mensagens",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para repor sons, brilho e tempo limite do ecrã, permite que o OnlyBackup altere as definições do sistema. O restauro continua quando voltares.",
  "Not the default SMS app": "Não é a app de SMS predefinida",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sem isso não é possível repor as mensagens, nem ler ou repor os números bloqueados.\n\nNuma app transferida, o Android pode querer primeiro isto: abre as definições da app, toca nos três pontos, permite as definições restritas e tenta de novo."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sem isso não é possível repor as mensagens, nem ler ou repor os números bloqueados.\n\nNuma app transferida, o Android pode querer primeiro isto: abre as definições da app, toca nos três pontos, permite as definições restritas e tenta de novo.",
+ "Already on this phone, so not restored:": "Já está neste telemóvel, por isso não foi reposto:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Se apagaste alguns destes, provavelmente ainda estão no lixo da app que os mostra. Repõe-nos a partir daí.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Apps ainda não instaladas: %s. Toca em Instalar apps; o Android pergunta por cada uma.",
+ "Nothing was restored.": "Nada foi reposto.",
+ "A reminder could not be restored": "Não foi possível repor um lembrete",
+ "If Android greys that out, first allow restricted settings in the app settings": "Se estiver a cinzento, permite primeiro as definições restritas nas definições da app",
+ "A sound is not on this phone; restore Music and audio too": "Um som não está neste telemóvel; repõe também Música e áudio",
+ "Not restored, as Android did not allow it": "Não reposto, porque o Android não permitiu",
+ "Not installed: allow OnlyBackup to install apps first": "Não instalada: permite primeiro que o OnlyBackup instale apps",
+ "It does not work on this kind of phone.": "Não funciona neste tipo de telemóvel.",
+ "Another version of it, signed differently, is installed.": "Está instalada outra versão com uma assinatura diferente.",
+ "There is not enough space.": "Não há espaço suficiente.",
+ "The phone or Play Protect blocked it.": "O telemóvel ou o Play Protect bloqueou-a.",
+ "The saved copy is damaged or incomplete.": "A cópia guardada está danificada ou incompleta.",
+ "Android did not say why.": "O Android não disse porquê."
 }

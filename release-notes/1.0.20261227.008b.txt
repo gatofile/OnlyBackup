@@ -1,0 +1,5 @@
+• After a restore you now see what was not restored and why: already on the phone (check the recycle bin), not allowed, or failed
+• Messages that a phone marks as deleted but keeps in a recycle bin should now be restored (not yet tried on Xiaomi)
+• Installing apps from a backup goes on after Android's permission screen, and says why an app could not be installed
+• Fixed: a missing ringtone was skipped silently, and a refused call counted as restored
+• The result of a restore stays on screen even if Android closes the app

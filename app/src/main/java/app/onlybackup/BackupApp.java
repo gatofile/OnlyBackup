@@ -17,6 +17,7 @@ public final class BackupApp extends Application {
         NotificationChannel channel = new NotificationChannel(CHANNEL, Texts.t("Backups"), NotificationManager.IMPORTANCE_LOW);
         getSystemService(NotificationManager.class).createNotificationChannel(channel);
         AutoBackup.schedule(this);
+        if (job == null) job = LastRestore.load(this);
     }
 
     static boolean busy() { Job now = job; return now != null && !now.finished; }

@@ -81,7 +81,10 @@ final class PhoneSettings {
         List<String> lines = Store.lines(new File(folder, LIST));
         job.start("Restoring phone settings…", lines.size());
         boolean may = Settings.System.canWrite(context);
-        if (!may) job.problem(Kind.SETTINGS, "Sounds and settings need the permission to change system settings", null);
+        if (!may) {
+            job.problem(Kind.SETTINGS, "Sounds and settings need the permission to change system settings", null);
+            job.problem(Kind.SETTINGS, "If Android greys that out, first allow restricted settings in the app settings", null);
+        }
         for (String line : lines) {
             job.check(); job.done++;
             try {
@@ -93,7 +96,10 @@ final class PhoneSettings {
                 } else if (!may) continue;
                 else if (entry.has("sound")) {
                     Uri sound = sound(context, entry.getInt("sound"), entry.getString("title"));
-                    if (sound == null) continue;
+                    if (sound == null) {
+                        job.problem(Kind.SETTINGS, "A sound is not on this phone; restore Music and audio too", null);
+                        continue;
+                    }
                     RingtoneManager.setActualDefaultRingtoneUri(context, entry.getInt("sound"), sound);
                 } else if (Arrays.asList(SYSTEM).contains(entry.getString("setting"))) {
                     Settings.System.putString(context.getContentResolver(), entry.getString("setting"), entry.getString("value"));

@@ -28,7 +28,7 @@ ROOT = ""
 
 
 def shell(command, check=True):
-    if "content://call_log" in command:
+    if "content://call_log" in command or "blockednumber" in command:
         command = ROOT + command
     return adb("shell", command, check=check)
 
@@ -99,6 +99,7 @@ CALENDARS = "content://com.android.calendar/calendars?caller_is_syncadapter=true
 OTHERS = {
     "contacts": ("content://com.android.contacts/data", "data1='Uitest Person'", CONTACTS),
     "calls": ("content://call_log/calls", "duration=77", "content://call_log/calls"),
+    "blocked": ("content://com.android.blockednumber/blocked", "", ""),
     "calendar": ("content://com.android.calendar/events", "title='Uitest party' AND deleted=0",
                  "content://com.android.calendar/events"),
 }
@@ -114,7 +115,12 @@ def last_id(uri):
     return max(map(int, re.findall(r"_id=(\d+)", shell(f"content query --uri '{uri}' --projection _id"))))
 
 
+BLOCKED = "content://com.android.blockednumber/blocked"
+
+
 def delete_others():
+    for number in re.findall(r"_id=(\d+)", shell(f"content query --uri {BLOCKED} --projection _id")):
+        shell(f"content delete --uri {BLOCKED}/{number}")
     shell(f"content delete --uri '{CONTACTS}'")
     shell("content delete --uri content://call_log/calls")
     # Events are only really deleted one by one, as the calendar's own owner.
@@ -132,6 +138,7 @@ def add_others():
     raw = last_id("content://com.android.contacts/raw_contacts")
     insert("content://com.android.contacts/data", f"raw_contact_id:i:{raw}",
            "mimetype:s:vnd.android.cursor.item/name", "data1:s:Uitest Person")
+    insert(BLOCKED, "original_number:s:+351910000009")
     insert("content://call_log/calls", "number:s:+351910000001", "type:i:1", "date:l:1700000000000", "duration:i:77")
     insert(CALENDARS, "account_name:s:uitest", "account_type:s:LOCAL", "name:s:Uitest", "calendar_displayName:s:Uitest",
            "calendar_access_level:i:700", "ownerAccount:s:uitest")
@@ -141,6 +148,40 @@ def add_others():
 
 def others():
     return {name: rows(uri, where) for name, (uri, where, _) in OTHERS.items()}
+
+
+def see(pattern, wait=20):
+    """Scrolls the screen until it shows this."""
+    end = time.time() + wait
+    while True:
+        for _ in range(5):
+            if find(pattern, 1):
+                return True
+            shell("input swipe 500 1700 500 800 300")
+            time.sleep(1)
+        for _ in range(6):
+            shell("input swipe 500 800 500 1900 200")
+        if time.time() > end:
+            return False
+
+
+def take_the_messages():
+    """Android's own question, then the pop-up's way back."""
+    tap("Continue", 10)
+    tap("OnlyBackup", 15, last=True)
+    tap("Set as default|Set default|Yes", 10, optional=True)
+
+
+def give_back():
+    tap("Switch back( to .*)?", last=True)
+    end = time.time() + 40
+    while holder() != usual and time.time() < end:
+        time.sleep(1)
+    assert holder() == usual, f"the messaging app is {holder()!r}, not {usual!r}"
+    if not shell(f"pidof {APP}", check=False):
+        # Everything is done by now, so this is told and does not fail the test.
+        print("note: Android closed OnlyBackup while it gave the messages back", flush=True)
+        shell(f"am start -W -n {APP}/.MainActivity")
 
 
 def holder():
@@ -168,6 +209,10 @@ usual = holder()
 print("messaging app:", usual, flush=True)
 assert usual and usual != APP, "no usual messaging app"
 
+# The test package is the installed app that goes into the backup.
+if "package:app.onlybackup.test" not in shell("pm list packages app.onlybackup.test"):
+    adb("install", sys.argv[1].replace("apk/messages/debug/app-messages-debug.apk",
+                                       "apk/androidTest/messages/debug/app-messages-debug-androidTest.apk"))
 # A fresh install with nothing allowed, as on a phone.
 adb("uninstall", APP, check=False)
 shell("rm -rf /sdcard/OnlyBackup")
@@ -201,14 +246,22 @@ picture("home")
 
 tap("Back up now")
 picture("choose")
+# Blocked numbers are off until chosen, and need OnlyBackup to be the SMS app for a moment.
+tap("Blocked numbers")
 tap("Start")
-answer_android("Backup finished|Default SMS app", 120)
-tap("Skip these", 3, optional=True)
-assert find("Backup finished", 120), f"no backup: {words()}"
+answer_android("Default SMS app", 60)
+take_the_messages()
+assert find("Switch your messaging app back", 120), f"no backup: {words()}"
 picture("backed-up")
 report = "\n".join(words())
-assert "Text messages: 3" in report, f"the messages are not in the backup: {report}"
-tap("OK")
+give_back()
+if see("Backup finished", 5):
+    report = "\n".join(words())
+    assert "Text messages: 3" in report and "Blocked numbers: 1" in report, f"the backup is missing something: {report}"
+    tap("OK")
+# An installed app that will have to come back.
+assert "package:app.onlybackup.test" in shell("pm list packages app.onlybackup.test")
+adb("uninstall", "app.onlybackup.test")
 
 # The person deletes every message.
 shell("content delete --uri content://sms")
@@ -255,24 +308,33 @@ if tap("Allow", 8, optional=True):
 assert find("Switch your messaging app back", 180), f"the restore did not finish: {words()}"
 picture("pop-up")
 assert messages() == seeded, f"messages after the restore: {messages()}"
-held = [line.strip() for line in shell(f"dumpsys package {APP}").splitlines() if "GRANTED_BY_ROLE" in line]
-print("held only as the SMS app:", held, flush=True)
-tap("Switch back( to .*)?", last=True)
-end = time.time() + 40
-while holder() != usual and time.time() < end:
-    time.sleep(1)
-assert holder() == usual, f"the messaging app is {holder()!r}, not {usual!r}"
-if not shell(f"pidof {APP}", check=False):
-    # Everything is back by now, so this is told and does not fail the test.
-    print("note: Android closed OnlyBackup while it gave the messages back", flush=True)
-    shell(f"am start -W -n {APP}/.MainActivity")
+give_back()
 
-assert find("Restore finished|Back up now", 20), f"no result: {words()}"
+assert see("Restore finished"), f"no result: {words()}"
 picture("restored")
-print("result:", words()[:30], flush=True)
 assert shell("ls /sdcard/DCIM/Camera/ui-smoke.jpg", check=False).endswith("ui-smoke.jpg"), "the photo did not come back"
 after = others()
 assert all(after.values()), f"not restored: {after}"
+# What was left alone is said, and the result is still there when the app was closed.
+assert see("Already on this phone, so not restored:.*"), f"nothing says what was left alone: {words()}"
+shell(f"am force-stop {APP}")
+shell(f"am start -W -n {APP}/.MainActivity")
+assert see("Restore finished"), f"the result was lost: {words()}"
+
+# The app that was uninstalled: it is said to be missing, and installs.
+assert see("Apps not installed yet: .*"), f"nothing says an app is missing: {words()}"
+assert see("Install apps")
+tap("Install apps")
+tap("Install all missing")
+if tap("Allow from this source", 10, optional=True):
+    shell("input keyevent BACK")
+tap("Install|Install anyway", 30, last=True)
+end = time.time() + 60
+while "package:app.onlybackup.test" not in shell("pm list packages app.onlybackup.test") and time.time() < end:
+    tap("Install anyway|OK", 2, optional=True)
+picture("app-installed")
+assert "package:app.onlybackup.test" in shell("pm list packages app.onlybackup.test"), f"the app was not installed: {words()}"
+tap("Done", 3, optional=True)
 
 # And the messaging app shows them.
 shell(f"monkey -p {usual} -c android.intent.category.LAUNCHER 1")

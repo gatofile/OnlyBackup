@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s è di nuovo la tua app dei messaggi",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Per ripristinare suoni, luminosità e spegnimento schermo, consenti a OnlyBackup di modificare le impostazioni di sistema. Il ripristino continua quando torni.",
  "Not the default SMS app": "Non è l’app SMS predefinita",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Senza, non si possono ripristinare gli SMS, né leggere o ripristinare i numeri bloccati.\n\nPer un’app scaricata, Android può prima richiedere questo: apri le impostazioni dell’app, tocca i tre puntini, consenti le impostazioni con restrizioni e riprova."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Senza, non si possono ripristinare gli SMS, né leggere o ripristinare i numeri bloccati.\n\nPer un’app scaricata, Android può prima richiedere questo: apri le impostazioni dell’app, tocca i tre puntini, consenti le impostazioni con restrizioni e riprova.",
+ "Already on this phone, so not restored:": "Già sul telefono, quindi non ripristinato:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Se ne hai eliminati, probabilmente sono ancora nel cestino dell’app che li mostra. Ripristinali da lì.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "App non ancora installate: %s. Tocca Installa app; Android chiede per ognuna.",
+ "Nothing was restored.": "Non è stato ripristinato nulla.",
+ "A reminder could not be restored": "Impossibile ripristinare un promemoria",
+ "If Android greys that out, first allow restricted settings in the app settings": "Se è in grigio, consenti prima le impostazioni con restrizioni nelle impostazioni dell’app",
+ "A sound is not on this phone; restore Music and audio too": "Un suono non è su questo telefono; ripristina anche Musica e audio",
+ "Not restored, as Android did not allow it": "Non ripristinato, perché Android non l’ha consentito",
+ "Not installed: allow OnlyBackup to install apps first": "Non installata: consenti prima a OnlyBackup di installare app",
+ "It does not work on this kind of phone.": "Non funziona su questo tipo di telefono.",
+ "Another version of it, signed differently, is installed.": "È installata un’altra versione con firma diversa.",
+ "There is not enough space.": "Spazio insufficiente.",
+ "The phone or Play Protect blocked it.": "Il telefono o Play Protect l’ha bloccata.",
+ "The saved copy is damaged or incomplete.": "La copia salvata è danneggiata o incompleta.",
+ "Android did not say why.": "Android non ha detto perché."
 }

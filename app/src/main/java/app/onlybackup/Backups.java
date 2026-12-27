@@ -58,7 +58,9 @@ final class Backups {
             EventLog.w("OnlyBackup", job.restoring ? "Restore failed" : "Backup failed", error);
             job.failure = free() < 100L << 20 ? "The phone is out of space" : "Something went wrong. Report a problem in the settings.";
         }
-        EventLog.add("Job", (job.restoring ? "restore " : "backup ") + (job.failure == null ? "done " : "stopped: " + job.failure + " ") + job.counts);
+        EventLog.add("Job", (job.restoring ? "restore " : "backup ") + (job.failure == null ? "done " : "stopped: " + job.failure + " ") + job.counts +
+            (job.restoring ? " already there " + job.already + ", problems " + job.problems.size() : ""));
+        if (job.restoring) LastRestore.save(context, job);
     }
 
     static long free() {
@@ -217,7 +219,7 @@ final class Backups {
                 try {
                     String hash = file.getString("h");
                     File target = SharedFiles.place(store, SharedFiles.target(SharedFiles.base(phone(), card, file.optString("v")), path), file.getLong("s"), hash, job);
-                    if (target == null) continue;
+                    if (target == null) { job.skip(Kind.values()[type]); continue; }
                     store.restore(hash, target, job);
                     target.setLastModified(file.getLong("t"));
                     added.add(target.getPath());

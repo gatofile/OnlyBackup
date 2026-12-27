@@ -149,6 +149,19 @@ public final class SmokeInstrumentation extends Instrumentation {
         from.put("address", "+351910000001"); from.put("type", 137); from.put("charset", 106);
         resolver.insert(Uri.parse("content://mms/" + mmsId + "/addr"), from);
 
+        // Phone settings: a sound of its own, two settings and a wallpaper.
+        Files.createDirectories(file("Ringtones").toPath());
+        Files.write(file("Ringtones/smoketone.wav").toPath(), tone());
+        final Uri[] tone = {null};
+        java.util.concurrent.CountDownLatch scanned = new java.util.concurrent.CountDownLatch(1);
+        android.media.MediaScannerConnection.scanFile(app, new String[]{file("Ringtones/smoketone.wav").getPath()}, null,
+            (path, uri) -> { tone[0] = uri; scanned.countDown(); });
+        check(scanned.await(30, java.util.concurrent.TimeUnit.SECONDS) && tone[0] != null, "the tone was not scanned");
+        android.media.RingtoneManager.setActualDefaultRingtoneUri(app, android.media.RingtoneManager.TYPE_NOTIFICATION, tone[0]);
+        setting("screen_brightness", "77");
+        setting("screen_off_timeout", "120000");
+        wallpaper(0xffff0000);
+
         Job backup = run(false, null);
         for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.BLOCKED, Kind.MESSAGES, Kind.CALENDAR, Kind.SETTINGS})
             check(of(backup, kind) > 0, "nothing saved for " + kind);
@@ -172,7 +185,23 @@ public final class SmokeInstrumentation extends Instrumentation {
         resolver.delete(Uri.parse("content://sms"), null, null);
         resolver.delete(Uri.parse("content://mms"), null, null);
 
+        setting("screen_brightness", "200");
+        setting("screen_off_timeout", "30000");
+        android.media.RingtoneManager.setActualDefaultRingtoneUri(app, android.media.RingtoneManager.TYPE_NOTIFICATION, null);
+        file("Ringtones/smoketone.wav").delete();
+        wallpaper(0xff0000ff);
+
         Job restore = run(true, backup.id);
+        check("77".equals(android.provider.Settings.System.getString(resolver, "screen_brightness")), "brightness");
+        check("120000".equals(android.provider.Settings.System.getString(resolver, "screen_off_timeout")), "screen timeout");
+        Uri sound = android.media.RingtoneManager.getActualDefaultRingtoneUri(app, android.media.RingtoneManager.TYPE_NOTIFICATION);
+        check(sound != null && "smoketone".equals(PhoneSettings.title(app, sound)), "notification sound: " + sound);
+        try (android.os.ParcelFileDescriptor picture = android.app.WallpaperManager.getInstance(app)
+                .getWallpaperFile(android.app.WallpaperManager.FLAG_SYSTEM)) {
+            int colour = android.graphics.BitmapFactory.decodeFileDescriptor(picture.getFileDescriptor()).getPixel(5, 5);
+            check(android.graphics.Color.red(colour) > 200 && android.graphics.Color.blue(colour) < 60, "wallpaper: " + Integer.toHexString(colour));
+        }
+        check(count(CalendarContract.Reminders.CONTENT_URI, "minutes=15") >= 1, "reminder");
         check(new String(Files.readAllBytes(file("DCIM/Camera/smoke.jpg").toPath()), StandardCharsets.UTF_8).equals("a picture"), "photo");
         check(file("Music/smoke.mp3").isFile(), "music");
         check(file("Documents/smoke notes (restored).txt").isFile(), "a changed file must be kept, and the old one put beside it");
@@ -202,6 +231,32 @@ public final class SmokeInstrumentation extends Instrumentation {
         Job again = run(true, backup.id);
         for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.BLOCKED, Kind.MESSAGES, Kind.CALENDAR})
             check(of(again, kind) == 0, "restored twice: " + kind + " " + of(again, kind));
+        // And it says what it left alone.
+        for (Kind kind : new Kind[]{Kind.PHOTOS, Kind.MUSIC, Kind.FILES, Kind.CONTACTS, Kind.CALLS, Kind.BLOCKED, Kind.MESSAGES, Kind.CALENDAR})
+            check(again.already.getOrDefault(kind, 0) > 0, "nothing said to be there already for " + kind);
+        Job kept = LastRestore.load(app);
+        check(kept != null && kept.already.equals(again.already), "the result is not kept");
+        LastRestore.forget(app);
+    }
+
+    private void setting(String name, String value) throws Exception {
+        android.provider.Settings.System.putString(resolver, name, value);
+    }
+
+    private void wallpaper(int colour) throws Exception {
+        Bitmap picture = Bitmap.createBitmap(1080, 2400, Bitmap.Config.ARGB_8888);
+        picture.eraseColor(colour);
+        android.app.WallpaperManager.getInstance(app).setBitmap(picture, null, true, android.app.WallpaperManager.FLAG_SYSTEM);
+        Thread.sleep(3000);
+    }
+
+    /** A second of silence as a WAV file. */
+    private static byte[] tone() {
+        java.nio.ByteBuffer wav = java.nio.ByteBuffer.allocate(44 + 16000).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        wav.put("RIFF".getBytes(StandardCharsets.US_ASCII)).putInt(36 + 16000).put("WAVEfmt ".getBytes(StandardCharsets.US_ASCII))
+            .putInt(16).putShort((short)1).putShort((short)1).putInt(8000).putInt(16000).putShort((short)2).putShort((short)16)
+            .put("data".getBytes(StandardCharsets.US_ASCII)).putInt(16000);
+        return wav.array();
     }
 
     private static long size(File file) {

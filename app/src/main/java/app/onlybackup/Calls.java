@@ -46,11 +46,11 @@ final class Calls {
             job.check(); job.done++;
             try {
                 JSONObject call = new JSONObject(line);
-                if (!present.add(key(call))) continue;
+                if (!present.add(key(call))) { job.skip(Kind.CALLS); continue; }
                 ContentValues values = Rows.values(call, COLUMNS);
                 // Old calls must not show up as missed again.
                 values.put(CallLog.Calls.NEW, 0);
-                context.getContentResolver().insert(CallLog.Calls.CONTENT_URI, values);
+                if (context.getContentResolver().insert(CallLog.Calls.CONTENT_URI, values) == null) throw new IOException("Refused");
                 job.count(Kind.CALLS);
             } catch (Exception error) { job.problem(Kind.CALLS, "A call could not be restored", error); }
         }

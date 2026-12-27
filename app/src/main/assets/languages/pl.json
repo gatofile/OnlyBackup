@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s znów jest Twoją aplikacją do wiadomości",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Aby przywrócić dźwięki, jasność i czas wygaszania ekranu, pozwól OnlyBackup zmieniać ustawienia systemu. Przywracanie będzie kontynuowane po powrocie.",
  "Not the default SMS app": "To nie domyślna aplikacja SMS",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bez tego nie można przywrócić SMS-ów ani odczytać czy przywrócić zablokowanych numerów.\n\nW przypadku pobranej aplikacji Android może najpierw wymagać: otwórz ustawienia aplikacji, dotknij trzech kropek, zezwól na ustawienia z ograniczeniami i spróbuj ponownie."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bez tego nie można przywrócić SMS-ów ani odczytać czy przywrócić zablokowanych numerów.\n\nW przypadku pobranej aplikacji Android może najpierw wymagać: otwórz ustawienia aplikacji, dotknij trzech kropek, zezwól na ustawienia z ograniczeniami i spróbuj ponownie.",
+ "Already on this phone, so not restored:": "Jest już w telefonie, więc nie przywrócono:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Jeśli coś z tego usunięto, prawdopodobnie nadal jest w koszu aplikacji, która to pokazuje. Przywróć stamtąd.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Niezainstalowane aplikacje: %s. Dotknij Zainstaluj aplikacje; Android zapyta o każdą.",
+ "Nothing was restored.": "Nic nie zostało przywrócone.",
+ "A reminder could not be restored": "Nie udało się przywrócić przypomnienia",
+ "If Android greys that out, first allow restricted settings in the app settings": "Jeśli opcja jest wyszarzona, najpierw zezwól na ustawienia z ograniczeniami w ustawieniach aplikacji",
+ "A sound is not on this phone; restore Music and audio too": "Dźwięku nie ma w tym telefonie; przywróć też Muzykę i dźwięk",
+ "Not restored, as Android did not allow it": "Nie przywrócono, bo Android na to nie pozwolił",
+ "Not installed: allow OnlyBackup to install apps first": "Nie zainstalowano: najpierw pozwól OnlyBackup instalować aplikacje",
+ "It does not work on this kind of phone.": "Nie działa na tym typie telefonu.",
+ "Another version of it, signed differently, is installed.": "Zainstalowana jest inna wersja z innym podpisem.",
+ "There is not enough space.": "Brakuje miejsca.",
+ "The phone or Play Protect blocked it.": "Zablokował ją telefon lub Play Protect.",
+ "The saved copy is damaged or incomplete.": "Zapisana kopia jest uszkodzona lub niepełna.",
+ "Android did not say why.": "Android nie podał powodu."
 }

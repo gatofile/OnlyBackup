@@ -54,7 +54,7 @@ final class Blocked {
             job.check(); job.done++;
             try {
                 JSONObject row = new JSONObject(line);
-                if (!present.add(row.getString(BlockedNumbers.COLUMN_ORIGINAL_NUMBER))) continue;
+                if (!present.add(row.getString(BlockedNumbers.COLUMN_ORIGINAL_NUMBER))) { job.skip(Kind.BLOCKED); continue; }
                 Uri made = resolver.insert(BlockedNumbers.CONTENT_URI, Rows.values(row, COLUMNS));
                 if (made == null) throw new IOException("Refused");
                 job.count(Kind.BLOCKED);

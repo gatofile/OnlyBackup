@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s kembali menjadi aplikasi pesan Anda",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Untuk mengembalikan suara, kecerahan, dan batas waktu layar, izinkan OnlyBackup mengubah setelan sistem. Pemulihan berlanjut saat Anda kembali.",
  "Not the default SMS app": "Bukan aplikasi SMS default",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Tanpa itu, SMS tidak dapat dipulihkan, dan nomor yang diblokir tidak dapat dibaca atau dipulihkan.\n\nUntuk aplikasi unduhan, Android mungkin meminta ini dulu: buka setelan aplikasi, ketuk tiga titik, izinkan setelan terbatas, lalu coba lagi."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Tanpa itu, SMS tidak dapat dipulihkan, dan nomor yang diblokir tidak dapat dibaca atau dipulihkan.\n\nUntuk aplikasi unduhan, Android mungkin meminta ini dulu: buka setelan aplikasi, ketuk tiga titik, izinkan setelan terbatas, lalu coba lagi.",
+ "Already on this phone, so not restored:": "Sudah ada di ponsel ini, jadi tidak dipulihkan:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Jika Anda menghapus sebagian, kemungkinan masih ada di tempat sampah aplikasi yang menampilkannya. Pulihkan dari sana.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Aplikasi yang belum terpasang: %s. Ketuk Pasang aplikasi; Android menanyakan satu per satu.",
+ "Nothing was restored.": "Tidak ada yang dipulihkan.",
+ "A reminder could not be restored": "Pengingat tidak dapat dipulihkan",
+ "If Android greys that out, first allow restricted settings in the app settings": "Jika berwarna abu-abu, izinkan dulu setelan terbatas di setelan aplikasi",
+ "A sound is not on this phone; restore Music and audio too": "Sebuah suara tidak ada di ponsel ini; pulihkan juga Musik dan audio",
+ "Not restored, as Android did not allow it": "Tidak dipulihkan karena Android tidak mengizinkan",
+ "Not installed: allow OnlyBackup to install apps first": "Tidak terpasang: izinkan dulu OnlyBackup memasang aplikasi",
+ "It does not work on this kind of phone.": "Tidak berfungsi di jenis ponsel ini.",
+ "Another version of it, signed differently, is installed.": "Versi lain dengan tanda tangan berbeda sudah terpasang.",
+ "There is not enough space.": "Ruang tidak cukup.",
+ "The phone or Play Protect blocked it.": "Ponsel atau Play Protect memblokirnya.",
+ "The saved copy is damaged or incomplete.": "Salinan yang disimpan rusak atau tidak lengkap.",
+ "Android did not say why.": "Android tidak menyebutkan alasannya."
 }

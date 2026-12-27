@@ -106,7 +106,7 @@ final class Calendars {
             job.check(); job.done++;
             try {
                 JSONObject event = new JSONObject(line);
-                if (!present.add(key(event))) continue;
+                if (!present.add(key(event))) { job.skip(Kind.CALENDAR); continue; }
                 String name = event.getString("calendar");
                 Long calendar = made.get(name);
                 if (calendar == null) made.put(name, calendar = calendar(context, name, event.optInt("color")));
@@ -119,7 +119,8 @@ final class Calendars {
                 for (int i = 0; i < reminders.length(); i++) {
                     ContentValues reminder = Rows.values(reminders.getJSONObject(i), "minutes", "method");
                     reminder.put("event_id", ContentUris.parseId(added));
-                    resolver.insert(CalendarContract.Reminders.CONTENT_URI, reminder);
+                    if (resolver.insert(CalendarContract.Reminders.CONTENT_URI, reminder) == null)
+                        job.problem(Kind.CALENDAR, "A reminder could not be restored", null);
                 }
                 job.count(Kind.CALENDAR);
             } catch (Exception error) { job.problem(Kind.CALENDAR, "An event could not be restored", error); }

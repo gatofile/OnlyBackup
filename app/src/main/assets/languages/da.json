@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s er din beskedapp igen",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "For at gendanne lyde, lysstyrke og skærmens tidsgrænse skal du give OnlyBackup lov til at ændre systemindstillinger. Gendannelsen fortsætter, når du kommer tilbage.",
  "Not the default SMS app": "Ikke standardapp til sms",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Uden det kan sms'er ikke gendannes, og blokerede numre kan hverken læses eller gendannes.\n\nFor en downloadet app vil Android måske først have dette: åbn appindstillingerne, tryk på de tre prikker, tillad begrænsede indstillinger, og prøv igen."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Uden det kan sms'er ikke gendannes, og blokerede numre kan hverken læses eller gendannes.\n\nFor en downloadet app vil Android måske først have dette: åbn appindstillingerne, tryk på de tre prikker, tillad begrænsede indstillinger, og prøv igen.",
+ "Already on this phone, so not restored:": "Er allerede på telefonen og blev derfor ikke gendannet:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Hvis du har slettet noget af det, ligger det sikkert stadig i papirkurven i den app, der viser det. Gendan det derfra.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Apps der endnu ikke er installeret: %s. Tryk på Installer apps; Android spørger om hver enkelt.",
+ "Nothing was restored.": "Intet blev gendannet.",
+ "A reminder could not be restored": "En påmindelse kunne ikke gendannes",
+ "If Android greys that out, first allow restricted settings in the app settings": "Hvis det er nedtonet, så tillad først begrænsede indstillinger i appindstillingerne",
+ "A sound is not on this phone; restore Music and audio too": "En lyd findes ikke på telefonen; gendan også Musik og lyd",
+ "Not restored, as Android did not allow it": "Ikke gendannet, da Android ikke tillod det",
+ "Not installed: allow OnlyBackup to install apps first": "Ikke installeret: giv først OnlyBackup lov til at installere apps",
+ "It does not work on this kind of phone.": "Den virker ikke på denne type telefon.",
+ "Another version of it, signed differently, is installed.": "En anden version med en anden signatur er installeret.",
+ "There is not enough space.": "Der er ikke plads nok.",
+ "The phone or Play Protect blocked it.": "Telefonen eller Play Protect blokerede den.",
+ "The saved copy is damaged or incomplete.": "Den gemte kopi er beskadiget eller ufuldstændig.",
+ "Android did not say why.": "Android sagde ikke hvorfor."
 }

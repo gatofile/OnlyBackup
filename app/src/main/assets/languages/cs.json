@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s je znovu vaše aplikace pro zprávy",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Chcete-li vrátit zvuky, jas a vypínání obrazovky, povolte OnlyBackup měnit nastavení systému. Obnovení bude pokračovat, až se vrátíte.",
  "Not the default SMS app": "Není výchozí aplikací pro SMS",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bez toho nelze obnovit textové zprávy ani číst či obnovit blokovaná čísla.\n\nU stažené aplikace může Android nejdřív chtít toto: otevřete nastavení aplikace, klepněte na tři tečky, povolte omezená nastavení a zkuste to znovu."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bez toho nelze obnovit textové zprávy ani číst či obnovit blokovaná čísla.\n\nU stažené aplikace může Android nejdřív chtít toto: otevřete nastavení aplikace, klepněte na tři tečky, povolte omezená nastavení a zkuste to znovu.",
+ "Already on this phone, so not restored:": "Už v telefonu je, proto se neobnovilo:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Pokud jste něco z toho smazali, je to nejspíš stále v koši aplikace, která to zobrazuje. Obnovte to odtud.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Dosud nenainstalované aplikace: %s. Klepněte na Instalovat aplikace; Android se zeptá na každou.",
+ "Nothing was restored.": "Nic nebylo obnoveno.",
+ "A reminder could not be restored": "Připomenutí se nepodařilo obnovit",
+ "If Android greys that out, first allow restricted settings in the app settings": "Pokud je to zašedlé, nejdřív povolte omezená nastavení v nastavení aplikace",
+ "A sound is not on this phone; restore Music and audio too": "Zvuk v tomto telefonu není; obnovte také Hudbu a zvuk",
+ "Not restored, as Android did not allow it": "Neobnoveno, protože to Android nepovolil",
+ "Not installed: allow OnlyBackup to install apps first": "Nenainstalováno: nejdřív povolte OnlyBackup instalovat aplikace",
+ "It does not work on this kind of phone.": "Na tomto typu telefonu nefunguje.",
+ "Another version of it, signed differently, is installed.": "Je nainstalovaná jiná verze s jiným podpisem.",
+ "There is not enough space.": "Není dost místa.",
+ "The phone or Play Protect blocked it.": "Zablokoval ji telefon nebo Play Protect.",
+ "The saved copy is damaged or incomplete.": "Uložená kopie je poškozená nebo neúplná.",
+ "Android did not say why.": "Android neuvedl důvod."
 }

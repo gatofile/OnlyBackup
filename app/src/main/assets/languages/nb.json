@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s er meldingsappen din igjen",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "For å få tilbake lyder, lysstyrke og skjermtidsavbrudd må du la OnlyBackup endre systeminnstillinger. Gjenopprettingen fortsetter når du kommer tilbake.",
  "Not the default SMS app": "Ikke standard SMS-app",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Uten det kan ikke tekstmeldinger gjenopprettes, og blokkerte numre kan verken leses eller gjenopprettes.\n\nFor en nedlastet app vil Android kanskje først ha dette: åpne appinnstillingene, trykk på de tre prikkene, tillat begrensede innstillinger og prøv igjen."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Uten det kan ikke tekstmeldinger gjenopprettes, og blokkerte numre kan verken leses eller gjenopprettes.\n\nFor en nedlastet app vil Android kanskje først ha dette: åpne appinnstillingene, trykk på de tre prikkene, tillat begrensede innstillinger og prøv igjen.",
+ "Already on this phone, so not restored:": "Finnes allerede på telefonen, og ble derfor ikke gjenopprettet:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Hvis du har slettet noe av dette, ligger det trolig fortsatt i papirkurven til appen som viser det. Gjenopprett det derfra.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Apper som ikke er installert ennå: %s. Trykk på Installer apper; Android spør om hver enkelt.",
+ "Nothing was restored.": "Ingenting ble gjenopprettet.",
+ "A reminder could not be restored": "En påminnelse kunne ikke gjenopprettes",
+ "If Android greys that out, first allow restricted settings in the app settings": "Hvis det er nedtonet, tillat først begrensede innstillinger i appinnstillingene",
+ "A sound is not on this phone; restore Music and audio too": "En lyd finnes ikke på telefonen; gjenopprett også Musikk og lyd",
+ "Not restored, as Android did not allow it": "Ikke gjenopprettet, fordi Android ikke tillot det",
+ "Not installed: allow OnlyBackup to install apps first": "Ikke installert: la først OnlyBackup installere apper",
+ "It does not work on this kind of phone.": "Den virker ikke på denne typen telefon.",
+ "Another version of it, signed differently, is installed.": "En annen versjon med annen signatur er installert.",
+ "There is not enough space.": "Det er ikke nok plass.",
+ "The phone or Play Protect blocked it.": "Telefonen eller Play Protect blokkerte den.",
+ "The saved copy is damaged or incomplete.": "Den lagrede kopien er skadet eller ufullstendig.",
+ "Android did not say why.": "Android sa ikke hvorfor."
 }

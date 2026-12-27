@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s yeniden mesaj uygulamanız",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Sesleri, parlaklığı ve ekran zaman aşımını geri getirmek için OnlyBackup'ın sistem ayarlarını değiştirmesine izin verin. Döndüğünüzde geri yükleme devam eder.",
  "Not the default SMS app": "Varsayılan SMS uygulaması değil",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bu olmadan SMS'ler geri yüklenemez, engellenen numaralar okunamaz veya geri yüklenemez.\n\nİndirilen bir uygulama için Android önce şunu isteyebilir: uygulama ayarlarını açın, üç noktaya dokunun, kısıtlanmış ayarlara izin verin ve yeniden deneyin."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Bu olmadan SMS'ler geri yüklenemez, engellenen numaralar okunamaz veya geri yüklenemez.\n\nİndirilen bir uygulama için Android önce şunu isteyebilir: uygulama ayarlarını açın, üç noktaya dokunun, kısıtlanmış ayarlara izin verin ve yeniden deneyin.",
+ "Already on this phone, so not restored:": "Zaten bu telefonda olduğu için geri yüklenmedi:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Bunlardan bazılarını sildiyseniz, büyük olasılıkla onları gösteren uygulamanın çöp kutusundadır. Oradan geri getirin.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Henüz yüklenmemiş uygulamalar: %s. Uygulamaları yükle'ye dokunun; Android her biri için sorar.",
+ "Nothing was restored.": "Hiçbir şey geri yüklenmedi.",
+ "A reminder could not be restored": "Bir anımsatıcı geri yüklenemedi",
+ "If Android greys that out, first allow restricted settings in the app settings": "Gri görünüyorsa önce uygulama ayarlarında kısıtlanmış ayarlara izin verin",
+ "A sound is not on this phone; restore Music and audio too": "Bir ses bu telefonda yok; Müzik ve ses öğelerini de geri yükleyin",
+ "Not restored, as Android did not allow it": "Android izin vermediği için geri yüklenmedi",
+ "Not installed: allow OnlyBackup to install apps first": "Yüklenmedi: önce OnlyBackup'ın uygulama yüklemesine izin verin",
+ "It does not work on this kind of phone.": "Bu tür telefonda çalışmaz.",
+ "Another version of it, signed differently, is installed.": "Farklı imzalı başka bir sürümü yüklü.",
+ "There is not enough space.": "Yeterli alan yok.",
+ "The phone or Play Protect blocked it.": "Telefon veya Play Protect engelledi.",
+ "The saved copy is damaged or incomplete.": "Kaydedilen kopya bozuk veya eksik.",
+ "Android did not say why.": "Android nedenini belirtmedi."
 }

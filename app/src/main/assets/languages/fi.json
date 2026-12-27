@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s on taas viestisovelluksesi",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Jotta äänet, kirkkaus ja näytön aikakatkaisu voidaan palauttaa, salli OnlyBackupin muuttaa järjestelmäasetuksia. Palautus jatkuu, kun tulet takaisin.",
  "Not the default SMS app": "Ei oletustekstiviestisovellus",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Ilman sitä tekstiviestejä ei voi palauttaa eikä estettyjä numeroita lukea tai palauttaa.\n\nLadatulta sovellukselta Android voi vaatia ensin tämän: avaa sovelluksen asetukset, napauta kolmea pistettä, salli rajoitetut asetukset ja yritä uudelleen."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Ilman sitä tekstiviestejä ei voi palauttaa eikä estettyjä numeroita lukea tai palauttaa.\n\nLadatulta sovellukselta Android voi vaatia ensin tämän: avaa sovelluksen asetukset, napauta kolmea pistettä, salli rajoitetut asetukset ja yritä uudelleen.",
+ "Already on this phone, so not restored:": "On jo puhelimessa, joten ei palautettu:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Jos poistit näistä joitakin, ne ovat luultavasti yhä ne näyttävän sovelluksen roskakorissa. Palauta ne sieltä.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Asentamattomia sovelluksia: %s. Napauta Asenna sovellukset; Android kysyy jokaisesta.",
+ "Nothing was restored.": "Mitään ei palautettu.",
+ "A reminder could not be restored": "Muistutusta ei voitu palauttaa",
+ "If Android greys that out, first allow restricted settings in the app settings": "Jos se on harmaana, salli ensin rajoitetut asetukset sovelluksen asetuksissa",
+ "A sound is not on this phone; restore Music and audio too": "Ääni ei ole tässä puhelimessa; palauta myös Musiikki ja äänet",
+ "Not restored, as Android did not allow it": "Ei palautettu, koska Android ei sallinut",
+ "Not installed: allow OnlyBackup to install apps first": "Ei asennettu: salli ensin OnlyBackupin asentaa sovelluksia",
+ "It does not work on this kind of phone.": "Se ei toimi tällaisessa puhelimessa.",
+ "Another version of it, signed differently, is installed.": "Toinen, eri tavalla allekirjoitettu versio on asennettu.",
+ "There is not enough space.": "Tilaa ei ole tarpeeksi.",
+ "The phone or Play Protect blocked it.": "Puhelin tai Play Protect esti sen.",
+ "The saved copy is damaged or incomplete.": "Tallennettu kopio on vioittunut tai vajaa.",
+ "Android did not say why.": "Android ei kertonut syytä."
 }

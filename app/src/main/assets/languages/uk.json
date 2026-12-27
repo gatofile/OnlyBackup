@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s знову ваш застосунок повідомлень",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Щоб повернути звуки, яскравість і тайм-аут екрана, дозвольте OnlyBackup змінювати системні налаштування. Відновлення продовжиться, коли ви повернетеся.",
  "Not the default SMS app": "Не типовий застосунок SMS",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Без цього не можна відновити SMS, а також прочитати чи відновити заблоковані номери.\n\nДля завантаженого застосунку Android може спершу вимагати: відкрийте налаштування застосунку, торкніться трьох крапок, дозвольте обмежені налаштування й спробуйте ще раз."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Без цього не можна відновити SMS, а також прочитати чи відновити заблоковані номери.\n\nДля завантаженого застосунку Android може спершу вимагати: відкрийте налаштування застосунку, торкніться трьох крапок, дозвольте обмежені налаштування й спробуйте ще раз.",
+ "Already on this phone, so not restored:": "Уже є на телефоні, тому не відновлено:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Якщо ви щось із цього видалили, воно, ймовірно, ще в кошику застосунку, який це показує. Відновіть звідти.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Ще не встановлено застосунків: %s. Натисніть «Установити застосунки»; Android запитає про кожен.",
+ "Nothing was restored.": "Нічого не відновлено.",
+ "A reminder could not be restored": "Не вдалося відновити нагадування",
+ "If Android greys that out, first allow restricted settings in the app settings": "Якщо пункт неактивний, спершу дозвольте обмежені налаштування в налаштуваннях застосунку",
+ "A sound is not on this phone; restore Music and audio too": "Звуку немає на цьому телефоні; відновіть також музику та аудіо",
+ "Not restored, as Android did not allow it": "Не відновлено: Android не дозволив",
+ "Not installed: allow OnlyBackup to install apps first": "Не встановлено: спершу дозвольте OnlyBackup установлювати застосунки",
+ "It does not work on this kind of phone.": "Не працює на такому типі телефона.",
+ "Another version of it, signed differently, is installed.": "Установлено іншу версію з іншим підписом.",
+ "There is not enough space.": "Недостатньо місця.",
+ "The phone or Play Protect blocked it.": "Телефон або Play Protect заблокував його.",
+ "The saved copy is damaged or incomplete.": "Збережена копія пошкоджена або неповна.",
+ "Android did not say why.": "Android не повідомив причину."
 }

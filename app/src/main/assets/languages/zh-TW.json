@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s 已重新成為您的簡訊應用程式",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "要還原音效、亮度和螢幕逾時，請允許 OnlyBackup 修改系統設定。返回後會繼續還原。",
  "Not the default SMS app": "不是預設簡訊應用程式",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "否則無法還原簡訊，也無法讀取或還原封鎖的號碼。\n\n對下載安裝的應用程式，Android 可能要求先：開啟應用程式設定，點三個點，允許受限制的設定，然後再試一次。"
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "否則無法還原簡訊，也無法讀取或還原封鎖的號碼。\n\n對下載安裝的應用程式，Android 可能要求先：開啟應用程式設定，點三個點，允許受限制的設定，然後再試一次。",
+ "Already on this phone, so not restored:": "手機上已有，因此未還原：",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "如果你刪除過其中一些，它們很可能還在顯示它們的應用程式的資源回收筒裡。請從那裡還原。",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "尚未安裝的應用程式：%s。點「安裝應用程式」；Android 會逐一詢問。",
+ "Nothing was restored.": "沒有還原任何內容。",
+ "A reminder could not be restored": "無法還原一個提醒",
+ "If Android greys that out, first allow restricted settings in the app settings": "如果該選項呈灰色，請先在應用程式設定中允許受限制的設定",
+ "A sound is not on this phone; restore Music and audio too": "某個音效不在本機上；請一併還原音樂和音訊",
+ "Not restored, as Android did not allow it": "Android 不允許，因此未還原",
+ "Not installed: allow OnlyBackup to install apps first": "未安裝：請先允許 OnlyBackup 安裝應用程式",
+ "It does not work on this kind of phone.": "它無法在這種手機上執行。",
+ "Another version of it, signed differently, is installed.": "已安裝簽章不同的另一個版本。",
+ "There is not enough space.": "空間不足。",
+ "The phone or Play Protect blocked it.": "遭手機或 Play 安全防護封鎖。",
+ "The saved copy is damaged or incomplete.": "儲存的副本已損毀或不完整。",
+ "Android did not say why.": "Android 未說明原因。"
 }

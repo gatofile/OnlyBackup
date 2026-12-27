@@ -161,7 +161,7 @@ final class Contacts {
                 List<JSONObject> rows = new ArrayList<>();
                 for (int i = 0; i < saved.length(); i++) rows.add(saved.getJSONObject(i));
                 String key = new Person(0, false, false, null, List.of(), rows).key();
-                if (!key.isEmpty() && !present.add(key)) continue;
+                if (!key.isEmpty() && !present.add(key)) { job.skip(Kind.CONTACTS); continue; }
                 ArrayList<ContentProviderOperation> operations = new ArrayList<>();
                 ContentValues own = new ContentValues();
                 own.putNull(RawContacts.ACCOUNT_TYPE);

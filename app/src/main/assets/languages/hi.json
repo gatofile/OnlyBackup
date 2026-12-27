@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s फिर से आपका संदेश ऐप है",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "आवाज़ें, चमक और स्क्रीन टाइमआउट वापस लाने के लिए OnlyBackup को सिस्टम सेटिंग बदलने दें। लौटने पर रीस्टोर जारी रहेगा।",
  "Not the default SMS app": "डिफ़ॉल्ट SMS ऐप नहीं है",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "इसके बिना संदेश वापस नहीं लाए जा सकते, और ब्लॉक किए गए नंबर पढ़े या वापस नहीं लाए जा सकते।\n\nडाउनलोड किए गए ऐप के लिए Android पहले यह चाह सकता है: ऐप सेटिंग खोलें, तीन बिंदु दबाएँ, प्रतिबंधित सेटिंग की अनुमति दें, और फिर कोशिश करें।"
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "इसके बिना संदेश वापस नहीं लाए जा सकते, और ब्लॉक किए गए नंबर पढ़े या वापस नहीं लाए जा सकते।\n\nडाउनलोड किए गए ऐप के लिए Android पहले यह चाह सकता है: ऐप सेटिंग खोलें, तीन बिंदु दबाएँ, प्रतिबंधित सेटिंग की अनुमति दें, और फिर कोशिश करें।",
+ "Already on this phone, so not restored:": "पहले से इस फ़ोन पर है, इसलिए वापस नहीं लाया गया:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "अगर आपने इनमें से कुछ हटाया था, तो वह शायद अब भी उसे दिखाने वाले ऐप के रीसायकल बिन में है। वहीं से वापस लाएँ।",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "अभी इंस्टॉल न हुए ऐप: %s। ऐप इंस्टॉल करें दबाएँ; Android हर एक के लिए पूछेगा।",
+ "Nothing was restored.": "कुछ भी वापस नहीं लाया गया।",
+ "A reminder could not be restored": "एक रिमाइंडर वापस नहीं लाया जा सका",
+ "If Android greys that out, first allow restricted settings in the app settings": "अगर वह धूसर है, तो पहले ऐप सेटिंग में प्रतिबंधित सेटिंग की अनुमति दें",
+ "A sound is not on this phone; restore Music and audio too": "एक ध्वनि इस फ़ोन पर नहीं है; संगीत और ऑडियो भी वापस लाएँ",
+ "Not restored, as Android did not allow it": "वापस नहीं लाया गया, क्योंकि Android ने अनुमति नहीं दी",
+ "Not installed: allow OnlyBackup to install apps first": "इंस्टॉल नहीं हुआ: पहले OnlyBackup को ऐप इंस्टॉल करने दें",
+ "It does not work on this kind of phone.": "यह इस तरह के फ़ोन पर नहीं चलता।",
+ "Another version of it, signed differently, is installed.": "अलग हस्ताक्षर वाला दूसरा संस्करण इंस्टॉल है।",
+ "There is not enough space.": "पर्याप्त जगह नहीं है।",
+ "The phone or Play Protect blocked it.": "फ़ोन या Play Protect ने इसे रोका।",
+ "The saved copy is damaged or incomplete.": "सहेजी गई प्रति खराब या अधूरी है।",
+ "Android did not say why.": "Android ने कारण नहीं बताया।"
 }

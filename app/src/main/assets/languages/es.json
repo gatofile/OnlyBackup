@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s vuelve a ser tu app de mensajes",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para recuperar sonidos, brillo y tiempo de pantalla, permite que OnlyBackup cambie los ajustes del sistema. La restauración sigue cuando vuelvas.",
  "Not the default SMS app": "No es la app de SMS predeterminada",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sin eso no se pueden restaurar los mensajes de texto, ni leer o restaurar los números bloqueados.\n\nCon una app descargada, Android puede pedir antes esto: abre los ajustes de la app, toca los tres puntos, permite los ajustes restringidos y vuelve a intentarlo."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Sin eso no se pueden restaurar los mensajes de texto, ni leer o restaurar los números bloqueados.\n\nCon una app descargada, Android puede pedir antes esto: abre los ajustes de la app, toca los tres puntos, permite los ajustes restringidos y vuelve a intentarlo.",
+ "Already on this phone, so not restored:": "Ya está en este teléfono, así que no se restauró:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Si borraste algo de esto, probablemente sigue en la papelera de la app que lo muestra. Restáuralo desde allí.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Apps sin instalar: %s. Toca Instalar apps; Android pregunta por cada una.",
+ "Nothing was restored.": "No se restauró nada.",
+ "A reminder could not be restored": "No se pudo restaurar un recordatorio",
+ "If Android greys that out, first allow restricted settings in the app settings": "Si aparece en gris, primero permite los ajustes restringidos en los ajustes de la app",
+ "A sound is not on this phone; restore Music and audio too": "Un sonido no está en este teléfono; restaura también Música y audio",
+ "Not restored, as Android did not allow it": "No restaurado, porque Android no lo permitió",
+ "Not installed: allow OnlyBackup to install apps first": "No instalada: primero permite que OnlyBackup instale apps",
+ "It does not work on this kind of phone.": "No funciona en este tipo de teléfono.",
+ "Another version of it, signed differently, is installed.": "Hay instalada otra versión con una firma distinta.",
+ "There is not enough space.": "No hay espacio suficiente.",
+ "The phone or Play Protect blocked it.": "El teléfono o Play Protect la bloqueó.",
+ "The saved copy is damaged or incomplete.": "La copia guardada está dañada o incompleta.",
+ "Android did not say why.": "Android no dijo por qué."
 }

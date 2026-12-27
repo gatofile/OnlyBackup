@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s กลับมาเป็นแอปข้อความของคุณแล้ว",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "หากต้องการกู้คืนเสียง ความสว่าง และเวลาปิดหน้าจอ ให้อนุญาตให้ OnlyBackup แก้ไขการตั้งค่าระบบ การกู้คืนจะทำต่อเมื่อคุณกลับมา",
  "Not the default SMS app": "ไม่ใช่แอป SMS เริ่มต้น",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "หากไม่ใช่ จะกู้คืนข้อความไม่ได้ และอ่านหรือกู้คืนหมายเลขที่บล็อกไม่ได้\n\nสำหรับแอปที่ดาวน์โหลดมา Android อาจต้องการสิ่งนี้ก่อน: เปิดการตั้งค่าแอป แตะจุดสามจุด อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง"
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "หากไม่ใช่ จะกู้คืนข้อความไม่ได้ และอ่านหรือกู้คืนหมายเลขที่บล็อกไม่ได้\n\nสำหรับแอปที่ดาวน์โหลดมา Android อาจต้องการสิ่งนี้ก่อน: เปิดการตั้งค่าแอป แตะจุดสามจุด อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง",
+ "Already on this phone, so not restored:": "มีอยู่ในโทรศัพท์แล้ว จึงไม่ได้กู้คืน:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "หากคุณลบบางรายการไป รายการนั้นน่าจะยังอยู่ในถังขยะของแอปที่แสดงรายการ ให้กู้คืนจากที่นั่น",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "แอปที่ยังไม่ได้ติดตั้ง: %s แตะติดตั้งแอป แล้ว Android จะถามทีละแอป",
+ "Nothing was restored.": "ไม่มีอะไรถูกกู้คืน",
+ "A reminder could not be restored": "กู้คืนการเตือนรายการหนึ่งไม่ได้",
+ "If Android greys that out, first allow restricted settings in the app settings": "หากเป็นสีเทา ให้อนุญาตการตั้งค่าที่จำกัดในการตั้งค่าแอปก่อน",
+ "A sound is not on this phone; restore Music and audio too": "เสียงหนึ่งไม่มีในโทรศัพท์นี้ ให้กู้คืนเพลงและเสียงด้วย",
+ "Not restored, as Android did not allow it": "ไม่ได้กู้คืน เพราะ Android ไม่อนุญาต",
+ "Not installed: allow OnlyBackup to install apps first": "ไม่ได้ติดตั้ง: อนุญาตให้ OnlyBackup ติดตั้งแอปก่อน",
+ "It does not work on this kind of phone.": "ใช้ไม่ได้กับโทรศัพท์ประเภทนี้",
+ "Another version of it, signed differently, is installed.": "มีเวอร์ชันอื่นที่ลงนามต่างกันติดตั้งอยู่",
+ "There is not enough space.": "พื้นที่ไม่พอ",
+ "The phone or Play Protect blocked it.": "โทรศัพท์หรือ Play Protect บล็อกไว้",
+ "The saved copy is damaged or incomplete.": "สำเนาที่บันทึกไว้เสียหายหรือไม่ครบ",
+ "Android did not say why.": "Android ไม่ได้บอกเหตุผล"
 }

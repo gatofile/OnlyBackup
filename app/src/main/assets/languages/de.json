@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s ist wieder deine Nachrichten-App",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Um Töne, Helligkeit und Bildschirm-Timeout zurückzusetzen, erlaube OnlyBackup, Systemeinstellungen zu ändern. Die Wiederherstellung läuft weiter, wenn du zurückkommst.",
  "Not the default SMS app": "Nicht die Standard-SMS-App",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Ohne das können keine Textnachrichten wiederhergestellt und blockierte Nummern weder gelesen noch wiederhergestellt werden.\n\nBei einer heruntergeladenen App verlangt Android vielleicht zuerst: App-Einstellungen öffnen, die drei Punkte antippen, eingeschränkte Einstellungen zulassen und erneut versuchen."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Ohne das können keine Textnachrichten wiederhergestellt und blockierte Nummern weder gelesen noch wiederhergestellt werden.\n\nBei einer heruntergeladenen App verlangt Android vielleicht zuerst: App-Einstellungen öffnen, die drei Punkte antippen, eingeschränkte Einstellungen zulassen und erneut versuchen.",
+ "Already on this phone, so not restored:": "Schon auf diesem Handy, daher nicht wiederhergestellt:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Falls du davon etwas gelöscht hast, liegt es wahrscheinlich noch im Papierkorb der App, die es anzeigt. Stelle es dort wieder her.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Noch nicht installierte Apps: %s. Tippe auf Apps installieren; Android fragt bei jeder nach.",
+ "Nothing was restored.": "Nichts wurde wiederhergestellt.",
+ "A reminder could not be restored": "Eine Erinnerung konnte nicht wiederhergestellt werden",
+ "If Android greys that out, first allow restricted settings in the app settings": "Falls das ausgegraut ist, erlaube zuerst eingeschränkte Einstellungen in den App-Einstellungen",
+ "A sound is not on this phone; restore Music and audio too": "Ein Ton ist nicht auf diesem Handy; stelle auch Musik und Audio wieder her",
+ "Not restored, as Android did not allow it": "Nicht wiederhergestellt, weil Android es nicht erlaubt hat",
+ "Not installed: allow OnlyBackup to install apps first": "Nicht installiert: erlaube OnlyBackup zuerst, Apps zu installieren",
+ "It does not work on this kind of phone.": "Sie läuft auf dieser Art Handy nicht.",
+ "Another version of it, signed differently, is installed.": "Eine andere, anders signierte Version ist installiert.",
+ "There is not enough space.": "Nicht genug Speicherplatz.",
+ "The phone or Play Protect blocked it.": "Das Handy oder Play Protect hat sie blockiert.",
+ "The saved copy is damaged or incomplete.": "Die gesicherte Kopie ist beschädigt oder unvollständig.",
+ "Android did not say why.": "Android hat keinen Grund genannt."
 }

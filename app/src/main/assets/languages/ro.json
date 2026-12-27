@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s este din nou aplicația ta de mesaje",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Pentru a readuce sunetele, luminozitatea și timpul de stingere a ecranului, permite OnlyBackup să modifice setările de sistem. Restaurarea continuă când revii.",
  "Not the default SMS app": "Nu este aplicația SMS implicită",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Fără asta, mesajele text nu pot fi restaurate, iar numerele blocate nu pot fi citite sau restaurate.\n\nPentru o aplicație descărcată, Android poate cere mai întâi: deschide setările aplicației, atinge cele trei puncte, permite setările restricționate și încearcă din nou."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Fără asta, mesajele text nu pot fi restaurate, iar numerele blocate nu pot fi citite sau restaurate.\n\nPentru o aplicație descărcată, Android poate cere mai întâi: deschide setările aplicației, atinge cele trei puncte, permite setările restricționate și încearcă din nou.",
+ "Already on this phone, so not restored:": "Este deja pe telefon, deci nu a fost restaurat:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Dacă ai șters unele dintre acestea, probabil sunt încă în coșul aplicației care le afișează. Restaurează-le de acolo.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Aplicații încă neinstalate: %s. Atinge Instalează aplicațiile; Android întreabă pentru fiecare.",
+ "Nothing was restored.": "Nu s-a restaurat nimic.",
+ "A reminder could not be restored": "Un memento nu a putut fi restaurat",
+ "If Android greys that out, first allow restricted settings in the app settings": "Dacă este estompat, permite mai întâi setările restricționate în setările aplicației",
+ "A sound is not on this phone; restore Music and audio too": "Un sunet nu este pe acest telefon; restaurează și Muzică și audio",
+ "Not restored, as Android did not allow it": "Nerestaurat, deoarece Android nu a permis",
+ "Not installed: allow OnlyBackup to install apps first": "Neinstalată: permite mai întâi OnlyBackup să instaleze aplicații",
+ "It does not work on this kind of phone.": "Nu funcționează pe acest tip de telefon.",
+ "Another version of it, signed differently, is installed.": "Este instalată altă versiune, semnată diferit.",
+ "There is not enough space.": "Nu este destul spațiu.",
+ "The phone or Play Protect blocked it.": "Telefonul sau Play Protect a blocat-o.",
+ "The saved copy is damaged or incomplete.": "Copia salvată este deteriorată sau incompletă.",
+ "Android did not say why.": "Android nu a spus de ce."
 }

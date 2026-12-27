@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s היא שוב אפליקציית ההודעות שלך",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "כדי להחזיר צלילים, בהירות וזמן כיבוי מסך, אפשרו ל-OnlyBackup לשנות הגדרות מערכת. השחזור ימשיך כשתחזרו.",
  "Not the default SMS app": "לא אפליקציית ה-SMS שמוגדרת כברירת מחדל",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "בלי זה אי אפשר לשחזר הודעות טקסט, וגם לא לקרוא או לשחזר מספרים חסומים.\n\nבאפליקציה שהורדה, Android עשוי לדרוש קודם: פתחו את הגדרות האפליקציה, הקישו על שלוש הנקודות, אפשרו הגדרות מוגבלות ונסו שוב."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "בלי זה אי אפשר לשחזר הודעות טקסט, וגם לא לקרוא או לשחזר מספרים חסומים.\n\nבאפליקציה שהורדה, Android עשוי לדרוש קודם: פתחו את הגדרות האפליקציה, הקישו על שלוש הנקודות, אפשרו הגדרות מוגבלות ונסו שוב.",
+ "Already on this phone, so not restored:": "כבר נמצא בטלפון, ולכן לא שוחזר:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "אם מחקתם חלק מאלה, כנראה הם עדיין בסל המחזור של האפליקציה שמציגה אותם. שחזרו אותם משם.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "אפליקציות שעדיין לא הותקנו: %s. הקישו על התקנת אפליקציות; Android שואל על כל אחת.",
+ "Nothing was restored.": "שום דבר לא שוחזר.",
+ "A reminder could not be restored": "לא ניתן היה לשחזר תזכורת",
+ "If Android greys that out, first allow restricted settings in the app settings": "אם זה מעומעם, אפשרו קודם הגדרות מוגבלות בהגדרות האפליקציה",
+ "A sound is not on this phone; restore Music and audio too": "צליל אינו נמצא בטלפון; שחזרו גם מוזיקה ושמע",
+ "Not restored, as Android did not allow it": "לא שוחזר, כי Android לא הרשה",
+ "Not installed: allow OnlyBackup to install apps first": "לא הותקנה: אפשרו קודם ל-OnlyBackup להתקין אפליקציות",
+ "It does not work on this kind of phone.": "היא לא פועלת בסוג הטלפון הזה.",
+ "Another version of it, signed differently, is installed.": "מותקנת גרסה אחרת עם חתימה שונה.",
+ "There is not enough space.": "אין מספיק מקום.",
+ "The phone or Play Protect blocked it.": "הטלפון או Play Protect חסמו אותה.",
+ "The saved copy is damaged or incomplete.": "העותק השמור פגום או חלקי.",
+ "Android did not say why.": "Android לא מסר סיבה."
 }

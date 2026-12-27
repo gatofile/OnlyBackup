@@ -207,5 +207,20 @@
  "%s is your messaging app again": "أصبح %s تطبيق الرسائل من جديد",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "لإعادة الأصوات والسطوع ومهلة الشاشة، اسمح لـ OnlyBackup بتغيير إعدادات النظام. تستمر الاستعادة عند عودتك.",
  "Not the default SMS app": "ليس تطبيق الرسائل الافتراضي",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "بدون ذلك لا يمكن استعادة الرسائل النصية، ولا قراءة الأرقام المحظورة أو استعادتها.\n\nقد يطلب Android أولًا من التطبيق المنزَّل ما يلي: افتح إعدادات التطبيق، اضغط النقاط الثلاث، اسمح بالإعدادات المقيّدة، ثم حاول مجددًا."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "بدون ذلك لا يمكن استعادة الرسائل النصية، ولا قراءة الأرقام المحظورة أو استعادتها.\n\nقد يطلب Android أولًا من التطبيق المنزَّل ما يلي: افتح إعدادات التطبيق، اضغط النقاط الثلاث، اسمح بالإعدادات المقيّدة، ثم حاول مجددًا.",
+ "Already on this phone, so not restored:": "موجود على هذا الهاتف، لذا لم تتم استعادته:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "إن كنت قد حذفت بعضها، فالأرجح أنها ما زالت في سلة محذوفات التطبيق الذي يعرضها. استعدها من هناك.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "تطبيقات لم تُثبَّت بعد: %s. اضغط على تثبيت التطبيقات؛ سيسألك Android عن كل منها.",
+ "Nothing was restored.": "لم تتم استعادة شيء.",
+ "A reminder could not be restored": "تعذرت استعادة تذكير",
+ "If Android greys that out, first allow restricted settings in the app settings": "إن كان ذلك معطلًا بالرمادي، فاسمح أولًا بالإعدادات المقيّدة في إعدادات التطبيق",
+ "A sound is not on this phone; restore Music and audio too": "صوت غير موجود على هذا الهاتف؛ استعد الموسيقى والصوت أيضًا",
+ "Not restored, as Android did not allow it": "لم تتم استعادته لأن Android لم يسمح",
+ "Not installed: allow OnlyBackup to install apps first": "لم يتم التثبيت: اسمح أولًا لـ OnlyBackup بتثبيت التطبيقات",
+ "It does not work on this kind of phone.": "لا يعمل على هذا النوع من الهواتف.",
+ "Another version of it, signed differently, is installed.": "إصدار آخر منه بتوقيع مختلف مثبّت.",
+ "There is not enough space.": "لا توجد مساحة كافية.",
+ "The phone or Play Protect blocked it.": "حظره الهاتف أو Play Protect.",
+ "The saved copy is damaged or incomplete.": "النسخة المحفوظة تالفة أو غير مكتملة.",
+ "Android did not say why.": "لم يذكر Android السبب."
 }

@@ -207,5 +207,20 @@
  "%s is your messaging app again": "Újra a(z) %s az üzenetküldőd",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "A hangok, a fényerő és a képernyő-időkorlát visszaállításához engedd, hogy az OnlyBackup módosítsa a rendszerbeállításokat. A visszaállítás folytatódik, amikor visszatérsz.",
  "Not the default SMS app": "Nem az alapértelmezett SMS-alkalmazás",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "E nélkül az SMS-ek nem állíthatók vissza, a letiltott számok pedig nem olvashatók és nem állíthatók vissza.\n\nLetöltött alkalmazásnál az Android előbb ezt kérheti: nyisd meg az alkalmazás beállításait, koppints a három pontra, engedélyezd a korlátozott beállításokat, majd próbáld újra."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "E nélkül az SMS-ek nem állíthatók vissza, a letiltott számok pedig nem olvashatók és nem állíthatók vissza.\n\nLetöltött alkalmazásnál az Android előbb ezt kérheti: nyisd meg az alkalmazás beállításait, koppints a három pontra, engedélyezd a korlátozott beállításokat, majd próbáld újra.",
+ "Already on this phone, so not restored:": "Már a telefonon van, ezért nem lett visszaállítva:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Ha ezek közül töröltél valamit, valószínűleg még az azt megjelenítő alkalmazás kukájában van. Onnan állítsd vissza.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Még nem telepített alkalmazások: %s. Koppints az Alkalmazások telepítése gombra; az Android mindegyiknél rákérdez.",
+ "Nothing was restored.": "Semmi sem lett visszaállítva.",
+ "A reminder could not be restored": "Egy emlékeztetőt nem sikerült visszaállítani",
+ "If Android greys that out, first allow restricted settings in the app settings": "Ha szürke, előbb engedélyezd a korlátozott beállításokat az alkalmazás beállításaiban",
+ "A sound is not on this phone; restore Music and audio too": "Egy hang nincs ezen a telefonon; állítsd vissza a Zene és hang elemeket is",
+ "Not restored, as Android did not allow it": "Nem lett visszaállítva, mert az Android nem engedte",
+ "Not installed: allow OnlyBackup to install apps first": "Nincs telepítve: előbb engedd, hogy az OnlyBackup alkalmazásokat telepítsen",
+ "It does not work on this kind of phone.": "Ezen a fajta telefonon nem működik.",
+ "Another version of it, signed differently, is installed.": "Egy másik, eltérően aláírt változat van telepítve.",
+ "There is not enough space.": "Nincs elég hely.",
+ "The phone or Play Protect blocked it.": "A telefon vagy a Play Protect letiltotta.",
+ "The saved copy is damaged or incomplete.": "A mentett példány sérült vagy hiányos.",
+ "Android did not say why.": "Az Android nem mondta meg, miért."
 }

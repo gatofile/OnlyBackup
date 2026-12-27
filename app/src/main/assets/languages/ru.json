@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s снова ваше приложение сообщений",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Чтобы вернуть звуки, яркость и тайм-аут экрана, разрешите OnlyBackup изменять системные настройки. Восстановление продолжится, когда вы вернётесь.",
  "Not the default SMS app": "Не приложение SMS по умолчанию",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Без этого нельзя восстановить SMS, а также прочитать или восстановить заблокированные номера.\n\nДля скачанного приложения Android может сначала потребовать: откройте настройки приложения, нажмите три точки, разрешите ограниченные настройки и повторите."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Без этого нельзя восстановить SMS, а также прочитать или восстановить заблокированные номера.\n\nДля скачанного приложения Android может сначала потребовать: откройте настройки приложения, нажмите три точки, разрешите ограниченные настройки и повторите.",
+ "Already on this phone, so not restored:": "Уже есть на телефоне, поэтому не восстановлено:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Если вы что-то из этого удалили, оно, вероятно, ещё в корзине приложения, которое это показывает. Восстановите оттуда.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Ещё не установлено приложений: %s. Нажмите «Установить приложения»; Android спросит о каждом.",
+ "Nothing was restored.": "Ничего не восстановлено.",
+ "A reminder could not be restored": "Не удалось восстановить напоминание",
+ "If Android greys that out, first allow restricted settings in the app settings": "Если пункт неактивен, сначала разрешите ограниченные настройки в настройках приложения",
+ "A sound is not on this phone; restore Music and audio too": "Звука нет на этом телефоне; восстановите также музыку и аудио",
+ "Not restored, as Android did not allow it": "Не восстановлено: Android не разрешил",
+ "Not installed: allow OnlyBackup to install apps first": "Не установлено: сначала разрешите OnlyBackup устанавливать приложения",
+ "It does not work on this kind of phone.": "Не работает на этом типе телефона.",
+ "Another version of it, signed differently, is installed.": "Установлена другая версия с другой подписью.",
+ "There is not enough space.": "Недостаточно места.",
+ "The phone or Play Protect blocked it.": "Телефон или Play Защита заблокировали его.",
+ "The saved copy is damaged or incomplete.": "Сохранённая копия повреждена или неполна.",
+ "Android did not say why.": "Android не сообщил причину."
 }

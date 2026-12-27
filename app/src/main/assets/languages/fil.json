@@ -207,5 +207,20 @@
  "%s is your messaging app again": "Ang %s na ulit ang app mo sa mensahe",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Para maibalik ang mga tunog, liwanag at screen timeout, payagan ang OnlyBackup na baguhin ang mga setting ng system. Magpapatuloy ang pag-restore pagbalik mo.",
  "Not the default SMS app": "Hindi ang default na SMS app",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Kung wala iyon, hindi maibabalik ang mga text message, at hindi mababasa o maibabalik ang mga naka-block na numero.\n\nPara sa na-download na app, maaaring ito muna ang gusto ng Android: buksan ang mga setting ng app, i-tap ang tatlong tuldok, payagan ang mga pinaghihigpitang setting, at subukan ulit."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Kung wala iyon, hindi maibabalik ang mga text message, at hindi mababasa o maibabalik ang mga naka-block na numero.\n\nPara sa na-download na app, maaaring ito muna ang gusto ng Android: buksan ang mga setting ng app, i-tap ang tatlong tuldok, payagan ang mga pinaghihigpitang setting, at subukan ulit.",
+ "Already on this phone, so not restored:": "Nasa telepono na, kaya hindi ni-restore:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Kung binura mo ang ilan sa mga ito, malamang nasa recycle bin pa ang mga ito ng app na nagpapakita sa kanila. Doon mo ibalik.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Mga app na hindi pa naka-install: %s. I-tap ang I-install ang mga app; magtatanong ang Android sa bawat isa.",
+ "Nothing was restored.": "Walang na-restore.",
+ "A reminder could not be restored": "Hindi ma-restore ang isang paalala",
+ "If Android greys that out, first allow restricted settings in the app settings": "Kung naka-gray iyon, payagan muna ang mga pinaghihigpitang setting sa mga setting ng app",
+ "A sound is not on this phone; restore Music and audio too": "Wala sa teleponong ito ang isang tunog; i-restore din ang Musika at audio",
+ "Not restored, as Android did not allow it": "Hindi na-restore dahil hindi pinayagan ng Android",
+ "Not installed: allow OnlyBackup to install apps first": "Hindi na-install: payagan muna ang OnlyBackup na mag-install ng mga app",
+ "It does not work on this kind of phone.": "Hindi ito gumagana sa ganitong uri ng telepono.",
+ "Another version of it, signed differently, is installed.": "May naka-install na ibang bersyon na iba ang lagda.",
+ "There is not enough space.": "Kulang ang espasyo.",
+ "The phone or Play Protect blocked it.": "Hinarang ito ng telepono o ng Play Protect.",
+ "The saved copy is damaged or incomplete.": "Sira o kulang ang naka-save na kopya.",
+ "Android did not say why.": "Hindi sinabi ng Android kung bakit."
 }

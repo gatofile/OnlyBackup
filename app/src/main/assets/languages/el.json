@@ -207,5 +207,20 @@
  "%s is your messaging app again": "Το %s είναι ξανά η εφαρμογή μηνυμάτων σας",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Για να επανέλθουν ήχοι, φωτεινότητα και χρόνος οθόνης, επιτρέψτε στο OnlyBackup να αλλάζει ρυθμίσεις συστήματος. Η επαναφορά συνεχίζεται όταν επιστρέψετε.",
  "Not the default SMS app": "Δεν είναι η προεπιλεγμένη εφαρμογή SMS",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Χωρίς αυτό δεν επαναφέρονται μηνύματα, ούτε διαβάζονται ή επαναφέρονται αποκλεισμένοι αριθμοί.\n\nΓια εφαρμογή που έχει ληφθεί, το Android ίσως θέλει πρώτα: ανοίξτε τις ρυθμίσεις της εφαρμογής, πατήστε τις τρεις κουκκίδες, επιτρέψτε τις περιορισμένες ρυθμίσεις και δοκιμάστε ξανά."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Χωρίς αυτό δεν επαναφέρονται μηνύματα, ούτε διαβάζονται ή επαναφέρονται αποκλεισμένοι αριθμοί.\n\nΓια εφαρμογή που έχει ληφθεί, το Android ίσως θέλει πρώτα: ανοίξτε τις ρυθμίσεις της εφαρμογής, πατήστε τις τρεις κουκκίδες, επιτρέψτε τις περιορισμένες ρυθμίσεις και δοκιμάστε ξανά.",
+ "Already on this phone, so not restored:": "Υπάρχουν ήδη στο τηλέφωνο, γι’ αυτό δεν επαναφέρθηκαν:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Αν διαγράψατε κάποια από αυτά, μάλλον βρίσκονται ακόμη στον κάδο της εφαρμογής που τα δείχνει. Επαναφέρετέ τα από εκεί.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Εφαρμογές που δεν έχουν εγκατασταθεί: %s. Πατήστε Εγκατάσταση εφαρμογών· το Android ρωτά για καθεμία.",
+ "Nothing was restored.": "Δεν επαναφέρθηκε τίποτα.",
+ "A reminder could not be restored": "Μια υπενθύμιση δεν επαναφέρθηκε",
+ "If Android greys that out, first allow restricted settings in the app settings": "Αν είναι γκρι, επιτρέψτε πρώτα τις περιορισμένες ρυθμίσεις στις ρυθμίσεις της εφαρμογής",
+ "A sound is not on this phone; restore Music and audio too": "Ένας ήχος δεν υπάρχει στο τηλέφωνο· επαναφέρετε και Μουσική και ήχους",
+ "Not restored, as Android did not allow it": "Δεν επαναφέρθηκε, γιατί το Android δεν το επέτρεψε",
+ "Not installed: allow OnlyBackup to install apps first": "Δεν εγκαταστάθηκε: επιτρέψτε πρώτα στο OnlyBackup να εγκαθιστά εφαρμογές",
+ "It does not work on this kind of phone.": "Δεν λειτουργεί σε αυτόν τον τύπο τηλεφώνου.",
+ "Another version of it, signed differently, is installed.": "Είναι εγκατεστημένη άλλη έκδοση με διαφορετική υπογραφή.",
+ "There is not enough space.": "Δεν υπάρχει αρκετός χώρος.",
+ "The phone or Play Protect blocked it.": "Το τηλέφωνο ή το Play Protect την απέκλεισε.",
+ "The saved copy is damaged or incomplete.": "Το αποθηκευμένο αντίγραφο είναι κατεστραμμένο ή ελλιπές.",
+ "Android did not say why.": "Το Android δεν είπε γιατί."
 }

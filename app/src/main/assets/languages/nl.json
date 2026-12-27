@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%s is weer je berichtenapp",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "Sta toe dat OnlyBackup systeeminstellingen wijzigt om geluiden, helderheid en schermtime-out terug te zetten. Het terugzetten gaat verder als je terugkomt.",
  "Not the default SMS app": "Niet de standaard sms-app",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Zonder dat kunnen sms-berichten niet worden teruggezet en geblokkeerde nummers niet worden gelezen of teruggezet.\n\nBij een gedownloade app wil Android misschien eerst dit: open de app-instellingen, tik op de drie puntjes, sta beperkte instellingen toe en probeer opnieuw."
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "Zonder dat kunnen sms-berichten niet worden teruggezet en geblokkeerde nummers niet worden gelezen of teruggezet.\n\nBij een gedownloade app wil Android misschien eerst dit: open de app-instellingen, tik op de drie puntjes, sta beperkte instellingen toe en probeer opnieuw.",
+ "Already on this phone, so not restored:": "Staat al op deze telefoon, dus niet teruggezet:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "Als je hiervan iets hebt verwijderd, staat het waarschijnlijk nog in de prullenbak van de app die het toont. Zet het daar terug.",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "Nog niet geïnstalleerde apps: %s. Tik op Apps installeren; Android vraagt het voor elke app.",
+ "Nothing was restored.": "Er is niets teruggezet.",
+ "A reminder could not be restored": "Een herinnering kon niet worden teruggezet",
+ "If Android greys that out, first allow restricted settings in the app settings": "Als dat grijs is, sta dan eerst beperkte instellingen toe in de app-instellingen",
+ "A sound is not on this phone; restore Music and audio too": "Een geluid staat niet op deze telefoon; zet ook Muziek en audio terug",
+ "Not restored, as Android did not allow it": "Niet teruggezet, omdat Android het niet toestond",
+ "Not installed: allow OnlyBackup to install apps first": "Niet geïnstalleerd: sta OnlyBackup eerst toe apps te installeren",
+ "It does not work on this kind of phone.": "Werkt niet op dit soort telefoon.",
+ "Another version of it, signed differently, is installed.": "Er is een andere, anders ondertekende versie geïnstalleerd.",
+ "There is not enough space.": "Er is niet genoeg ruimte.",
+ "The phone or Play Protect blocked it.": "De telefoon of Play Protect heeft hem geblokkeerd.",
+ "The saved copy is damaged or incomplete.": "De opgeslagen kopie is beschadigd of onvolledig.",
+ "Android did not say why.": "Android zei niet waarom."
 }

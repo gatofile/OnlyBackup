@@ -207,5 +207,20 @@
  "%s is your messaging app again": "%sがメッセージアプリに戻りました",
  "To put back sounds, brightness and screen timeout, allow OnlyBackup to change system settings. The restore goes on when you come back.": "着信音、明るさ、画面消灯時間を戻すには、OnlyBackup にシステム設定の変更を許可してください。戻ると復元が続きます。",
  "Not the default SMS app": "既定の SMS アプリではありません",
- "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "そのままでは、SMS の復元も、ブロックした番号の読み取りや復元もできません。\n\nダウンロードしたアプリの場合、Android が先に次の操作を求めることがあります: アプリの設定を開き、︙をタップし、制限付き設定を許可してから、もう一度お試しください。"
+ "Without that, text messages cannot be restored, and blocked numbers cannot be read or restored.\n\nFor a downloaded app Android may first want this: open the app settings, tap the three dots, allow restricted settings, and try again.": "そのままでは、SMS の復元も、ブロックした番号の読み取りや復元もできません。\n\nダウンロードしたアプリの場合、Android が先に次の操作を求めることがあります: アプリの設定を開き、︙をタップし、制限付き設定を許可してから、もう一度お試しください。",
+ "Already on this phone, so not restored:": "すでにこのスマホにあるため、復元しませんでした:",
+ "If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there.": "削除したものがある場合は、表示するアプリのごみ箱に残っていると思われます。そこから元に戻してください。",
+ "Apps not installed yet: %s. Tap Install apps; Android asks about each one.": "未インストールのアプリ: %s。「アプリをインストール」をタップすると、Android が1つずつ確認します。",
+ "Nothing was restored.": "何も復元されませんでした。",
+ "A reminder could not be restored": "リマインダーを復元できませんでした",
+ "If Android greys that out, first allow restricted settings in the app settings": "灰色で選べない場合は、先にアプリの設定で制限付き設定を許可してください",
+ "A sound is not on this phone; restore Music and audio too": "このスマホにない音があります。音楽と音声も復元してください",
+ "Not restored, as Android did not allow it": "Android が許可しなかったため、復元していません",
+ "Not installed: allow OnlyBackup to install apps first": "未インストール: 先に OnlyBackup にアプリのインストールを許可してください",
+ "It does not work on this kind of phone.": "この種類のスマホでは動きません。",
+ "Another version of it, signed differently, is installed.": "署名の違う別の版がインストールされています。",
+ "There is not enough space.": "空き容量が足りません。",
+ "The phone or Play Protect blocked it.": "スマホまたは Play プロテクトがブロックしました。",
+ "The saved copy is damaged or incomplete.": "保存したコピーが壊れているか不完全です。",
+ "Android did not say why.": "Android は理由を示しませんでした。"
 }

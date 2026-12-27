@@ -80,13 +80,26 @@ public final class MainActivity extends Activity {
             installerBusy = false;
             if (status != android.content.pm.PackageInstaller.STATUS_SUCCESS) {
                 if (status == android.content.pm.PackageInstaller.STATUS_FAILURE_ABORTED) installing.clear();
-                else toast("Android could not install this app");
+                else notInstalled(status);
                 EventLog.add("Apps", "install ended with status " + status);
             }
             refreshAppButtons();
             installNext();
         }
     };
+
+    private void notInstalled(int status) {
+        String why = switch (status) {
+            case android.content.pm.PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "It does not work on this kind of phone.";
+            case android.content.pm.PackageInstaller.STATUS_FAILURE_CONFLICT -> "Another version of it, signed differently, is installed.";
+            case android.content.pm.PackageInstaller.STATUS_FAILURE_STORAGE -> "There is not enough space.";
+            case android.content.pm.PackageInstaller.STATUS_FAILURE_BLOCKED -> "The phone or Play Protect blocked it.";
+            case android.content.pm.PackageInstaller.STATUS_FAILURE_INVALID -> "The saved copy is damaged or incomplete.";
+            default -> "Android did not say why.";
+        };
+        new AppDialog.Builder(this).setTitle("Android could not install this app").setMessage(why)
+            .setPositiveButton("Close", null).show();
+    }
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -578,24 +591,54 @@ public final class MainActivity extends Activity {
         card.addView(title(job.failure == null ? job.restoring ? "Restore finished" : "Backup finished"
             : job.restoring ? "Restore stopped" : "Backup stopped"));
         if (job.failure != null) card.addView(text(job.failure));
-        StringBuilder found = new StringBuilder();
-        synchronized (job.counts) {
-            for (Map.Entry<Kind, Integer> one : job.counts.entrySet())
-                found.append(Texts.t(one.getKey().title)).append(": ").append(one.getValue()).append('\n');
+        String found = lines(job.counts);
+        if (job.failure == null && (!found.isEmpty() || job.already.isEmpty())) card.addView(text(!found.isEmpty() ? found
+            : job.restoring ? job.problems.isEmpty() && !job.kinds.equals(List.of(Kind.APPS))
+                ? "Everything in the backup is on this phone already." : "Nothing was restored."
+            : "There was nothing to save."));
+        if (!job.already.isEmpty()) {
+            card.addView(text(Texts.t("Already on this phone, so not restored:") + "\n" + lines(job.already)));
+            card.addView(text("If you deleted some of these, they are probably still in the recycle bin of the app that shows them. Restore them from there."));
         }
-        if (job.failure == null) card.addView(text(found.length() == 0
-            ? job.restoring ? "Everything in the backup is on this phone already." : "There was nothing to save."
-            : found.toString().trim()));
+        int missing = job.restoring && job.kinds.contains(Kind.APPS) ? missingApps(job.id) : 0;
+        if (missing > 0) card.addView(text(Texts.t("Apps not installed yet: %s. Tap Install apps; Android asks about each one.", missing)));
         synchronized (job.problems) {
             if (!job.problems.isEmpty()) {
-                TextView problems = text(Texts.t("%s things did not work:", job.problems.size()) + "\n" +
-                    String.join("\n", job.problems.subList(0, Math.min(5, job.problems.size()))));
+                // The same trouble many times is said once, with how often.
+                Map<String, Integer> times = new LinkedHashMap<>();
+                for (String problem : job.problems) times.merge(problem, 1, Integer::sum);
+                StringBuilder all = new StringBuilder(Texts.t("%s things did not work:", job.problems.size()));
+                int shown = 0;
+                for (Map.Entry<String, Integer> one : times.entrySet()) {
+                    if (shown++ == 12) { all.append("\n…"); break; }
+                    all.append('\n').append(one.getKey()).append(one.getValue() > 1 ? " (×" + one.getValue() + ")" : "");
+                }
+                TextView problems = text("");
+                problems.setText(all);
                 problems.setTextColor(0xffffb86b);
                 card.addView(problems);
             }
         }
         if (job.restoring && job.kinds.contains(Kind.APPS)) card.addView(button("Install apps", true, () -> showApps(job.id)), wide(12));
-        card.addView(button("OK", false, () -> { BackupApp.job = null; showHome(); }), wide(8));
+        card.addView(button("OK", false, () -> { BackupApp.job = null; LastRestore.forget(this); showHome(); }), wide(8));
+    }
+
+    private String lines(Map<Kind, Integer> counts) {
+        StringBuilder lines = new StringBuilder();
+        synchronized (counts) {
+            for (Map.Entry<Kind, Integer> one : counts.entrySet())
+                lines.append(Texts.t(one.getKey().title)).append(": ").append(one.getValue()).append('\n');
+        }
+        return lines.toString().trim();
+    }
+
+    private int missingApps(String id) {
+        if (!hasStorage(this)) return 0;
+        try {
+            int missing = 0;
+            for (Apps.Saved one : Apps.saved(Backups.store().backup(id))) if (!Apps.installed(this, one)) missing++;
+            return missing;
+        } catch (java.io.IOException | org.json.JSONException error) { return 0; }
     }
 
     // Backing up.
@@ -638,6 +681,7 @@ public final class MainActivity extends Activity {
 
     private void start(Job job) {
         if (job.kinds.isEmpty() || !BackupApp.begin(job)) return;
+        LastRestore.forget(this);
         if (Blocked.allowed(this)) Choices.saved(this).edit().putBoolean("giveBack", true).apply();
         try { startForegroundService(new Intent(this, BackupService.class)); }
         catch (RuntimeException refused) {
@@ -680,8 +724,10 @@ public final class MainActivity extends Activity {
         held.retainAll(Kind.offered());
         chooseKinds("Restore", held, info.counts(), "Restore", kinds ->
             withPermissions(kinds, true, allowed -> withSmsRole(allowed, true, ready -> withSettingsAccess(ready, last -> {
-                if (last.equals(List.of(Kind.APPS))) showApps(info.id());
-                else start(new Job(true, last, info.id()));
+                if (last.equals(List.of(Kind.APPS))) { showApps(info.id()); return; }
+                Job job = new Job(true, last, info.id());
+                for (Kind kind : kinds) if (!last.contains(kind)) job.problem(kind, "Not restored, as Android did not allow it", null);
+                start(job);
             }))));
     }
 
@@ -803,7 +849,14 @@ public final class MainActivity extends Activity {
         Apps.Saved next = installing.poll();
         if (next == null) return;
         if (!getPackageManager().canRequestPackageInstalls()) {
-            installing.clear();
+            installing.addFirst(next);
+            afterReturn = () -> {
+                if (getPackageManager().canRequestPackageInstalls()) installNext();
+                else {
+                    installing.clear();
+                    toast("Not installed: allow OnlyBackup to install apps first");
+                }
+            };
             startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
             return;
         }

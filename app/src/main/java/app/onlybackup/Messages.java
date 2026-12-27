@@ -70,6 +70,19 @@ final class Messages {
         }
     }
 
+    private static String text(Cursor cursor, String column) {
+        int at = cursor.getColumnIndex(column);
+        return at < 0 ? null : cursor.getString(at);
+    }
+
+    private static long number(Cursor cursor, String column) {
+        int at = cursor.getColumnIndex(column);
+        return at < 0 ? 0 : cursor.getLong(at);
+    }
+
+    /** Some phones keep deleted messages, marked so, for their recycle bin. Those are not on the phone to a person. */
+    private static boolean deleted(Cursor cursor) { return number(cursor, "deleted") != 0; }
+
     static void restore(Context context, Store store, File folder, Job job) throws Exception {
         if (!context.getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(context)))
             throw new IOException("Not the default SMS app");
@@ -78,9 +91,13 @@ final class Messages {
         job.start("Restoring text messages…", sms.size() + mms.size());
 
         Set<String> present = new HashSet<>();
-        try (Cursor cursor = resolver.query(SMS_URI, new String[]{"address", "date", "type", "body"}, null, null, null)) {
-            while (cursor != null && cursor.moveToNext())
-                present.add(cursor.getString(0) + "|" + cursor.getLong(1) + "|" + cursor.getInt(2) + "|" + cursor.getString(3));
+        try (Cursor cursor = resolver.query(SMS_URI, null, null, null, null)) {
+            if (cursor != null) {
+                // Names of columns only: they tell how a phone's maker marks what is in its recycle bin.
+                EventLog.add("Messages", "columns " + String.join(",", cursor.getColumnNames()));
+                while (cursor.moveToNext()) if (!deleted(cursor))
+                    present.add(text(cursor, "address") + "|" + number(cursor, "date") + "|" + number(cursor, "type") + "|" + text(cursor, "body"));
+            }
         }
         for (String line : sms) {
             job.check(); job.done++;
@@ -88,16 +105,16 @@ final class Messages {
                 JSONObject row = new JSONObject(line);
                 String address = row.has("address") ? row.getString("address") : null;
                 String body = row.has("body") ? row.getString("body") : null;
-                if (!present.add(address + "|" + row.optLong("date") + "|" + row.optInt("type") + "|" + body)) continue;
+                if (!present.add(address + "|" + row.optLong("date") + "|" + row.optInt("type") + "|" + body)) { job.skip(Kind.MESSAGES); continue; }
                 if (resolver.insert(SMS_URI, Rows.values(row, SMS_COLUMNS)) == null) throw new IOException("Refused");
                 job.count(Kind.MESSAGES);
             } catch (Exception error) { job.problem(Kind.MESSAGES, "A message could not be restored", error); }
         }
 
         Set<String> pictures = new HashSet<>();
-        try (Cursor cursor = resolver.query(MMS_URI, new String[]{"date", "msg_box", "m_id", "tr_id"}, null, null, null)) {
-            while (cursor != null && cursor.moveToNext())
-                pictures.add(cursor.getLong(0) + "|" + cursor.getInt(1) + "|" + cursor.getString(2) + "|" + cursor.getString(3));
+        try (Cursor cursor = resolver.query(MMS_URI, null, null, null, null)) {
+            while (cursor != null && cursor.moveToNext()) if (!deleted(cursor))
+                pictures.add(number(cursor, "date") + "|" + number(cursor, "msg_box") + "|" + text(cursor, "m_id") + "|" + text(cursor, "tr_id"));
         }
         for (String line : mms) {
             job.check(); job.done++;
@@ -105,7 +122,7 @@ final class Messages {
                 JSONObject message = new JSONObject(line);
                 String key = message.optLong("date") + "|" + message.optInt("msg_box") + "|" +
                     (message.has("m_id") ? message.getString("m_id") : null) + "|" + (message.has("tr_id") ? message.getString("tr_id") : null);
-                if (!pictures.add(key)) continue;
+                if (!pictures.add(key)) { job.skip(Kind.MESSAGES); continue; }
                 JSONArray addresses = message.getJSONArray("addresses"), parts = message.getJSONArray("parts");
                 Set<String> people = new HashSet<>();
                 for (int i = 0; i < addresses.length(); i++) {
