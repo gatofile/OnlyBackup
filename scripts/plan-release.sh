@@ -14,7 +14,8 @@ fi
 
 # The same files give the same tree, whatever the commit. A test from before the latest release updated from an older one.
 tree=$(git rev-parse "HEAD^{tree}")
-latest=$(gh api "$repo/releases/latest" --jq .published_at)
+# Before the first stable release there is none.
+latest=$(gh api "$repo/releases/latest" --jq .published_at 2>/dev/null) || latest=""
 workflow=${GITHUB_WORKFLOW_REF%%@*}
 runs=$(gh api "$repo/actions/workflows/${workflow##*/}/runs?event=push&status=success&per_page=20" --jq \
     ".workflow_runs[] | select((.head_branch | startswith(\"claude/\")) and .created_at > \"$latest\") | \"\(.id) \(.head_commit.tree_id)\"")
