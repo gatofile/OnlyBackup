@@ -1,5 +1,12 @@
 [
  {
+  "tag_name": "v1.0.20261227.008",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-27T13:25:59Z",
+  "body": "The first normal (not beta) release of OnlyBackup.\n\n• Backs up photos, videos, music, documents, contacts, call history, calendar, apps and phone settings, on the phone only\n• Message backups (SMS, MMS, blocked numbers) come with a switch in More settings\n• After a restore you see what was not restored, and why\n• Fixed: a restore could stop without restoring anything after allowing \"change system settings\"\n• A pop-up gives your messaging app back with one tap"
+ },
+ {
   "tag_name": "v1.0.20261227.008b",
   "draft": false,
   "prerelease": true,

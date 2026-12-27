@@ -1,0 +1,7 @@
+The first normal (not beta) release of OnlyBackup.
+
+• Backs up photos, videos, music, documents, contacts, call history, calendar, apps and phone settings, on the phone only
+• Message backups (SMS, MMS, blocked numbers) come with a switch in More settings
+• After a restore you see what was not restored, and why
+• Fixed: a restore could stop without restoring anything after allowing "change system settings"
+• A pop-up gives your messaging app back with one tap

@@ -1,6 +1,6 @@
 # On a claude/ branch it builds, signs and tests. Only main publishes: the APK that a branch tested when the code is
 # exactly the same, or else one that it builds and tests itself. A version that is out already is left alone.
-name: Build and publish OnlyBackup 1.0.20261227.008b
+name: Build and publish OnlyBackup 1.0.20261227.008
 
 on:
   push:
@@ -17,16 +17,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: onlybackup-1.0.20261227.008b-release-${{ github.ref_name }}
+  group: onlybackup-1.0.20261227.008-release-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
-  TAG: v1.0.20261227.008b
-  VERSION: 1.0.20261227.008b
-  APK: OnlyBackup-1.0.20261227.008b.apk
+  TAG: v1.0.20261227.008
+  VERSION: 1.0.20261227.008
+  APK: OnlyBackup-1.0.20261227.008.apk
   # The same version with text messages, in the same release.
-  MESSAGES_VERSION: 1.0.20261227.008Mb
-  MESSAGES_APK: OnlyBackup-1.0.20261227.008Mb.apk
+  MESSAGES_VERSION: 1.0.20261227.008M
+  MESSAGES_APK: OnlyBackup-1.0.20261227.008M.apk
   EXPECTED_CERT: d49697647cc957a18427fe9d4f9e69ef331b18e8f2b43815325199f6144c95e2
   ANDROID_HOME: /usr/local/lib/android/sdk
 
